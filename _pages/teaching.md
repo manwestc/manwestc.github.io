@@ -116,7 +116,7 @@ description: "University teaching, thesis supervision, and technical training by
     <li><strong>Improving Deep Learning by Exploiting Synthetic Images</strong>. MSc in Artificial Intelligence, UPM, Spain. 2024. <a href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener">📂 Materials</a>.</li>
     <li><strong>Deep Learning con Python</strong>. UNAM, México. 2024. <a href="https://github.com/manwestc/UNAM-Curso-ML-y-DL" target="_blank" rel="noopener">📂 Materials</a>.</li>
   </ul>
-  <p class="teach-note">For video series, scientific talks and supplementary training materials, see <a href="/research-resources/">Research &amp; Learning Resources</a>.</p>
+  <p class="teach-note">For video series, scientific talks and supplementary training materials, see <a href="/research-resources/">Resources</a>.</p>
 
   <hr class="teach-sep">
 

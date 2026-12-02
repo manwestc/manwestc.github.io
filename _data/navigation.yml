@@ -24,7 +24,7 @@ main:
         url: /projects/
       - title: "Teaching"
         url: /teaching/
-      - title: "Research & Learning Resources"
+      - title: "Resources"
         url: /research-resources/
 
   - title: "Books & Software"
