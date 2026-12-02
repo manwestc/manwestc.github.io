@@ -1,0 +1,142 @@
+---
+layout: archive
+title: "Research & Learning Resources"
+permalink: /research-resources/
+author_profile: true
+description: "Video series, scientific seminars and practical learning resources on artificial intelligence for research, TINTOlib, synthetic images and deep learning by Manuel Castillo-Cara."
+excerpt: "Scientific talks, Canal UNED video series, technical tutorials and educational resources for researchers and students."
+---
+
+<style>
+  .rr-page{--rr-ink:#1f2937;--rr-muted:#475569;--rr-brand:#1565c0;--rr-line:#d8e2ed;--rr-soft:#f5f9ff;max-width:1020px;margin:0 auto;color:var(--rr-ink)}
+  .rr-page *{box-sizing:border-box}
+  .rr-hero{background:linear-gradient(135deg,#12365b,#1565a4);color:#fff;border-radius:14px;padding:1.35rem 1.5rem;margin:0 0 1.4rem;box-shadow:0 6px 20px rgba(15,50,80,.12)}
+  .rr-hero p{margin:0;line-height:1.55;color:#fff}
+  .rr-hero .rr-kicker{font-size:.78rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase;margin:0 0 .4rem;color:#dcecff}
+  .rr-hero .rr-intro{font-size:1.22rem;font-weight:750;margin:0 0 .45rem}
+  .rr-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.35rem}
+  .rr-jump a{display:inline-block;border:1px solid var(--rr-line);border-radius:999px;padding:.38rem .8rem;background:#fff;color:var(--rr-brand);font-size:.87rem;font-weight:700;text-decoration:none}
+  .rr-heading{font-size:1.32rem;font-weight:800;margin:1.45rem 0 .8rem;padding:.55rem .8rem;border-left:5px solid var(--rr-brand);background:linear-gradient(90deg,#eaf3fd,#fff);border-radius:9px;color:var(--rr-ink)}
+  .rr-series{border:1px solid var(--rr-line);border-radius:13px;overflow:hidden;margin:0 0 1.25rem;background:#fff;box-shadow:0 3px 12px rgba(15,50,80,.06);scroll-margin-top:5rem}
+  .rr-series-header{padding:1.05rem 1.2rem;background:var(--rr-soft);border-bottom:1px solid var(--rr-line)}
+  .rr-series-header h3{font-size:1.18rem;line-height:1.35;margin:.25rem 0 .35rem;color:#17365c}
+  .rr-series-header p{margin:.35rem 0;line-height:1.55}
+  .rr-label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.055em;color:#15558b}
+  .rr-original{font-style:italic;color:var(--rr-muted);font-size:.94rem}
+  .rr-meta{font-size:.85rem;color:var(--rr-muted)}
+  .rr-series-body{padding:1rem 1.2rem 1.1rem}
+  .rr-series-body h4{font-size:1rem;margin:.1rem 0 .65rem;color:var(--rr-ink)}
+  .rr-recordings{list-style:none!important;padding:0!important;margin:0 0 .85rem!important}
+  .rr-recordings li{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--rr-line);margin:0;list-style:none}
+  .rr-recordings li:last-child{border-bottom:0}
+  .rr-recording-info{flex:1;min-width:0;overflow-wrap:anywhere}
+  .rr-recording-info strong{display:block;line-height:1.4}
+  .rr-recording-info .rr-meta{display:block;margin:.2rem 0 0}
+  .rr-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem}
+  .rr-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rr-brand);border-radius:8px;padding:.52rem .85rem;font-weight:700;font-size:.88rem;line-height:1.35;text-decoration:none!important;background:var(--rr-brand);color:#fff!important;text-align:center}
+  .rr-btn.rr-secondary{background:#fff;color:var(--rr-brand)!important;border-color:#b9cde1}
+  .rr-btn:hover,.rr-jump a:hover{text-decoration:underline!important}
+  .rr-page a:focus-visible{outline:3px solid #6a91ff;outline-offset:3px}
+  .rr-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .rr-learning-card{border:1px solid var(--rr-line);background:var(--rr-soft);border-radius:11px;padding:1rem;display:flex;flex-direction:column;align-items:flex-start}
+  .rr-learning-card h3{margin:0 0 .4rem;font-size:1.05rem;color:#17365c}
+  .rr-learning-card p{margin:0 0 .75rem;line-height:1.55;font-size:.9rem;flex:1}
+  .rr-note{color:var(--rr-muted);font-size:.84rem;margin:1rem 0 0;line-height:1.55}
+  #learning-materials{scroll-margin-top:5rem}
+  @media(max-width:600px){.rr-hero{padding:1.05rem}.rr-series-header,.rr-series-body{padding:.9rem}.rr-recordings li{align-items:flex-start;flex-direction:column;gap:.45rem}.rr-learning-grid{grid-template-columns:1fr}.rr-actions .rr-btn{flex:1 1 auto}}
+</style>
+
+<div class="rr-page">
+  <section class="rr-hero" aria-label="Introduction">
+    <p class="rr-kicker">Artificial intelligence · Research · Education</p>
+    <p class="rr-intro">Scientific talks, video series and hands-on learning</p>
+    <p>A collection of resources for researchers, educators and students interested in artificial intelligence, scientific workflows, synthetic-image representations and deep learning.</p>
+  </section>
+
+  <nav class="rr-jump" aria-label="On this page">
+    <a href="#ai-ecosystem">AI ecosystem for research</a>
+    <a href="#tintolib">TINTOlib videos</a>
+    <a href="#learning-materials">Tutorials &amp; courses</a>
+  </nav>
+
+  <h2 class="rr-heading">Video Series, Seminars &amp; Conferences</h2>
+
+  <section class="rr-series" id="ai-ecosystem" aria-labelledby="rr-ai-title">
+    <header class="rr-series-header">
+      <div class="rr-label">Canal UNED · Seminar series</div>
+      <h3 id="rr-ai-title">AI Ecosystem for Research — Beyond Prompts</h3>
+      <p class="rr-original" lang="es">Ecosistema IA para Investigación: No todo son prompts</p>
+      <p>Explore how artificial intelligence tools can support scientific research workflows beyond conventional prompting, with an emphasis on practical use and critical evaluation.</p>
+      <p class="rr-meta">Manuel Castillo-Cara (UNED) · Michael Vera (Universidad de Lima)</p>
+      <p class="rr-meta">Spanish · 24–26 November 2026 · 3 sessions · 5 h 53 min 42 s</p>
+    </header>
+    <div class="rr-series-body">
+      <h4>Seminar recordings</h4>
+      <ol class="rr-recordings" aria-label="AI ecosystem seminar sessions">
+        <li>
+          <div class="rr-recording-info"><strong>Session I</strong><span class="rr-meta"><time datetime="2026-11-24">24 November 2026</time> · 2 h 30 min 44 s</span></div>
+          <a class="rr-btn rr-secondary" href="https://canal.uned.es/video/6b09342005d3ca12aa08f0f2" target="_blank" rel="noopener noreferrer" aria-label="Watch session I on Canal UNED">Watch session I</a>
+        </li>
+        <li>
+          <div class="rr-recording-info"><strong>Session II</strong><span class="rr-meta"><time datetime="2026-11-25">25 November 2026</time> · 1 h 43 min 48 s</span></div>
+          <a class="rr-btn rr-secondary" href="https://canal.uned.es/video/6b093417d65c244829070822" target="_blank" rel="noopener noreferrer" aria-label="Watch session II on Canal UNED">Watch session II</a>
+        </li>
+        <li>
+          <div class="rr-recording-info"><strong>Session III</strong><span class="rr-meta"><time datetime="2026-11-26">26 November 2026</time> · 1 h 39 min 10 s</span></div>
+          <a class="rr-btn rr-secondary" href="https://canal.uned.es/video/6b0933fb3ad4500bc90e4e12" target="_blank" rel="noopener noreferrer" aria-label="Watch session III on Canal UNED">Watch session III</a>
+        </li>
+      </ol>
+      <div class="rr-actions">
+        <a class="rr-btn" href="https://canal.uned.es/series/6b0933da25591fecae0234ca" target="_blank" rel="noopener noreferrer">Explore the complete AI ecosystem series</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rr-series" id="tintolib" aria-labelledby="rr-tinto-title">
+    <header class="rr-series-header">
+      <div class="rr-label">Canal UNED · Research video series</div>
+      <h3 id="rr-tinto-title">TINTOlib — Synthetic Images &amp; Deep Learning</h3>
+      <p>Scientific presentations on tabular-to-image transformation, CNNs, Vision Transformers and hybrid architectures, including methodological considerations in evaluating synthetic representations.</p>
+      <p class="rr-meta">Manuel Castillo-Cara (UNED) · Featured seminar in Spanish</p>
+    </header>
+    <div class="rr-series-body">
+      <h4>Featured scientific talk</h4>
+      <ul class="rr-recordings">
+        <li>
+          <div class="rr-recording-info"><strong>Improving Deep Learning on Tabular Data by Exploiting Synthetic Images</strong><span class="rr-meta">Invited seminar · CLEI · 2026 · Spanish · Recording hosted on Canal UNED</span></div>
+          <a class="rr-btn rr-secondary" href="https://canal.uned.es/video/6af2edd5ee984709ae0feaf3" target="_blank" rel="noopener noreferrer">Watch CLEI seminar</a>
+        </li>
+      </ul>
+      <div class="rr-actions">
+        <a class="rr-btn" href="https://canal.uned.es/series/6aec47392477260040014253" target="_blank" rel="noopener noreferrer">Explore the complete TINTOlib series</a>
+        <a class="rr-btn rr-secondary" href="{{ '/TINTOlib.html' | relative_url }}#tintolib-uned-series">Watch on the TINTOlib page</a>
+        <a class="rr-btn rr-secondary" href="{{ '/TINTOlib.html' | relative_url }}#tinto-video">Introduction videos (ES/EN)</a>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="rr-heading" id="learning-materials">Hands-on Tutorials &amp; Learning Materials</h2>
+  <div class="rr-learning-grid">
+    <article class="rr-learning-card">
+      <h3>Technical Blog &amp; Tutorials</h3>
+      <p>Practical examples and research notes on TINTOlib, synthetic images, PyTorch, hybrid neural networks and explainable AI.</p>
+      <a class="rr-btn rr-secondary" href="{{ '/blog/' | relative_url }}">Explore the blog</a>
+    </article>
+    <article class="rr-learning-card">
+      <h3>TINTOlib Crash Course</h3>
+      <p>Video tutorials and notebooks for learning to transform tabular data into synthetic images and use vision-based models.</p>
+      <a class="rr-btn rr-secondary" href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener noreferrer">Explore course materials</a>
+    </article>
+    <article class="rr-learning-card">
+      <h3>Online Courses</h3>
+      <p>Structured training in artificial intelligence and data science, including practical programming courses.</p>
+      <a class="rr-btn rr-secondary" href="{{ '/udemy/' | relative_url }}">Explore Udemy courses</a>
+    </article>
+    <article class="rr-learning-card">
+      <h3>TINTOlib Documentation</h3>
+      <p>Installation, transformation methods, examples and API reference for the open-source Python library.</p>
+      <a class="rr-btn rr-secondary" href="https://tintolib.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Read the documentation</a>
+    </article>
+  </div>
+  <p class="rr-note">The collection links on Canal UNED provide access to recordings as they are added. Individual recordings highlighted here link to their original hosting platform. For academic teaching and thesis supervision, see <a href="{{ '/teaching/' | relative_url }}">Teaching</a>.</p>
+</div>

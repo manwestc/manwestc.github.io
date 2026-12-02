@@ -111,9 +111,12 @@ description: "University teaching, thesis supervision, and technical training by
 
   <h2 class="section-title">🎤 Seminars and Technical Courses</h2>
   <ul class="teach-list">
+    <li><strong>AI Ecosystem for Research — Beyond Prompts</strong> (<span lang="es">Ecosistema IA para Investigación: No todo son prompts</span>). With Michael Vera (Universidad de Lima). Three sessions in Spanish, 24–26 November 2026. <a href="https://canal.uned.es/series/6b0933da25591fecae0234ca" target="_blank" rel="noopener noreferrer">Recordings on Canal UNED</a>.</li>
+    <li><strong>Improving Deep Learning on Tabular Data by Exploiting Synthetic Images</strong>. Invited seminar, CLEI, 2026. <a href="https://canal.uned.es/video/6af2edd5ee984709ae0feaf3" target="_blank" rel="noopener noreferrer">Recording on Canal UNED</a>.</li>
     <li><strong>Improving Deep Learning by Exploiting Synthetic Images</strong>. MSc in Artificial Intelligence, UPM, Spain. 2024. <a href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener">📂 Materials</a>.</li>
     <li><strong>Deep Learning con Python</strong>. UNAM, México. 2024. <a href="https://github.com/manwestc/UNAM-Curso-ML-y-DL" target="_blank" rel="noopener">📂 Materials</a>.</li>
   </ul>
+  <p class="teach-note">For video series, scientific talks and supplementary training materials, see <a href="/research-resources/">Research &amp; Learning Resources</a>.</p>
 
   <hr class="teach-sep">
 

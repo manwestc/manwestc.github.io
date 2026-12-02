@@ -408,17 +408,15 @@ excerpt: "Tutorials on TINTOlib, tabular-to-image transformation, synthetic imag
   </div>
 </div>
 
-<!-- Complementary audiovisual resource, separate from the article index. -->
-<aside class="blog-uned-resource" aria-label="TINTOlib videos on Canal UNED">
+<!-- Complementary audiovisual resources, separate from the article index. -->
+<aside class="blog-uned-resource" aria-label="Research and learning resources">
   <div>
-    <strong>TINTOlib on Canal UNED</strong>
-    <p>Watch the Spanish-language research seminar and explore the growing video series alongside these practical tutorials.</p>
+    <strong>Research &amp; Learning Resources</strong>
+    <p>Complement these technical tutorials with scientific talks and seminars on the AI research ecosystem and TINTOlib, including video series on Canal UNED.</p>
   </div>
   <div class="blog-uned-links">
-    <a href="https://canal.uned.es/series/6aec47392477260040014253"
-       target="_blank" rel="noopener noreferrer">View the video series</a>
-    <a href="https://canal.uned.es/video/6af2edd5ee984709ae0feaf3"
-       target="_blank" rel="noopener noreferrer">Featured seminar</a>
+    <a href="{{ '/research-resources/' | relative_url }}">Explore research &amp; learning resources</a>
+    <a href="{{ '/research-resources/' | relative_url }}#tintolib">TINTOlib videos</a>
   </div>
 </aside>
 
