@@ -814,7 +814,7 @@ description: "Scientific publications, books, patents and software contributions
     <div class="list-grid">
       <!-- Tutorial moved here -->
       <article class="pub-card">
-        <p class="pub-title">Improving Deep Learning by Exploiting Synthetic Images. 27th European Conference on Artificial Intelligence (ECAI), 2024. Tutorial.</p>
+        <p class="pub-title">Improving Deep Learning by Exploiting Synthetic Images. 27th European Conference on Artificial Intelligence (ECAI). 2024. Tutorial.</p>
         <div class="btn-row">
           <a class="btn-doi" href="https://www.ecai2024.eu/programme/tutorials" target="_blank" rel="noopener">Event</a>
           <a class="btn-doi" style="background:#475569" href="https://github.com/DCY1117/ECAI2024-Material" target="_blank" rel="noopener">Materials</a>
@@ -822,7 +822,7 @@ description: "Scientific publications, books, patents and software contributions
       </article>
 
       <article class="pub-card">
-        <p class="pub-title">Achieving Millimeter-Level Mimo Localization with Hybrid Vision Transformers and Synthetic Images. LII Latin American Computer Conference (CLEI). Mexico. 2026</p>
+        <p class="pub-title">Achieving Millimeter-Level Mimo Localization with Hybrid Vision Transformers and Synthetic Images. LII CLEI. Mexico. 2026</p>
         <div class="btn-row">
           <a class="btn-doi" href="https://doi.org/10.1109/CLEI71791.2026.11808740" target="_blank" rel="noopener">Open DOI</a>
           <a class="btn-doi" style="background:#475569" href="https://conferencia2026.clei.org/" target="_blank" rel="noopener">Event</a>
@@ -830,7 +830,7 @@ description: "Scientific publications, books, patents and software contributions
       </article>
       
       <article class="pub-card">
-        <p class="pub-title">Hybrid Neural Network-Based Indoor Localisation System for Mobile Robots Using CSI Data in a Robotics Simulator. 5th International Conference on Robotics, Computer Vision and Intelligent Systems (ROBOVIS). Portugal. 2025.</p>
+        <p class="pub-title">Hybrid Neural Network-Based Indoor Localisation System for Mobile Robots Using CSI Data in a Robotics Simulator. 5th ROBOVIS. Portugal. 2025.</p>
         <div class="btn-row">
           <a class="btn-doi" href="http://www.doi.org/10.1007/978-3-032-00986-9_11" target="_blank" rel="noopener">Open DOI</a>
           <a class="btn-doi" style="background:#475569" href="https://www.insticc.org/node/TechnicalProgram/robovis/2025/personDetails/1d6991cc-c792-4bba-990d-91aed2148de6" target="_blank" rel="noopener">Event</a>
@@ -838,27 +838,17 @@ description: "Scientific publications, books, patents and software contributions
       </article>
 
       <article class="pub-card">
-        <p class="pub-title">Phenotypes of non-alcoholic fatty liver disease (NAFLD) and all-cause mortality. 2022 Annual Meeting of the American College of Epidemiology, USA, 2022.</p>
-        <div class="btn-row"><a class="btn-doi" href="https://doi.org/10.1016/j.annepidem.2022.08.036" target="_blank" rel="noopener">Open DOI</a></div>
-      </article>
-
-      <article class="pub-card">
-        <p class="pub-title">Identification of risk zones for road safety through unsupervised learning algorithms. 16th LACCEI, Peru, 2018.</p>
-        <div class="btn-row"><a class="btn-doi" href="https://doi.org/10.18687/laccei2018.1.1.413" target="_blank" rel="noopener">Open DOI</a></div>
-      </article>
-
-      <article class="pub-card">
-        <p class="pub-title">Supervised learning algorithms for indoor localization fingerprinting using BLE4.0 Beacons. 4th IEEE LA-CCI, Peru, 2017.</p>
+        <p class="pub-title">Supervised learning algorithms for indoor localization fingerprinting using BLE4.0 Beacons. 4th IEEE LA-CCI. Peru. 2017.</p>
         <div class="btn-row"><a class="btn-doi" href="https://doi.org/10.1109/LA-CCI.2017.8285716" target="_blank" rel="noopener">Open DOI</a></div>
       </article>
 
       <article class="pub-card">
-        <p class="pub-title">Citizen security using Machine Learning algorithms through Open Data. 8th IEEE LATINCOM, Colombia, 2016.</p>
+        <p class="pub-title">Citizen security using Machine Learning algorithms through Open Data. 8th IEEE LATINCOM. Colombia. 2016.</p>
         <div class="btn-row"><a class="btn-doi" href="https://doi.org/10.1109/LATINCOM.2016.7811562" target="_blank" rel="noopener">Open DOI</a></div>
       </article>
 
       <article class="pub-card">
-        <p class="pub-title">Ray: Smart indoor/outdoor routes for the blind using Bluetooth 4.0 BLE. Procedia Computer Science (ANT), Madrid, 2016.</p>
+        <p class="pub-title">Ray: Smart indoor/outdoor routes for the blind using Bluetooth 4.0 BLE. Procedia Computer Science (ANT). Madrid. 2016.</p>
         <div class="btn-row"><a class="btn-doi" href="https://doi.org/10.1016/j.procs.2016.04.153" target="_blank" rel="noopener">Open DOI</a></div>
       </article>
     </div>
