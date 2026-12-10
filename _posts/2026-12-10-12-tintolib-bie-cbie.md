@@ -1,6 +1,6 @@
 ---
 layout: single
-published: false
+published: true
 mathjax: true
 title: "From BIE to Correlated BIE in TINTOlib: Floating-Point Encoding and Supervised Feature Ordering"
 date: 2026-12-10
