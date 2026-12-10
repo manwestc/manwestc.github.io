@@ -14,12 +14,15 @@ classes: wide-blog-post
 category: "TINTOlib"
 categories:
   - TINTOlib
+  - Synthetic Images
+  - Tabular-to-Image
 tags:
   - TINTOlib
   - BIE
   - cBIE
   - Tabular-to-Image
   - Synthetic Images
+  - Encoded Images
   - IEEE-754
   - Pearson Correlation
   - Feature Ordering
