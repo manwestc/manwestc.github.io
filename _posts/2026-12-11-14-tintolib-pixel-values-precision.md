@@ -65,7 +65,7 @@ header:
 - **Level:** Intermediate / Advanced.
 - **Source notebook:** [Download the complete executable notebook](/assets/notebooks/2026-12-11-14-tintolib-pixel-values-precision.ipynb).
 
-> **Evidence status.** The cover and Figures 1-2 are conceptual illustrations of representation contracts, not literal encoded arrays or an assertion that uint8 is binary in general. Figures 3-5 are reserved for the real outputs of the companion notebook. The notebook has been prepared against the documented 1.4.1 API; installation targets the latest compatible stable release. No execution result is assumed before the author runs the notebook. Section 12 discusses qualitative findings of a separate ongoing research manuscript; these are not new results of this tutorial or certification of a later release.
+> **Evidence status.** The cover and Figures 1-2 are conceptual illustrations of representation contracts, not literal encoded arrays or an assertion that uint8 is binary in general. Figures 3-5 are the saved outputs of the executed companion notebook. The recorded execution used TINTOlib 1.4.1, seed 42, 48 TRAIN and 16 VALIDATION observations (IGTD: TRAIN only). All 13 code cells completed without a recorded error, and the final receipt reports `PIXEL_CONTRACT_CHECKS_COMPLETED`. Installation targets the latest compatible stable release; the retained results document the 1.4.1 execution, not later versions. Section 12 discusses qualitative findings of a separate ongoing research manuscript; these are not new results of this tutorial or certification of a later release.
 
 ---
 
@@ -216,7 +216,7 @@ python -m pip install jupyter matplotlib pillow packaging
 
 In Jupyter or Colab, use `%pip install --upgrade TINTOlib` before importing the library. See the [latest official documentation](https://tintolib.readthedocs.io/en/latest/) for the current signatures. For historical reproducibility, record the exact installed release and dependencies used for a particular execution. A successful demonstration under one version does not certify future releases.
 
-We independently reconstruct the teaching dataset of the previous tutorials: 64 observations, six nonconstant finite numerical features, seed 42, stratified TRAIN (48) and VALIDATION (16) partitions. The source identifier and targets are kept outside the features. All common preprocessing and encoder state are fitted on TRAIN. We audit the paired file manifest and the problem CSV against the original input rows; no pairing by directory order is required. No historical dataset, neural training, HPO or reserved TEST is used.
+The executed notebook independently reconstructed the teaching dataset of the previous tutorials: 64 observations, six nonconstant finite numerical features, seed 42, stratified TRAIN (48) and VALIDATION (16) partitions. The source identifier and targets were kept outside the features. Shared preprocessing and encoder state were fitted on TRAIN. The paired file manifests and problem CSVs were checked against the original input rows for all 432 encoder-observation pairs (seven configurations on TRAIN and six on VALIDATION); no pairing by directory order was required. The recorded environment was Python 3.11.18, TINTOlib 1.4.1, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.6.1, Matplotlib 3.9.4 and Pillow 10.3.0. No historical dataset, neural training, HPO or reserved TEST was used.
 
 There is one deliberate restriction: the historical IGTD native rasterization uses the extrema of the entire cohort supplied to `transform`. Although its feature mapping is fitted on TRAIN, the native intensity calculation is cohort-dependent. We therefore export IGTD on TRAIN only in this tutorial, not on the held-out cohort. This avoids presenting a transductive intensity normalization as an inductive validation pipeline. The other examples export both partitions using the fitted state. The same fixed TRAIN observation is used for cross-method illustrations; the Clusters quantization figure inspects a fixed VALIDATION observation.
 
@@ -235,7 +235,9 @@ igtd_encoder = IGTD(problem="classification", scale=[3, 3],
                     cmap="gray", random_seed=42, format="both")
 ```
 
-TINTO uses its default PCA mapping, and IGTD uses a small fixed layout optimization budget (not a search). The expected native shapes are `(20, 20)` and `(3, 3)`; the associated PNGs have an additional four-channel axis. After verifying the manifest, we compare the actual decoded PNG of the selected observation with Matplotlib's rendering of the stored scalar array using the method's own colormap. We then apply `viridis` to that *same* native array as an explicitly labelled display control and compute its luma. This is not a REFINED experiment and no separate fit is needed for the display control. The figure will show native intensity, actual rendered image, controlled chromatic image and derived luma.
+TINTO uses its default PCA mapping, and IGTD uses a small fixed layout optimization budget (not a search). The execution confirmed native HW shapes of `(20, 20)` and `(3, 3)` and decoded RGBA PNGs with opaque alpha. For the selected TRAIN observation (source ID 1280), the actual PNG matched Matplotlib's rendering of the stored scalar array using the method's own colormap exactly, in both encoders. We then applied `viridis` to that *same* native array as an explicitly labelled display control and computed its luma. This is not a REFINED experiment and no separate fit was needed for the display control. Figure 3 shows native intensity, actual rendered image, controlled chromatic image and derived luma.
+
+Across the entire TRAIN cohort, the observed native range was 0-1 for TINTO and 0-255 for IGTD. TINTO VALIDATION ranged from 0 to approximately 0.824568. These are observed ranges under the teaching recipe, not universal bounds on future data. The selected IGTD native array ranged from approximately 95.016676 to 255. Per-image display scaling therefore remains distinct from the cohort-dependent native intensity calculation. The comparison illustrates how the same native array can have different displayed colours and luma without any change to its stored scalar values.
 
 ```python
 import matplotlib as mpl
@@ -253,7 +255,7 @@ luma = rgba[..., :3].astype(np.float64) @ np.array([0.2989, 0.5870, 0.1140])
 
 *(Figure 3. Same fixed TRAIN observation under two mapping encoders. The controlled viridis and luma are derived display views of the actual native arrays. Output generated by the executed notebook.)*
 {% else %}
-*Figure 3 will appear when the reviewed notebook output is uploaded.*
+*Figure 3 was generated by the executed notebook. If the image is not displayed, consult the corresponding output in the companion notebook.*
 {% endif %}
 
 ### 7.2. BIE 32 versus 64 bits
@@ -268,7 +270,7 @@ bie_models = {
 }
 ```
 
-The two independently created classic BIE encoders are fitted on identical training rows. Both NPY arrays must be binary uint8, and their decoded PNG RGB planes must match the corresponding native raster exactly. The figure labels the actual shapes, dtype and NPY file sizes, alongside the uncompressed payload. The comparison verifies the binary image contract, not equality between the 32- and 64-bit bit patterns. There is no prediction score in this demonstration.
+The two independently created classic BIE encoders were fitted on identical training rows. For both TRAIN and VALIDATION, all native NPY arrays were binary uint8, and every decoded PNG RGB plane matched its corresponding native raster exactly (alpha was 255). Figure 4 shows the same TRAIN observation, source ID 1280, at both bit widths. The native payload increased from 192 to 384 bytes, whereas the complete NPY file increased from 320 to 512 bytes. Both arrays stored one byte per cell. The comparison verifies the binary image contract, not equality between the 32- and 64-bit bit patterns. There is no prediction score in this demonstration.
 
 {% assign t14_f04 = site.static_files | where: "path", "/images/Blog/2026-12-11-14-bie-precision-payload.png" | first %}
 {% if t14_f04 %}
@@ -276,7 +278,7 @@ The two independently created classic BIE encoders are fitted on identical train
 
 *(Figure 4. Same fixed TRAIN observation, different IEEE-754 bit widths, both uint8. Actual array payload and NPY file size are labelled. Output generated by the executed notebook.)*
 {% else %}
-*Figure 4 will appear when the reviewed notebook output is uploaded.*
+*Figure 4 was generated by the executed notebook. If the image is not displayed, consult the corresponding output in the companion notebook.*
 {% endif %}
 
 ### 7.3. Monochrome and RGB Clusters examples
@@ -294,7 +296,7 @@ mix_float = Clusters(problem="unsupervised", algorithm="mixMethod",
                      random_seed=42, n_init=1, format="both", npy_dtype="float64")
 ```
 
-The three configurations fit independently on X-only TRAIN. We do not assume that separately fitted models have identical latent states. The uint8 configuration must match its own decoded PNG exactly. For each float64 configuration, the expected PNG is obtained by clipping and rounding that configuration's own native array. For mixMethod, the expected native and PNG shapes are `(2, 2, 3)` per sample, and the unused B plane must be zero. The following comparison uses the actual paired arrays from a manifest entry:
+The three configurations were fitted independently on X-only TRAIN. We do not assume that separately fitted models have identical latent states. Across both splits, the uint8 configuration matched its own decoded PNG exactly, and both float64 configurations reproduced their own decoded PNG exactly after the documented clipping and rounding. The mixMethod arrays and decoded PNGs had shape `(2, 2, 3)` per sample, and every value in the unused B plane was zero. The following comparison uses the actual paired arrays from a manifest entry:
 
 ```python
 # native_float and decoded_png belong to the same paired export.
@@ -306,7 +308,16 @@ round_displacement = np.abs(clipped - quantized.astype(np.float64))
 assert round_displacement.max() <= 0.5 + 1e-12
 ```
 
-We record the minimum and maximum and counts of values outside the nominal range for both splits, including structural zeros. A count of out-of-range values is an observed diagnostic, not an expectation that every holdout must exceed the training range. The figure annotates a fixed validation observation and the separate channel planes of the RGB array. Its raw float panels use nominal display limits but annotate actual values, so the colour display does not hide a numeric excursion.
+The notebook recorded the minimum and maximum and counts of values outside the nominal range for both splits, including structural zeros. Figure 5 annotates the fixed VALIDATION observation (source ID 1266) and the separate channel planes of the RGB array. Its raw float panels use nominal display limits but annotate actual values. The rounding and clipping diagnostics for the complete cohorts were as follows:
+
+| Float64 configuration | Split | Values above 255 / cells | Max. clipping displacement | Max. rounding displacement |
+| :--- | :--- | ---: | ---: | ---: |
+| Clusters K-means | TRAIN | 1 / 192 | 2.84e-14 | 0.499065 |
+| Clusters K-means | VALIDATION | 0 / 64 | 0 | 0.497470 |
+| mixMethod | TRAIN | 0 / 576 | 0 | 0.499221 |
+| mixMethod | VALIDATION | 1 / 192 | 1.88e-6 | 0.491849 |
+
+No cell was below zero. All rounding displacements were at most 0.5 intensity units. The two positive excursions above 255 were numerically very small; their clipping displacements do not demonstrate substantial saturation in this fixture. The separate analytical example in the notebook (including -20 and 270) illustrates how clipping can be much larger than rounding. Counts include unused channel cells and must not be interpreted as counts of original features. These diagnostics describe the observed numerical behavior, not predictive performance or a general guarantee for holdout data.
 
 {% assign t14_f05 = site.static_files | where: "path", "/images/Blog/2026-12-11-14-clusters-precision-channels.png" | first %}
 {% if t14_f05 %}
@@ -314,24 +325,26 @@ We record the minimum and maximum and counts of values outside the nominal range
 
 *(Figure 5. Fixed VALIDATION observation, monochrome and mixMethod float64 configurations. Raw values, clipped values, decoded pixels and rounding displacement are distinct. The R/G latent channels and zero-filled B plane are shown separately. Output generated by the executed notebook.)*
 {% else %}
-*Figure 5 will appear when the reviewed notebook output is uploaded.*
+*Figure 5 was generated by the executed notebook. If the image is not displayed, consult the corresponding output in the companion notebook.*
 {% endif %}
 
 ## 8. Inspecting the file and array contracts
 
-The notebook produces `pixel_contracts.csv` with the actual observations' array shapes, dtypes, min/max values, decoded PNG modes, native array payloads and on-disk logical file sizes. The row at index zero is chosen in advance in each split. The resulting CSV is the appropriate source for the measured byte counts. The following table gives **analytical expectations** from the configured shapes, not measured file sizes.
+The executed notebook produced `pixel_contracts.csv` with actual array shapes, dtypes, min/max values, decoded PNG modes, native array payloads and on-disk logical file sizes. The row at index zero was chosen in advance in each split. The following table reports the actual measurements for the same selected TRAIN observation (source ID 1280), as printed by the notebook. All seven native shapes and payloads matched the analytical expectations.
 
-| Example | Native shape | Native dtype | Native payload | PNG mode |
-| :--- | :--- | :--- | ---: | :--- |
-| TINTO | `(20,20)` | float64 | 3,200 B | RGBA |
-| IGTD (TRAIN only) | `(3,3)` | float64 | 72 B | RGBA |
-| BIE 32 | `(6,32)` | uint8 | 192 B | RGBA |
-| BIE 64 | `(6,64)` | uint8 | 384 B | RGBA |
-| Clusters K=4 uint8 | `(2,2)` | uint8 | 4 B | L |
-| Clusters K=4 float64 | `(2,2)` | float64 | 32 B | L |
-| mixMethod K=4 float64 | `(2,2,3)` | float64 | 96 B | RGB |
+| Example | Native shape / dtype | Payload (B) | NPY file (B) | PNG mode | PNG file (B) |
+| :--- | :--- | ---: | ---: | :--- | ---: |
+| TINTO | `(20,20)` / float64 | 3,200 | 3,328 | RGBA | 218 |
+| IGTD (TRAIN only) | `(3,3)` / float64 | 72 | 200 | RGBA | 187 |
+| BIE 32 | `(6,32)` / uint8 | 192 | 320 | RGBA | 261 |
+| BIE 64 | `(6,64)` / uint8 | 384 | 512 | RGBA | 329 |
+| Clusters K=4 uint8 | `(2,2)` / uint8 | 4 | 132 | L | 71 |
+| Clusters K=4 float64 | `(2,2)` / float64 | 32 | 160 | L | 71 |
+| mixMethod K=4 float64 | `(2,2,3)` / float64 | 96 | 224 | RGB | 79 |
 
-A 4-byte raster does not imply a 4-byte NPY file. Nor does a 96-byte RGB float payload imply three independent observations. Actual file sizes are obtained from the filesystem (`Path.stat().st_size`), while `a.nbytes` reports the uncompressed native array payload. `b.nbytes` describes the decoded PNG array, not the compressed file. The notebook checks these representations, but does not benchmark I/O, memory allocation or training. Do not rank encoders using the payload table: the methods represent different quantities and use different geometries.
+In these individual files the NPY container added 128 bytes to each native payload. This observed overhead is not a universal NPY header size. The compressed PNG sizes varied with the rendered content. Although each selected PNG file was smaller than its paired NPY, this small teaching example is not a dataset-wide storage benchmark and does not establish a general compression or performance advantage.
+
+A 4-byte raster does not imply a 4-byte NPY file. Nor does a 96-byte RGB float payload imply three independent observations. Actual file sizes are obtained from the filesystem (`Path.stat().st_size`), while `a.nbytes` reports the uncompressed native array payload. `b.nbytes` describes the decoded PNG array, not the compressed file. The notebook verified these representations, but did not benchmark I/O, memory allocation or training. Do not rank encoders using the payload table: the methods represent different quantities and use different geometries.
 
 ## 9. Structural support, background and padding
 
@@ -380,7 +393,7 @@ Our ongoing work on spatial morphology in tabular-to-image learning (*Spatial Mo
 
 ## 13. Conclusions
 
-Native NPY is valuable because it exposes the encoder-specific numerical array directly. MappingMethod scalar float64 arrays, BIE binary uint8 arrays and Clusters latent HW/HWC rasters are different representation contracts. IEEE-754 bit width, storage dtype and channel count are distinct controls. Quantization must distinguish clipping from rounding; scalar-to-colour rendering must distinguish channel semantics from native intensity. The companion notebook is designed to verify these contracts and generate three real figures from a small independent teaching dataset. It does not measure predictive superiority. The ongoing morphology study reinforces why numerical representation, structural support and model-input consistency matter. The next article will focus on explicit conversion rather than native raster generation.
+Native NPY is valuable because it exposes the encoder-specific numerical array directly. MappingMethod scalar float64 arrays, BIE binary uint8 arrays and Clusters latent HW/HWC rasters are different representation contracts. IEEE-754 bit width, storage dtype and channel count are distinct controls. Quantization must distinguish clipping from rounding; scalar-to-colour rendering must distinguish channel semantics from native intensity. The executed companion notebook verified these contracts and generated Figures 3-5 from a small independent teaching dataset using TINTOlib 1.4.1. It confirmed the selected scalar-to-PNG rendering contracts, exact BIE and quantized Clusters within-pair equality, the mixMethod channel layout and the rounding bound, while distinguishing actual file sizes from array payloads. It did not measure predictive superiority. The ongoing morphology study reinforces why numerical representation, structural support and model-input consistency matter. The next article will focus on explicit conversion rather than native raster generation.
 
 ## 14. Exercises
 
