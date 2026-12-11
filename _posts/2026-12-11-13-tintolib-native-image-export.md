@@ -16,6 +16,7 @@ categories:
   - TINTOlib
   - Synthetic Images
   - Tabular-to-Image
+  - APIs
 tags:
   - TINTOlib
   - Tabular-to-Image
