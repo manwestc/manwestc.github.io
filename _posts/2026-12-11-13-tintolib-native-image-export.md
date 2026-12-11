@@ -59,11 +59,12 @@ header:
 - **Affiliation:** Dpt. of Artificial Intelligence, Universidad Nacional de Educación a Distancia (UNED), Spain
 - **Role:** Researcher, Professor, and TINTOlib Python Library Developer
 - **License:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) unless otherwise stated. The TINTOlib package has its own license.
-- **Software:** TINTOlib 1.4.1.
+- **Software:** [TINTOlib (latest stable release)](https://pypi.org/project/TINTOlib/). Demonstrations and recorded outputs verified with version 1.4.1.
+- **Official documentation:** [English (latest)](https://tintolib.readthedocs.io/en/latest/) · [Spanish (latest)](https://tintolib.readthedocs.io/es/latest/).
 - **Level:** Intermediate / Advanced.
 - **Source notebook:** [Download the complete executable notebook](/assets/notebooks/2026-12-11-13-tintolib-native-image-export.ipynb).
 
-> **Evidence status.** The cover and Figures 1–3 are conceptual illustrations of the documented export contract. Figures 4–5 are reserved for the real outputs of the companion notebook and appear when the corresponding PNG files are available. The notebook is prepared for TINTOlib 1.4.1; no notebook output is assumed before execution. Section 13.1 separately discusses qualitative observations from ongoing research on synthetic-image morphology and numerical representation; they are not results of this teaching notebook or a validation of the 1.4.1 release.
+> **Evidence status.** The cover and Figures 1–3 are conceptual illustrations of the documented export contract, not literal numerical arrays. Figures 4–5 are the actual saved outputs of the companion notebook, executed with TINTOlib 1.4.1 on 48 TRAIN and 16 VALIDATION observations (seed 42). All 12 original code cells completed without a recorded error; the final receipt reports `EXPORT_CHECKS_COMPLETED`. The installation instructions now target the latest compatible stable release, but the retained outputs document the original 1.4.1 execution, not a new run under a later release. Section 13.1 separately discusses qualitative observations from ongoing research on synthetic-image morphology and numerical representation; they are not results of this teaching notebook or a validation of the library release.
 
 ---
 
@@ -86,7 +87,7 @@ The video overview will be available here once the accompanying MP4 is uploaded.
 
 ## Learning objectives
 
-By the end of this tutorial you should be able to select a native export format in TINTOlib 1.4.1, identify which encoders support it, trace the same observation across PNG and NumPy files, and check the numerical and spatial meaning of the resulting arrays. You will also learn to distinguish image storage from image representation and to preserve the alignment of visual and tabular inputs without introducing data leakage.
+By the end of this tutorial you should be able to select a native export format in TINTOlib (introduced or extended in release 1.4.1), identify which encoders support it, trace the same observation across PNG and NumPy files, and check the numerical and spatial meaning of the resulting arrays. You will also learn to distinguish image storage from image representation and to preserve the alignment of visual and tabular inputs without introducing data leakage.
 
 ## 1. Why move beyond PNG?
 
@@ -192,11 +193,14 @@ Only the five mapping-based classes write `features_positions.csv`. Its columns 
 *(Figure 3. Illustrative dual-output tree and manifest for sample 0 in class 0. Regression and unsupervised output use an images subdirectory. Positions CSV is exclusive to mapping methods.)*
 ## 6. A reproducible teaching dataset
 
-Install the exact release used by this series in a clean environment:
+Install or upgrade to the latest compatible stable TINTOlib release from PyPI in a clean environment:
 
 ```bash
-pip install TINTOlib==1.4.1 jupyter matplotlib pillow
+python -m pip install --upgrade TINTOlib
+python -m pip install jupyter matplotlib pillow packaging
 ```
+
+In Jupyter or Colab, use `%pip install --upgrade TINTOlib` in the active notebook environment. Restart the kernel if the package was previously imported, then run the checks. The notebook records the actual installed version; its displayed results were produced with 1.4.1. For exact historical reproduction, use the recorded 1.4.1 environment rather than assuming later releases are numerically identical. Consult the [latest official documentation](https://tintolib.readthedocs.io/en/latest/) for the current API. The capability tables in this article describe the documented 1.4.1 baseline.
 The complete notebook is self-contained and records the installed package versions. It creates a new run directory, rather than overwriting a previous export. It independently reconstructs the six-feature teaching dataset introduced in Tutorial 12, with two latent factors and a binary and continuous target. No historical experiment or private dataset is accessed. The split uses seed 42 with 48 TRAIN and 16 VALIDATION observations. All preprocessing, mapping and clustering state is fitted on TRAIN. The validation data demonstrates out-of-sample export; it is not used to select a model or hyperparameter.
 
 The example uses the same feature rows in three distinct input contracts: classification, regression and unsupervised. The source identifier is held outside the features. The three tasks here are chosen to illustrate the corresponding directory and CSV conventions, not to compare learning algorithms by predictive performance.
@@ -236,7 +240,7 @@ for fmt, encoder in bie_models.items():
     roots = export_splits(encoder, "classification", f"bie_{fmt}")
     bie[fmt] = audit_splits(roots, "classification", fmt)
 ```
-For each split, the notebook will compare the single-format NPY with the paired NPY and the single-format PNG with the decoded paired PNG. At fixed BIE preprocessing and precision, the expected numerical shape for six features is `(6, 32)` per observation, independent of the output extension. The decoded PNG is RGBA with a trailing channel axis. The first three channels should reproduce the binary intensity matrix, and alpha should be opaque. The equality is between decoded pixel arrays, not between compressed PNG file bytes or metadata.
+For each split, the executed notebook compared the single-format NPY with the paired NPY and the single-format PNG with the decoded paired PNG. At fixed BIE preprocessing and precision, the native numerical shape for six features is `(6, 32)` per observation. The decoded PNG has shape `(6, 32, 4)` (RGBA). Its first three channels reproduced the binary intensity matrix exactly, and alpha was opaque for every observation in both splits. The equality is between decoded pixel arrays, not between compressed PNG file bytes or metadata.
 
 ```python
 pair = bie["both"]["VALIDATION"]
@@ -248,7 +252,7 @@ for channel in range(3):
     np.testing.assert_array_equal(pair["png"][..., channel], pair["npy"])
 assert (pair["png"][..., 3] == 255).all()
 ```
-These expectations are derived from the published implementation and will be checked against the actual files. They are not a general equivalence statement for all encoders. A lossless binary example is especially helpful because it separates the representation itself from the wrapper used to store and decode it.
+**Observed result (1.4.1):** all 48 TRAIN and 16 VALIDATION observations passed the exact single/dual BIE comparisons. These checks concern decoded arrays and do not establish equivalence for all encoders. A lossless binary example is especially helpful because it separates the representation itself from the wrapper used to store and decode it.
 
 ## 8. A scalar native raster with TINTO
 
@@ -270,7 +274,7 @@ $$
 H_z=zH,\qquad W_z=zW.
 $$
 
-A base coordinate with zero-based row **r** and column **c** occupies the block of rows from zr to zr + z − 1 and columns from zc to zc + z − 1. The native NPY already includes the zoom. Applying zoom a second time during loading would silently change the representation. The notebook checks the expected 40 × 40 output, the repeated blocks and the equality of the coordinate CSV between TRAIN and VALIDATION. It does not assert that every feature location is unique, nor that enlarging the raster creates new information.
+A base coordinate with zero-based row **r** and column **c** occupies the block of rows from zr to zr + z − 1 and columns from zc to zc + z − 1. The native NPY already includes the zoom. Applying zoom a second time during loading would silently change the representation. The executed notebook confirmed the 40 × 40 output, exact repeated blocks and equality of the coordinate CSV between TRAIN and VALIDATION. In this fitted example, `proxy` and `signal` share the pre-zoom coordinate (row 15, column 12): the six features occupy five distinct assigned grid positions. Under this unblurred TINTO recipe, a later write can overwrite an earlier value at a coincident coordinate. The NPY preserves the raster after that encoding step, not the separate values of every original feature. Zoom repeats the resulting cells without adding information or resolving the collision. This is a structural observation, not an estimate of predictive information loss.
 
 ## 9. Native Clusters output: quantized or pre-quantization?
 
@@ -292,36 +296,47 @@ for kind, encoder in cluster_models.items():
     roots = export_splits(encoder, "unsupervised", f"clusters_{kind}")
     clusters[kind] = audit_splits(roots, "unsupervised", "both", xonly_zero=True)
 ```
-The notebook fits these two small independent configurations on the same X-only training split. It verifies the pixel contract *within each pair* rather than assuming that independently fitted models are numerically identical. In the first configuration the decoded L-mode PNG should equal the native uint8 array. In the second, the PNG should equal the result of quantizing that pair's native float array:
+The notebook fits these two small independent configurations on the same X-only training split. It verifies the pixel contract *within each pair* rather than assuming that independently fitted models are numerically identical. In the executed 1.4.1 notebook, the decoded L-mode PNG equalled the native uint8 array exactly for every observation in the first configuration. In the second configuration, the PNG exactly matched the result of quantizing that pair's native float array:
 
 $$
 Q(a)=\operatorname{uint8}\left(\operatorname{clip}(\operatorname{rint}(a),0,255)\right).
 $$
 
-Rounding and clipping may lose information; the storage choice does not establish a performance advantage. The following tutorial will investigate dtype and channel semantics more thoroughly, and Tutorial 16 will distinguish global scaling, clipping and quantization in a dedicated example.
+Both within-pair checks passed for all 48 TRAIN and 16 VALIDATION observations. The observed validation float64 range was approximately 4.793596 to 229.284111, whereas the validation uint8 configuration ranged from 5 to 229. These two configurations were fitted separately, so the exact equality assertion is within each paired export, not between the independently fitted float64 and uint8 arrays. The observed validation range does not demonstrate a substantial out-of-range clipping case; the tiny TRAIN overshoot above 255 is floating-point roundoff. Rounding and clipping may lose information; the storage choice does not establish a performance advantage. The following tutorial will investigate dtype and channel semantics more thoroughly, and Tutorial 16 will distinguish global scaling, clipping and quantization in a dedicated example.
 
 ## 10. Inspecting the actual native and rendered outputs
 
-The notebook selects validation row zero before inspecting any synthetic image. This is the same source observation across BIE, TINTO and Clusters because all three input contracts share the source ID and split lineage. The figure is designed to display four pairs, one per configuration. Native float arrays are visualized using a colormap solely for inspection, with their own colorbars; the decoded PNG is displayed as stored. Native uint8 grayscale arrays use the fixed [0, 255] display interval. No visual difference across algorithms establishes an improvement in the predictive task, and the methods need not share geometry, intensity semantics or channel count.
+The notebook selected validation row zero before inspecting any synthetic image. Its observed source ID is **1266**, shared across BIE, TINTO and Clusters because all three input contracts use the same split lineage. Figure 4 displays four real pairs, one per configuration. Native float arrays are visualized using a colormap solely for inspection, with their own colorbars; the decoded PNG is displayed as stored. Native uint8 grayscale arrays use the fixed [0, 255] display interval. No visual difference across algorithms establishes an improvement in the predictive task, and the methods need not share geometry, intensity semantics or channel count.
 
 {% assign t13_f04 = site.static_files | where: "path", "/images/Blog/2026-12-11-13-native-pairs.png" | first %}
 {% if t13_f04 %}
 ![Real paired native NPY and decoded PNG examples for BIE, TINTO and Clusters](/images/Blog/2026-12-11-13-native-pairs.png)
 
-*(Figure 4. Same pre-specified validation observation under four export configurations. Native arrays and decoded PNGs are displayed with their actual shapes and dtypes/modes. Generated by the executed notebook.)*
+*(Figure 4. Source ID 1266, the pre-specified validation observation, under four export configurations. Native arrays and decoded PNGs are displayed with their actual shapes and dtypes/modes. The display colormaps of native float arrays are for visualization only. Generated by the executed notebook with TINTOlib 1.4.1.)*
 {% else %}
-*Figure 4 will appear when the reviewed notebook output is available in the images directory.*
+*Figure 4 was generated by the executed notebook and is available in the accompanying figure package.*
 {% endif %}
-The second output figure focuses on the TINTO coordinate contract. The unzoomed view is obtained by subsampling one cell from each verified repeated block in the native 40 × 40 array. Feature positions are read from the CSV; the zoomed positions are marked at the centers of the corresponding blocks. Coincident feature coordinates may overlap, and the table retains each feature's identity. Both scalar views use the same display limits.
+The second output figure focuses on the TINTO coordinate contract. The unzoomed view is obtained by subsampling one cell from each verified repeated block in the native 40 × 40 array. Feature positions are read from the CSV; the zoomed positions are marked at the centers of the corresponding blocks. Coincident feature coordinates may overlap, and the table retains each feature's identity. Both scalar views use the same display limits. The coordinate table shows the coincident `proxy` and `signal` assignments. With zoom 2, this position becomes a single repeated 2 × 2 block at rows 30–31 and columns 24–25, rather than two independent feature locations.
 
 {% assign t13_f05 = site.static_files | where: "path", "/images/Blog/2026-12-11-13-mapping-zoom.png" | first %}
 {% if t13_f05 %}
 ![Real TINTO base grid, zoomed native raster and feature positions table](/images/Blog/2026-12-11-13-mapping-zoom.png)
 
-*(Figure 5. Pre-zoom grid and exported TINTO raster for the fixed validation observation, using the actual features_positions.csv. Generated by the executed notebook.)*
+*(Figure 5. Pre-zoom grid and exported TINTO raster for source ID 1266, using the actual features_positions.csv. Six features map to five distinct positions; the coincident assignments remain visible in the table. Generated by the executed notebook with TINTOlib 1.4.1.)*
 {% else %}
-*Figure 5 will appear when the reviewed notebook output is available in the images directory.*
+*Figure 5 was generated by the executed notebook and is available in the accompanying figure package.*
 {% endif %}
+### Observed export summary (TINTOlib 1.4.1)
+
+| Configuration | Native shape and dtype | Decoded PNG shape and mode | TRAIN | VALIDATION |
+| :--- | :--- | :--- | ---: | ---: |
+| BIE | 6 × 32, `uint8` | 6 × 32 × 4, RGBA | 48 | 16 |
+| TINTO | 40 × 40, `float64` | 40 × 40 × 4, RGBA | 48 | 16 |
+| Clusters (`uint8`) | 2 × 2, `uint8` | 2 × 2, L | 48 | 16 |
+| Clusters (`float64`) | 2 × 2, `float64` | 2 × 2, L | 48 | 16 |
+
+These are per-observation shapes read from actual exports; the counts refer to the same underlying observations across configurations, not independent samples. Visually similar TINTO images do not establish numerical identity: the left panel is a display rendering of the scalar NPY and the right panel is the decoded PNG. No neural-network performance comparison is made.
+
 For a hybrid architecture, these checks also have a practical implication: the correct tabular branch should be joined to the correct synthetic image by a stable sample key. Never pair two directories by assuming that sorted filenames encode the same global IDs, particularly in classification where subfolders are determined by the class. A manifest and the explicit split lineage are preferable to implicit traversal order.
 
 ## 11. PNG-only encoders and the scope of conversion
@@ -333,17 +348,17 @@ bar = BarGraph(problem="classification", pixel_width=2, gap=1, zoom=1)
 bar.fit(frames["classification"]["TRAIN"])
 bar.transform(frames["classification"]["TRAIN"], str(RUN / "bargraph_png" / "train"))
 ```
-The notebook exports this small TRAIN-only control and checks the L-mode PNG and problem CSV. It does not claim that assigning `format="npy"` would create a native raster. The new image I/O conversion functions can decode PNG pixels into NPY arrays; those APIs are intentionally left for Tutorial 15. Conversion is a different stage of the pipeline from native export, and a converted NPY cannot in general reconstruct the scalar data that preceded an arbitrary rendering operation.
+The executed notebook exported this small TRAIN-only control and checked the L-mode PNG and problem CSV for all 48 observations. The actual per-observation PNG shape was 19 × 19. It does not claim that assigning `format="npy"` would create a native raster. The new image I/O conversion functions can decode PNG pixels into NPY arrays; those APIs are intentionally left for Tutorial 15. Conversion is a different stage of the pipeline from native export, and a converted NPY cannot in general reconstruct the scalar data that preceded an arbitrary rendering operation.
 
 ## 12. Destination safety, manifest integrity and reproducibility
 
 Dual export requires a new or empty regular directory. An existing non-empty directory raises `FileExistsError`, while a symlink or non-directory is rejected with `ValueError`. `fit_transform` checks the dual destination before fitting. This guard is important: running again in a partially populated folder could otherwise mix files from different encoders or fits. Choose an isolated run directory and a separate subdirectory for each split, method and export recipe. Do not remove an existing experiment directory merely to make a notebook run again.
 
-The implementation stages paired files and validates route counts, uniqueness, matching subfolders and filename stems before publishing the root CSVs. When export fails, it attempts to remove the artifacts created by the run and clean empty directories. This is **best-effort filesystem rollback**, not a database transaction or a guarantee of global atomicity across arbitrary failures. Do not share one output directory among concurrent writers. The teaching notebook checks the occupied-directory guard only, without deliberately inducing a partial write or repeating a release validation suite.
+The implementation stages paired files and validates route counts, uniqueness, matching subfolders and filename stems before publishing the root CSVs. When export fails, it attempts to remove the artifacts created by the run and clean empty directories. This is **best-effort filesystem rollback**, not a database transaction or a guarantee of global atomicity across arbitrary failures. Do not share one output directory among concurrent writers. The executed teaching notebook recorded the expected `FileExistsError` when attempting to export to an occupied directory. It checks this guard only, without deliberately inducing a partial write or repeating a release validation suite.
 
 A few principles are particularly useful in a scientific pipeline:
 
-- Pin the release and record the preprocessing, encoder parameters, geometry, dtype, layout and export mode.
+- Record the actual installed release, preprocessing, encoder parameters, geometry, dtype, layout and export mode. Pin those versions when reproducing a specific experiment; use the current stable release for new tutorials and check compatibility before changing a frozen pipeline.
 - Split the observations before fitting the scaler, learned mapping or clustering state. Reuse that state on every held-out observation.
 - Record observation identity and preserve the feature schema. Audit the problem CSV and dual manifest before preparing tensors.
 - Treat a PNG as a rendered image, not as the original numerical array; identify exactly which channels and scale the loader produces.
@@ -390,7 +405,7 @@ These observations support a central methodological rule: **select an export for
 
 TINTOlib 1.4.1 expands native numerical export to BIE/cBIE and Clusters, and adds a paired PNG/NPY mode to seven encoders. The five mapping classes retain their scalar float64 native raster, while BIE and Clusters follow different numerical contracts. Paired manifests, consistent fitting, explicit sample lineage and correctly interpreted pre-zoom coordinates allow a research pipeline to preserve the relationship between visual and tabular representations. Native array storage and rendered pixels should be treated as distinct objects unless equivalence has been established for the specific method and configuration.
 
-The companion notebook is designed to verify these contracts on a small independent teaching dataset and to produce the real comparison figures. It does not train a neural network or report predictive superiority. The separate research observations in Section 13.1 reinforce the need for a consistent model-input contract, controlled numerical comparisons and an explicit computational-cost measurement rather than an assumed NPY advantage. The next article will focus on what the pixel values and data types actually mean.
+The companion notebook verified these contracts with TINTOlib 1.4.1 on a small independent teaching dataset (48 TRAIN, 16 VALIDATION) and produced Figures 4–5. It recorded exact BIE and Clusters within-contract comparisons, TINTO spatial repetition and shared pre-zoom positions, the PNG-only BarGraph control and the occupied-destination refusal. The observed TINTO collision also illustrates that native numerical storage is not synonymous with preservation of every original feature value. It does not train a neural network or report predictive superiority. The separate research observations in Section 13.1 reinforce the need for a consistent model-input contract, controlled numerical comparisons and an explicit computational-cost measurement rather than an assumed NPY advantage. The next article will focus on what the pixel values and data types actually mean.
 
 ## 15. Exercises
 
@@ -402,11 +417,11 @@ The companion notebook is designed to verify these contracts on a small independ
 
 ## 16. References and resources
 
-- **TINTOlib**. Code: [GitHub](https://github.com/oeg-upm/TINTOlib) · [PyPI 1.4.1](https://pypi.org/project/TINTOlib/1.4.1/).
+- **TINTOlib**. Code: [GitHub](https://github.com/oeg-upm/TINTOlib) · [PyPI (latest stable release)](https://pypi.org/project/TINTOlib/).
 - **TINTOlib crash course** (notebooks and videos): https://github.com/oeg-upm/TINTOlib-Crash_Course
-- **Versioned references:** [native synthetic image export guide](https://github.com/oeg-upm/TINTOlib-Documentation/blob/a83e7b916accf666fd3fe40d35dc2fac06ff4efe/docs/source/image_export.rst), [export lifecycle](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/abstractImageMethod.py), [mapping export](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/mappingMethod.py), [BIE](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/bie.py), [Clusters](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/clusters.py), [image I/O](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/utils/image_io.py), and [changelog](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/CHANGELOG.md).
+- **Versioned references (historical 1.4.1 contract, retained for reproducibility):** [native synthetic image export guide](https://github.com/oeg-upm/TINTOlib-Documentation/blob/a83e7b916accf666fd3fe40d35dc2fac06ff4efe/docs/source/image_export.rst), [export lifecycle](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/abstractImageMethod.py), [mapping export](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/mappingMethod.py), [BIE](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/bie.py), [Clusters](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/clusters.py), [image I/O](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/TINTOlib/utils/image_io.py), and [changelog](https://github.com/oeg-upm/TINTOlib/blob/d6283cd7f15946183f5ab7edc8b547aa39a5fbc4/CHANGELOG.md).
 - **Blogs & Tutorials**: https://www.manuelcastillo.eu/blog/
-- **TINTOlib Official Documentation.**
+- **TINTOlib Official Documentation (latest).**
   - [English documentation](https://tintolib.readthedocs.io/en/latest/)
   - [Spanish documentation](https://tintolib.readthedocs.io/es/latest/)
 
