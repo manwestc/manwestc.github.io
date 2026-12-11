@@ -1,6 +1,6 @@
 ---
 layout: single
-published: false
+published: true
 mathjax: true
 title: "Beyond PNG: Native Numerical Image Export with TINTOlib"
 date: 2026-12-11
