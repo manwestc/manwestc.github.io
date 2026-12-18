@@ -235,12 +235,16 @@ description: "List of competitive research and development projects led or co-le
         <span class="pill">🆔 101324075</span>
         <span class="pill">📅 Oct. 2026 – Oct. 2029</span>
         <span class="pill">📍 Spain · Sweden · Italy · Chile · Peru · Colombia · Panama</span>
-        <a class="pill" href="https://qc3ai-la.utp.ac.pa/" target="_blank" rel="noopener noreferrer">🔗 Project Website
-  </a>
+        <a class="pill" href="https://qc3ai-la.utp.ac.pa/" target="_blank" rel="noopener noreferrer">🔗 Project Website</a>
       </div>
     </article>
-    
-    <article class="proj-card ongoing">
+  
+  </div>
+
+  <div class="subhead" style="margin-top:1rem">🔵 Completed</div>
+  <div class="proj-grid">
+
+    <article class="proj-card completed">
       <h3 class="proj-title">
         <span class="proj-role">Investigator Principal</span>
       </h3>
@@ -252,7 +256,7 @@ description: "List of competitive research and development projects led or co-le
       </div>
     </article>
 
-    <article class="proj-card ongoing">
+    <article class="proj-card completed">
       <h3 class="proj-title">
         <span class="proj-role">Co-investigator</span>
       </h3>
@@ -265,12 +269,7 @@ description: "List of competitive research and development projects led or co-le
       </div>
     </article>
 
-  </div>
-
-  <div class="subhead" style="margin-top:1rem">🔵 Completed</div>
-  <div class="proj-grid">
-
-    <article class="proj-card ongoing">
+    <article class="proj-card completed">
     <h3 class="proj-title">
       <span class="proj-role">José Castillejo International Research Fellowship</span>
     </h3>
