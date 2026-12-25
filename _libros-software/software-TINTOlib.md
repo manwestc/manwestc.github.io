@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: single
 title: "TINTOlib - Python library for transforming tabular data into synthetic images"
 excerpt: "Open-source Python library that transforms tabular data into synthetic images with several families of encoding methods."
 collection: libros-software
