@@ -69,7 +69,10 @@ layout: default
       {% endunless %}
 
       <section class="page__content e-content" itemprop="articleBody">
+        {% if page.collection == 'talks' %}<a class="pg-back" href="{{ '/udemy/' | relative_url }}" lang="es">&larr; Mis cursos en Udemy</a>{% endif %}
+        {% if page.collection == 'libros-software' %}<a class="pg-back" href="{{ '/libros-software/' | relative_url }}">&larr; Books, Software &amp; Patents</a>{% endif %}
         {{ content }}
+        {% if page.collection == 'talks' or page.collection == 'libros-software' %}{% include subpage-styles.html %}{% endif %}
         {% if page.link %}
           <div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>
         {% endif %}

@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "GeoGebra en el Aula. Aplicaciones Matemáticas aplicadas al aula con GeoGebra"
-excerpt: "Libro práctico para aplicar GeoGebra en el aula con módulos de geometría, estadística, álgebra y análisis. Incluye acceso gratuito a un curso de Udemy y materiales descargables."
+excerpt: "Practical book (in Spanish) on using GeoGebra in the classroom, with geometry, statistics, algebra and analysis modules. Includes free access to a Udemy course and downloadable materials."
 collection: libros-software
 category: "Books"
 image: "/images/geogebra.png"
@@ -11,6 +11,7 @@ show_date: false
 read_time: false
 share: false
 related: false
+registry: "ISBN 9798379088873"
 ---
 
 {% include base_path %}

@@ -10,6 +10,7 @@ redirect_from:
   - /about.html
 ---
 
+{% include site-styles.html %}
 <!-- ===== SEO: Person schema with TINTOlib/TINTO references ===== -->
 <script type="application/ld+json">
 {
@@ -60,170 +61,82 @@ redirect_from:
 }
 </script>
 
-<style>
-  :root{
-    --ink:#37474f; --muted:#6b7280; --bd:#e5e7eb; --soft:#f7f8fb;
-    --brand:#1565c0; --pill:#eef2ff;
-  }
-  .about-wrap{max-width:1020px;margin:0 auto;padding:0 .75rem;}
-  .hero-card{
-    border:1px solid var(--bd); background:linear-gradient(180deg,#ffffff, var(--soft));
-    border-radius:14px; padding:1.25rem 1.4rem; margin:1rem 0 1.25rem; box-shadow:0 4px 18px rgba(0,0,0,.05);
-  }
-  .hero-card h1{margin:.2rem 0 .4rem; font-size:1.6rem}
-  .hero-pill{display:inline-block;background:var(--pill);color:#1f2937;border-radius:999px;padding:.2rem .6rem;font-weight:700;font-size:.85rem;margin-right:.4rem}
-  .bio-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:1rem;align-items:start}
-  .bio-table{width:100%;border-collapse:collapse;font-size:.95rem}
-  .bio-table th,.bio-table td{border:1px solid var(--bd);padding:.6rem .65rem;vertical-align:top}
-  .bio-table th{background:#f3f4f6;text-align:left}
-  .note-card{border:1px solid var(--bd);background:#ffffff;border-radius:12px;padding:1rem}
-  .note-card h3{margin-top:0}
-  .bullets li{margin:.4rem 0}
-  .centered-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:.6rem}
-  .btn{display:inline-block;padding:.55rem .9rem;border-radius:8px;text-decoration:none !important;font-weight:700}
-  .btn-primary{background:#1976d2;color:#fff}
-  .btn-ghost{border:1px solid #1976d2;color:#1976d2}
-  .btn:focus-visible{outline:3px solid #6a91ff;outline-offset:3px}
-  .uned-about-note{margin:.85rem 0 0;color:#475569;font-size:.94rem;line-height:1.5;text-align:center}
-  .uned-about-note a{font-weight:700}
-  @media (max-width:860px){ .bio-grid{grid-template-columns:1fr} }
-</style>
+<div class="pg">
 
-<style>
-  /* Estilo de títulos de sección (igual que en Publications) */
-  .section h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--ink);
-    background: linear-gradient(90deg, rgba(21,101,192,0.08), #ffffff);
-    border-left: 6px solid var(--brand);
-    border-radius: 12px;
-    padding: 0.5rem 0.8rem;
-  }
+<header class="pg-hero">
+  <h1>Manuel Castillo-Cara, PhD</h1>
+  <p>Associate Professor (Profesor Titular) of Artificial Intelligence at UNED. Creator of the <strong>TINTO</strong> method and lead developer of <strong>TINTOlib</strong>.</p>
+  <div class="pg-actions"><a class="pg-btn" href="/TINTOlib.html">Explore TINTOlib</a><a class="pg-btn" href="/publications/">Publications</a><a class="pg-btn" href="/blog/">Blog &amp; Tutorials</a><a class="pg-btn" href="/udemy/">Udemy courses</a></div>
+</header>
+<nav class="pg-nav" aria-label="On this page">
+  <a href="#research">Research</a>
+  <a href="#biography">Biography</a>
+  <a href="#output">Output</a>
+  <a href="#recognition">Recognition</a>
+  <a href="#impact">Impact</a>
+</nav>
 
-  .section h2::after {
-    content: "";
-    flex: 1;
-    height: 3px;
-    background: linear-gradient(to right, #4a90e2, #e91e63);
-    border-radius: 2px;
-    margin-left: 0.5rem;
-  }
-  .section h2::before {
-    font-size: 1.2rem;
-  }
-</style>
+<h2 class="pg-h2" id="research">Research and teaching</h2>
+<p class="pg-intro">My research focuses on <strong>synthetic images</strong> and <strong>hybrid neural networks</strong> for applying vision-based deep learning to tabular data, within <strong>multimodal data processing</strong> and <strong>explainable AI</strong>.</p>
+<div class="pg-grid pg-grid--3">
+  <div class="pg-card"><h3>TINTOlib</h3><p>Open-source Python library that transforms tabular data into synthetic images for CNNs, Vision Transformers and hybrid networks.</p><a class="pg-btn pg-btn--line" href="/TINTOlib.html">Open the library</a></div>
+  <div class="pg-card"><h3>Teaching</h3><p>University courses and thesis supervision at undergraduate, master’s and doctoral levels, and courses on Udemy.</p><a class="pg-btn pg-btn--line" href="/teaching/">See teaching</a></div>
+  <div class="pg-card"><h3>Talks and resources</h3><p>AI tools for scientific research and TINTOlib talks, with recordings on Canal UNED.</p><a class="pg-btn pg-btn--line" href="/research-resources/">Watch and learn</a></div>
+</div>
 
-<div class="about-wrap">
+<h2 class="pg-h2" id="biography">Biography</h2>
+<p class="pg-intro">I hold a PhD in Computer Science from the Universidad de Castilla-La Mancha (UCLM), awarded <em>Cum Laude</em>. I am also an <a href="/udemy/">instructor on Udemy</a>, with practical courses in artificial intelligence and data science.</p>
+<p class="pg-intro">Over the last decade, I have participated in <strong>15+ research projects, including nine competitively funded ones</strong>, serving as <strong>Principal Investigator</strong> on two, and authored <strong>31 journal articles in impact-indexed journals</strong> (JCR/SJR), along with international conference publications, a utility model patent, software registrations and an academic book.</p>
+<div class="pg-list">
+  <div class="pg-item"><span class="pg-year">Since 2023</span><div class="pg-main"><span class="pg-title">Associate Professor (Profesor Titular), Department of Artificial Intelligence</span><span class="pg-meta"><a href="https://www.uned.es/universidad/docentes/informatica/jose-manuel-castillo-cara.html" target="_blank" rel="noopener">Universidad Nacional de Educación a Distancia (UNED)</a> · Research group: <a href="https://portalcientifico.uned.es/grupos/17475/detalle" target="_blank" rel="noopener">CISIAD</a></span></div></div>
+  <div class="pg-item"><span class="pg-year">2021–2023</span><div class="pg-main"><span class="pg-title">María Zambrano AI Postdoctoral Fellow</span><span class="pg-meta">Universidad Politécnica de Madrid · Research group: <a href="https://oeg.fi.upm.es/" target="_blank" rel="noopener">OEG</a></span></div></div>
+  <div class="pg-item"><span class="pg-year">2020–2021</span><div class="pg-main"><span class="pg-title">Head of the Technological Infrastructure Unit</span><span class="pg-meta">Ministry of Education of Peru</span></div></div>
+  <div class="pg-item"><span class="pg-year">2014–2020</span><div class="pg-main"><span class="pg-title">Professor/Researcher in Peru</span><span class="pg-meta">Universidad Nacional de Ingeniería and Universidad de Lima · Director of the ICT Centre (CTIC-UNI) in several periods · Research group: IUT-SCi</span></div></div>
+</div>
 
-  <!-- HERO -->
-  <section class="hero-card">
-      <span class="hero-pill">Professor · Researcher · UNED</span>
-      <span class="hero-pill">Udemy Instructor · Artificial Intelligence</span>
-      <span class="hero-pill">TINTOlib · Synthetic Images</span>
-      <p style="color:var(--ink)">
-        Professor and researcher in <strong>Artificial Intelligence</strong> at UNED, and <a href="https://www.manuelcastillo.eu/udemy/">Udemy instructor</a> with international courses in AI and Data Science.  
-        Creator of the <strong><a href="/libros-software/software-TINTO/">TINTO</a></strong> method and lead developer of <strong><a href="/TINTOlib.html">TINTOlib</a></strong>, an open-source Python library for transforming <em>tabular data</em> into <em>synthetic images</em> and exploring CNNs, Vision Transformers, and hybrid neural networks for tabular learning.
-      </p>
-      <div class="centered-actions">
-        <a class="btn btn-primary" href="/TINTOlib.html">Explore TINTOlib</a>
-        <a class="btn btn-ghost" href="/research-resources/">Resources</a>
-        <a class="btn btn-ghost" href="/udemy/">Courses on Udemy</a>
-        <a class="btn btn-ghost" href="/publications/">Publications</a>
-      </div>
-      <p class="uned-about-note">Explore <a href="/research-resources/#ai-ecosystem">AI tools for scientific research</a>
-         and <a href="/research-resources/#tintolib">TINTOlib talks and video series</a>,
-         including recordings hosted on Canal UNED.</p>
-  </section>
+<h2 class="pg-h2" id="output">Scientific output</h2>
+<div class="pg-grid pg-grid--3">
+  <a class="pg-stat" href="/publications/#articles"><span class="pg-num">31</span><span class="pg-meta">Peer-reviewed journal articles (JCR/SJR)</span></a>
+  <a class="pg-stat" href="/publications/#conferences"><span class="pg-num">9</span><span class="pg-meta">International conference contributions (6 Scopus-indexed)</span></a>
+  <a class="pg-stat" href="/publications/#conferences"><span class="pg-num">1</span><span class="pg-meta">Invited tutorial</span></a>
+  <a class="pg-stat" href="/projects/"><span class="pg-num">9</span><span class="pg-meta">Competitively funded projects (2 as PI)</span></a>
+  <a class="pg-stat" href="/libros-software/#patents"><span class="pg-num">1</span><span class="pg-meta">Utility model patent</span></a>
+  <a class="pg-stat" href="/libros-software/#software"><span class="pg-num">2</span><span class="pg-meta">Registered software works</span></a>
+  <a class="pg-stat" href="/publications/#books"><span class="pg-num">1 + 1</span><span class="pg-meta">Academic book and book chapter</span></a>
+  <a class="pg-stat" href="/teaching/#msc"><span class="pg-num">13</span><span class="pg-meta">Master’s theses supervised</span></a>
+  <a class="pg-stat" href="/teaching/#bsc"><span class="pg-num">6</span><span class="pg-meta">Bachelor’s theses supervised</span></a>
+</div>
+<p class="pg-intro" style="margin-top:.7rem">I also took part in two IEEE international robotics competitions (3rd place). The <a href="/publications/">Publications</a> page shows a selection; the complete record is on <a href="https://scholar.google.es/citations?user=r0JytwIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
-  <!-- BIOGRAPHY (fixed layout) -->
-  <div class="section">
-    <h2>👨‍🏫 Biography</h2>
-    <p>
-      I hold a PhD in Computer Science from the Universidad de Castilla-La Mancha (UCLM), awarded with the <em>Cum Laude</em> distinction. My research and teaching focus on <strong>Artificial Intelligence</strong>. 
-      I am also an <a href="https://www.manuelcastillo.eu/udemy/">instructor on Udemy</a> with courses in Artificial Intelligence and Data Science, reaching students worldwide through practical, hands-on training.
-    </p>
-    <p>
-      My research focuses on <strong>Synthetic Images</strong> and <strong>Hybrid Neural Networks</strong> for applying vision-based deep learning to tabular data. I am the creator of the <strong>TINTO</strong> method and lead developer of <strong>TINTOlib</strong>.
-    </p>
-    <p>
-      Over the last decade, I have participated in <strong>15+ research projects, including seven competitively funded projects</strong>—serving as <strong>Principal Investigator</strong> on two—and authored <strong>30+ impact-indexed journal articles</strong> (Q1/Q2), along with publications in international conferences, a utility model patent, software registrations, and an academic book.
-    </p>
+<h2 class="pg-h2" id="recognition">Recognition and academic service</h2>
+<div class="pg-grid pg-grid--3">
+  <div class="pg-card"><h3>Awards and accreditation</h3><ul><li>Finalist, National Teacher Prize, university category (Spain, 2026)</li><li>UNED Social Council award for good teaching practices (2025)</li><li>R3 Established Researcher certificate, Spanish State Research Agency</li><li>Two research (<em>sexenios</em>) and two teaching (<em>quinquenios</em>) merit periods</li></ul></div>
+  <div class="pg-card"><h3>Teaching and supervision</h3><ul><li>Three PhD theses in progress</li><li>Academic director of two EU-funded AI micro-credentials</li><li>Invited lecturer at UPM, UCLM, Almería and Cantabria</li><li>More than 1,500 students trained in educational robotics and programming</li></ul></div>
+  <div class="pg-card"><h3>Academic service</h3><ul><li>Guest editor, <em>Applied Sciences</em> special issue on XAI (2022–2023)</li><li>Programme committees: CLEI 2026, Euro-Par WSCC 2024</li><li>Member of COST Action INTERACT (CA20120)</li><li>Accredited external evaluator for SINAES (Costa Rica)</li></ul></div>
+</div>
 
-    <div class="note-card" style="padding:0; width:100%;">
-      <table class="bio-table" aria-label="Career timeline" style="width:100%;">
-        <thead>
-          <tr>
-            <th style="width:18%">Period</th>
-            <th style="width:30%">Academic Position</th>
-            <th style="width:32%">Institution</th>
-            <th style="width:20%">Research Group</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Since 2023</td>
-            <td>Professor/Researcher</td>
-            <td><a href="https://www.uned.es/universidad/docentes/informatica/jose-manuel-castillo-cara.html" target="_blank" rel="noopener">Universidad Nacional de Educación a Distancia</a></td>
-            <td><a href="https://portalcientifico.uned.es/grupos/17475/detalle" target="_blank" rel="noopener">CISIAD</a></td>
-          </tr>
-          <tr>
-            <td>2021 – 2023</td>
-            <td>María Zambrano AI Postdoctoral Fellow</td>
-            <td>Universidad Politécnica de Madrid</td>
-            <td><a href="https://oeg.fi.upm.es/" target="_blank" rel="noopener">OEG</a></td>
-          </tr>
-          <tr>
-            <td>2014 – 2020</td>
-            <td>Professor/Researcher in Peru</td>
-            <td>
-              Universidad Nacional de Ingeniería<br>
-              Universidad de Lima
-            </td>
-            <td>IUT-SCi</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+<h2 class="pg-h2" id="impact">Research impact</h2>
+<div class="pg-grid pg-grid--3 pg-impact">
+  <div class="pg-impact-card">
+    <a class="pg-impact-src" href="https://www.webofscience.com/wos/author/record/O-9762-2017" target="_blank" rel="noopener">Web of Science (JCR) &#8599;</a>
+    <span class="pg-impact-num">310</span><span class="pg-meta">citations</span>
+    <div class="pg-impact-h"><span>h-index</span><strong>11</strong></div>
+    <div class="pg-impact-bar" role="img" aria-label="13 Q1 and 12 Q2 articles"><i style="width:52%"></i></div>
+    <div class="pg-impact-q"><span><b class="q1"></b>13 Q1</span><span><b class="q2"></b>12 Q2</span></div>
   </div>
-
-  <!-- SCIENTIFIC OUTPUT -->
-  <div class="section"> 
-      <h2>🔬 Scientific Artefacts</h2>
-      <ul class="bullets">
-        <li>30+ peer-reviewed journal articles (Q1/Q2 indexed)</li>
-        <li>9 international conference contributions (6 Scopus-indexed) and 1 invited tutorial</li>
-        <li>1 utility model patent</li>
-        <li>2 registered software works</li>
-        <li>1 academic book and 1 book chapter</li>
-        <li>Supervision of 11 Master’s theses and 6 Bachelor’s theses</li>
-        <li>Participation in 2 IEEE international robotics competitions (3rd place)</li>
-      </ul>
-  </div>  
-  <!-- IMPACT -->
-  <div class="section">
-    <h2>📊 Research Impact</h2>
-    <table class="bio-table" aria-label="Citation impact">
-      <thead>
-        <tr><th>Source</th><th>Citations</th><th>#Q1</th><th>#Q2</th><th>H-Index</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="https://www.webofscience.com/wos/author/record/O-9762-2017" target="_blank" rel="noopener">Web of Science (JCR)</a></td>
-          <td>308</td><td>13</td><td>16</td><td>11</td>
-        </tr>
-        <tr>
-          <td><a href="https://www.scopus.com/authid/detail.uri?authorId=57200871251" target="_blank" rel="noopener">Scopus (SJR)</a></td>
-          <td>506</td><td>21</td><td>10</td><td>13</td>
-        </tr>
-        <tr>
-          <td><a href="https://scholar.google.es/citations?hl=es&authuser=2&user=r0JytwIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></td>
-          <td>811</td><td>–</td><td>–</td><td>16</td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="pg-impact-card">
+    <a class="pg-impact-src" href="https://www.scopus.com/authid/detail.uri?authorId=57200871251" target="_blank" rel="noopener">Scopus (SJR) &#8599;</a>
+    <span class="pg-impact-num">510</span><span class="pg-meta">citations</span>
+    <div class="pg-impact-h"><span>h-index</span><strong>13</strong></div>
+    <div class="pg-impact-bar" role="img" aria-label="21 Q1 and 10 Q2 articles"><i style="width:68%"></i></div>
+    <div class="pg-impact-q"><span><b class="q1"></b>21 Q1</span><span><b class="q2"></b>10 Q2</span></div>
   </div>
+  <div class="pg-impact-card">
+    <a class="pg-impact-src" href="https://scholar.google.es/citations?hl=es&authuser=2&user=r0JytwIAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a>
+    <span class="pg-impact-num">828</span><span class="pg-meta">citations</span>
+    <div class="pg-impact-h"><span>h-index</span><strong>16</strong></div>
+    <p class="pg-meta">Quartiles are not reported by this source.</p>
+  </div>
+</div>
+
 </div>

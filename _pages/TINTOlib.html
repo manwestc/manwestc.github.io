@@ -7,6 +7,7 @@ author_profile: true
 description: "TINTOlib converts tabular data into synthetic images for CNNs, Vision Transformers, and hybrid learning. Explore the Canal UNED video series, tutorials, benchmark, and research publications."
 ---
 
+{% include site-styles.html %}
 <!-- ✅ Meta básicos -->
 <link rel="canonical" href="https://www.manuelcastillo.eu/TINTOlib.html">
 <meta name="robots" content="index,follow">
@@ -16,15 +17,14 @@ description: "TINTOlib converts tabular data into synthetic images for CNNs, Vis
 <meta property="og:description" content="Transform tabular data into synthetic images and train CNNs, ViTs, and hybrid models. Explore docs, tutorials, and publications.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.manuelcastillo.eu/TINTOlib.html">
-<!-- ⚠️ Recomendado: usa una imagen 1200x630 en JPG/PNG -->
-<meta property="og:image" content="https://www.manuelcastillo.eu/images/tinto-logo.svg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://www.manuelcastillo.eu/images/tinto.png">
+<meta property="og:image:width" content="899">
+<meta property="og:image:height" content="1010">
 
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TINTOlib — Tabular Data → Synthetic Images">
 <meta name="twitter:description" content="A Python library to convert tabular data into synthetic images for CNNs, Vision Transformers, and hybrid models.">
-<meta name="twitter:image" content="https://www.manuelcastillo.eu/images/tinto-logo.svg">
+<meta name="twitter:image" content="https://www.manuelcastillo.eu/images/tinto.png">
 
 
 <!-- Structured Data: Software -->
@@ -125,157 +125,94 @@ description: "TINTOlib converts tabular data into synthetic images for CNNs, Vis
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="/talkmap/org-locations.js"></script>
 
-<!-- Styles + theme -->
 <style>
-  /* === Variables base (con fallbacks a las de TINTO) === */
-  :root{
-    --ink: var(--tinto-ink, #37474f);
-    --brand: #1565c0;
-    --brand-2: #0b67b8;
-    --card-bd: #d0d7de;
-    --surface: #ffffff;
-    --surface-soft: #f5f8fa;
-  }
-
-  /* === Layout general === */
-  .tinto-container{max-width:980px;margin:0 auto;padding:0 1rem;}
-  .tinto-row{display:flex;gap:1.25rem;flex-wrap:wrap;}
-
-  /* === Hero === */
-  .tinto-hero{
-    display:flex;align-items:center;gap:1.25rem;
-    background:linear-gradient(135deg,var(--tinto-primary,#7b0f38),#9e1b51 60%,var(--tinto-accent,#ff0f5e));
-    color:#fff;border-radius:14px;padding:1.25rem 1.5rem;margin:1.25rem 0 1.5rem;
-    box-shadow:0 8px 24px rgba(0,0,0,.08)
-  }
-  .tinto-hero img{width:84px;height:84px;border-radius:14px;background:#fff;padding:.35rem}
-  .tinto-hero h1{font-size:1.75rem;line-height:1.2;margin:.1rem 0 .25rem}
-  @media (max-width:720px){.tinto-hero{flex-direction:column;text-align:center}.tinto-hero img{width:72px;height:72px}}
-
-  /* === Botones y utilidades === */
-  .btn{display:inline-block;padding:.6em 1em;border-radius:8px;text-decoration:none;font-weight:700}
-  .btn-primary{background:#1976d2;color:#fff}
-  .btn-ghost{border:1px solid #fff;color:#fff}
-  .btn-inline{margin-right:.5rem}
-  .center-buttons{text-align:center}
-  .center-buttons .btn{display:inline-block;margin:.3rem}
-  .map-wrap{border:1px solid var(--card-bd);border-radius:12px;overflow:hidden;background:#fff}
-  #map{height:520px}
-
-  /* === Tarjetas (recuadros) === */
-  section.tinto-card{
-    border:1px solid var(--card-bd);
-    background:var(--surface);
-    border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.06);
-    padding:.75rem 1rem;
-    margin:1rem 0;
-  }
-  section.tinto-card.soft{ background:var(--surface-soft); }
-  .tinto-row .tinto-card{
-    border:1px solid var(--card-bd);
-    background:var(--surface);
-    border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.05);
-    padding:.75rem .9rem;
-    margin:.75rem 0;
-  }
-  section.tinto-card > h2{ margin:.35rem 0 .6rem; }
-
-  /* === Títulos de sección con barra === */
-  .section-title{
-    display:flex;align-items:center;gap:.5rem;
-    font-size:1.4rem;font-weight:800;color:var(--ink);
-    background:linear-gradient(90deg, rgba(21,101,192,.08), #fff);
-    border-left:6px solid var(--brand);
-    border-radius:12px;
-    padding:.5rem .8rem;
-    width:100%;
-    box-shadow:0 1px 6px rgba(0,0,0,.04);
-  }
-  .section-title::after{
-    content:"";flex:1;height:3px;
-    background:linear-gradient(to right,#4a90e2,#e91e63);
-    border-radius:2px;margin-left:.8rem;
-  }
-
-  /* === Tabla de métodos === */
-  .methods-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0 2rem}
-  .methods-table th,.methods-table td{border:1px solid #e6e8eb;padding:.6rem .7rem;vertical-align:top}
-  .methods-table th{background:#f3f6fb;text-align:left}
-  .methods-table tbody tr:nth-child(even){background:#fafbfc}
-
-  /* === Vídeo: estilos === */
-  .video-toggle{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}
-  .vt-btn{
-    background:#eef2ff;border:1px solid #dbe3ff;color:#1f2937;
-    font-weight:800;border-radius:999px;padding:.35rem .8rem;cursor:pointer
-  }
-  .vt-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
-  .video-wrap{position:relative;width:100%;max-width:900px;margin:0 auto}
-  .vpanel{display:none;width:100%;height:auto;border:1px solid var(--card-bd,#d0d7de);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);background:#000}
-  .vpanel.active{display:block}
-  .video-wrap video.vpanel{aspect-ratio:16/9;object-fit:cover}
-
-  /* Canal UNED: responsive featured recording and series links. */
-  .uned-feature{
-    border-color:#c5d7f0 !important;
-    background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%) !important;
-  }
-  .uned-feature .uned-eyebrow{
-    color:#215e9d;font-size:.82rem;font-weight:800;letter-spacing:.03em;
-    text-transform:uppercase;margin:0 0 .4rem;
-  }
-  .uned-feature .uned-meta{color:#475569;font-size:.9rem;margin:.3rem 0 .8rem}
-  .uned-feature .uned-description{max-width:820px;line-height:1.6;margin:.5rem 0 1rem}
-  .uned-feature .uned-embed{
-    width:100%;max-width:900px;aspect-ratio:16/9;margin:0 auto;
-    overflow:hidden;border-radius:12px;background:#0b1830;
-    border:1px solid #cbd5e1;box-shadow:0 2px 8px rgba(0,0,0,.08);
-  }
-  .uned-feature .uned-embed iframe{display:block;width:100%;height:100%;border:0}
-  .uned-feature .uned-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.85rem 0 .25rem}
-  .uned-feature .uned-link{
-    display:inline-flex;align-items:center;justify-content:center;padding:.6rem .9rem;
-    border-radius:9px;font-weight:700;text-decoration:none !important;
-    background:#155eaa;color:#fff !important;
-  }
-  .uned-feature .uned-link-secondary{
-    background:#fff;color:#155eaa !important;border:1px solid #b7cee8;
-  }
-  .uned-feature .uned-link:hover{filter:brightness(.94)}
-  .uned-feature .uned-link:focus-visible{outline:3px solid #6a91ff;outline-offset:3px}
+  .vt-btn { padding:.35rem .9rem; border:2px solid #1565c0; border-radius:999px; background:#fff; color:#1259a8; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .vt-btn.active { background:#1565c0; color:#fff; }
+  .video-toggle { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; }
+  .video-wrap { width:100%; max-width:900px; margin:0 auto; }
+  .vpanel { display:none; width:100%; border:1px solid #dbe3ee; border-radius:12px; background:#000; }
+  .vpanel.active { display:block; }
+  .video-wrap video.vpanel { aspect-ratio:16/9; object-fit:cover; }
+  #map { height:440px; }
+  .map-wrap { overflow:hidden; border:1px solid #dbe3ee; border-radius:12px; }
+  .pg-logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:1.5rem; padding:1rem; border:1px solid #dbe3ee; border-radius:12px; }
+  .pg-logos img { width:120px; height:80px; object-fit:contain; margin:0; }
+  .pg-hero--tinto .pg-top { display:flex; align-items:center; gap:1.1rem; }
+  .pg-hero--tinto .pg-top img { width:80px; height:80px; flex:0 0 80px; margin:0; padding:.3rem; border-radius:14px; background:#fff; }
+  @media (max-width:600px) { .pg-hero--tinto .pg-top { flex-direction:column; text-align:center; } }
 </style>
 
-<div class="tinto-container">
-  <!-- Hero -->
-  <section class="tinto-hero">
-    <img src="/images/tinto-logo.svg" alt="TINTOlib logo" loading="lazy">
+<div class="pg">
+
+<header class="pg-hero pg-hero--tinto">
+  <div class="pg-top">
+    <img src="/images/tinto-logo.svg" alt="TINTOlib logo">
     <div>
       <h1>TINTOlib — Tabular Data → Synthetic Images</h1>
-      <p>Open-source Python library that transforms tabular data into synthetic images, enabling the use of vision-based models such as CNNs, ViTs, and hybrid architectures.</p>
-      <div style="margin-top:.6rem" class="center-buttons">
-        <a class="btn btn-ghost btn-inline" href="https://tintolib.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentation</a>
-        <a class="btn btn-primary btn-inline" href="https://github.com/oeg-upm/TINTOlib" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <p>Open-source Python library that transforms tabular data into synthetic images for CNNs, Vision Transformers and hybrid neural networks.</p>
     </div>
-  </section>
+  </div>
+  <pre class="pg-code"><code>pip install TINTOlib</code></pre>
+  <div class="pg-actions">
+    <a class="pg-btn" href="https://tintolib.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentation</a>
+    <a class="pg-btn" href="https://github.com/oeg-upm/TINTOlib" target="_blank" rel="noopener">GitHub</a>
+    <a class="pg-btn" href="https://pypi.org/project/TINTOlib/" target="_blank" rel="noopener">PyPI</a>
+    <a class="pg-btn" href="/blog/#tintolib">Tutorials</a>
+    <a class="pg-btn" href="https://oeg-upm.github.io/TINTOlib/" target="_blank" rel="noopener">Benchmark</a>
+  </div>
+</header>
+<nav class="pg-nav" aria-label="On this page">
+  <a href="#quickstart">Quick start</a>
+  <a href="#methods">Methods</a>
+  <a href="#learn">Learn</a>
+  <a href="#videos">Videos</a>
+  <a href="#publications">Publications</a>
+  <a href="#benchmark">Benchmark</a>
+  <a href="#downloads">Downloads</a>
+  <a href="#talks">Talks</a>
+  <a href="#team">Team</a>
+</nav>
+<div class="pg-grid pg-grid--3">
+  <div class="pg-card"><h3>PNG and NPY export</h3><p>Export images for inspection, numerical rasters for models, or both, paired by sample.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/image_export.html" target="_blank" rel="noopener">Read more</a></div>
+  <div class="pg-card"><h3>Inspection and attribution</h3><p>Recover the area of each feature and aggregate spatial attribution maps back to features.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/model_inspection.html" target="_blank" rel="noopener">Read more</a></div>
+  <div class="pg-card"><h3>Your own encoder</h3><p>Subclass the base classes and reuse data loading, export and model saving.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/custom_encoders.html" target="_blank" rel="noopener">Read more</a></div>
+</div>
+<p class="pg-intro" style="margin-top:.8rem">Updating from 1.4.2? Version 1.4.3 changes some defaults and deprecates some parameters: <a href="https://tintolib.readthedocs.io/en/latest/migration_1_4_3.html" target="_blank" rel="noopener">read the migration guide</a>.</p>
 
+<h2 class="pg-h2" id="quickstart">Quick start</h2>
+<pre class="pg-code"><code>from pathlib import Path
+from TINTOlib.tinto import TINTO
 
-  <!-- Featured official video collection. This recording is the same CLEI seminar
-       previously embedded from YouTube; only the Canal UNED version is shown. -->
-  <section class="tinto-card soft uned-feature" id="tintolib-uned-series" aria-labelledby="uned-series-title">
-    <p class="uned-eyebrow">Canal UNED · Research videos</p>
-    <h2 class="section-title" id="uned-series-title">TINTOlib — Video Series on Canal UNED</h2>
-    <p class="uned-description">
-      Discover how tabular data can be transformed into synthetic images and used with
-      CNNs, Vision Transformers, and hybrid tabular–visual neural networks.
-      The series brings together presentations and new videos about TINTOlib and
-      this research direction.
-    </p>
-    <h3 style="margin:.6rem 0 .2rem">Featured recording: Improving Deep Learning on Tabular Data by Exploiting Synthetic Images</h3>
-    <p class="uned-meta"><strong>Language:</strong> Spanish &middot; <strong>Original seminar:</strong> CLEI &middot; <strong>Video hosted by:</strong> Canal UNED</p>
-    <div class="uned-embed">
+# train and validation: pandas DataFrames, class ID in the last column
+encoder = TINTO(problem="classification", image_size=(16, 16),
+                algorithm="PCA", blur=False, zoom=1,
+                format="both", random_seed=42)
+encoder.fit(train)                      # fit on TRAIN only
+
+root = Path("tinto_images").resolve()   # use a new folder for each run
+encoder.transform(train, str(root / "train"))
+encoder.transform(validation, str(root / "validation"))</code></pre>
+<p class="pg-intro">A complete runnable example, with the data split and a PyTorch classifier, is in the <a href="https://tintolib.readthedocs.io/en/latest/quickstart.html" target="_blank" rel="noopener">Quickstart</a>.</p>
+
+<h2 class="pg-h2" id="methods">Encoding methods</h2>
+<p class="pg-intro">Twelve encoder classes in three families. No method is best for every dataset: compare them, and include tabular baselines.</p>
+<div class="pg-grid pg-grid--3">
+  <div class="pg-card"><h3>Learned feature layouts</h3><p>Features are placed or ordered using relationships fitted on the data.</p><ul><li><a href="https://tintolib.readthedocs.io/en/latest/tinto.html" target="_blank" rel="noopener">TINTO</a> — projects features with PCA or t-SNE, with optional blurring</li><li><a href="https://tintolib.readthedocs.io/en/latest/igtd.html" target="_blank" rel="noopener">IGTD</a> — matches the ranking of feature distances with that of pixel distances</li><li><a href="https://tintolib.readthedocs.io/en/latest/refined.html" target="_blank" rel="noopener">REFINED</a> — MDS initialisation refined by hill climbing</li><li><a href="https://tintolib.readthedocs.io/en/latest/deepInsight.html" target="_blank" rel="noopener">DeepInsight</a> — two-dimensional projection fitted into a rectangular canvas</li><li><a href="https://tintolib.readthedocs.io/en/latest/fotomics.html" target="_blank" rel="noopener">Fotomics</a> — coordinates from the Fourier transform of the features</li><li><a href="https://tintolib.readthedocs.io/en/latest/bie.html" target="_blank" rel="noopener">BIE / cBIE</a> — floating-point bits; cBIE orders them by correlation with the target</li></ul></div>
+  <div class="pg-card"><h3>Instance-centric encoding</h3><p>Each observation is described by distances, probabilities, densities or latent factors.</p><ul><li><a href="https://tintolib.readthedocs.io/en/latest/clusters.html" target="_blank" rel="noopener">Clusters</a> — one class with seven strategies, including K-means, K-medoids, Gaussian mixtures and MixMethod</li></ul></div>
+  <div class="pg-card"><h3>Direct encoding</h3><p>Values are drawn with a predefined visual construction.</p><ul><li><a href="https://tintolib.readthedocs.io/en/latest/bargraph.html" target="_blank" rel="noopener">BarGraph</a> — one bar per feature</li><li><a href="https://tintolib.readthedocs.io/en/latest/distancematrix.html" target="_blank" rel="noopener">DistanceMatrix</a> — signed differences between feature values</li><li><a href="https://tintolib.readthedocs.io/en/latest/combination.html" target="_blank" rel="noopener">Combination</a> — three channels: differences, bars and repeated values</li><li><a href="https://tintolib.readthedocs.io/en/latest/supertml.html" target="_blank" rel="noopener">SuperTML</a> — values written as text on the image</li><li><a href="https://tintolib.readthedocs.io/en/latest/featureWrap.html" target="_blank" rel="noopener">FeatureWrap</a> — binary codes of the features grouped into pixel values</li></ul></div>
+</div>
+
+<h2 class="pg-h2" id="learn">Learn TINTOlib</h2>
+<div class="pg-grid pg-grid--3">
+  <div class="pg-card"><h3>Blog tutorials</h3><p>Step-by-step articles with code, from the basics to complete experiments.</p><a class="pg-btn pg-btn--line" href="/blog/#tintolib">Read the tutorials</a></div>
+  <div class="pg-card"><h3>Free Udemy course</h3><p>Video lessons with practical examples.</p><a class="pg-btn pg-btn--line" href="https://www.udemy.com/course/tintolib-deep-learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0" target="_blank" rel="noopener">Open the course</a></div>
+  <div class="pg-card"><h3>Crash course on GitHub</h3><p>Bilingual video tutorials and notebooks.</p><a class="pg-btn pg-btn--line" href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener">Open the repository</a></div>
+</div>
+
+<h2 class="pg-h2" id="videos">Videos</h2>
+<h3 class="pg-h3" id="tintolib-uned-series">Improving Deep Learning on Tabular Data by Exploiting Synthetic Images</h3>
+<p class="pg-intro">Invited seminar, CLEI, 2026 · Spanish · Canal UNED</p>
+<div class="pg-frame">
       <iframe
         src="https://canal.uned.es/iframe/6af2edd5ee984709ae0feaf3"
         title="TINTOlib: Improving Deep Learning on Tabular Data by Exploiting Synthetic Images — Canal UNED (Spanish)"
@@ -284,41 +221,10 @@ description: "TINTOlib converts tabular data into synthetic images for CNNs, Vis
         allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen></iframe>
     </div>
-    <div class="uned-actions">
-      <a class="uned-link" href="https://canal.uned.es/series/6aec47392477260040014253"
-         target="_blank" rel="noopener noreferrer">Explore the complete UNED series</a>
-      <a class="uned-link uned-link-secondary" href="https://canal.uned.es/video/6af2edd5ee984709ae0feaf3"
-         target="_blank" rel="noopener noreferrer">Open the featured video on Canal UNED</a>
-      <a class="uned-link uned-link-secondary" href="/research-resources/">All research &amp; learning resources</a>
-    </div>
-  </section>
-
-  <!-- Courses (Udemy + GitHub) -->
-  <section class="tinto-card soft">
-    <h2>🎉 Learn TINTOlib for Free</h2>
-    <div class="tinto-row">
-      <div class="tinto-card" style="flex:1 1 280px">
-        <h3 style="margin-top:0">📚 Udemy</h3>
-        <p style="margin:.25rem 0 .75rem">Free course with videos and practical examples.</p>
-        <a class="btn btn-primary" href="https://www.udemy.com/course/tintolib-deep-learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0" target="_blank" rel="noopener">Access Udemy</a>
-      </div>
-      <div class="tinto-card" style="flex:1 1 280px">
-        <h3 style="margin-top:0">📺 GitHub</h3>
-        <p style="margin:.25rem 0 .75rem">Bilingual video tutorials + notebooks.</p>
-        <a href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener">
-          <img src="https://img.shields.io/badge/GitHub-VideoTutorial%20Course-black?style=for-the-badge&logo=GitHub&logoColor=white" alt="Access GitHub Course" loading="lazy">
-        </a>
-      </div>
-    </div>
-  </section>
-
-
- <!-- ======== TINTOlib: Overview Video (ES/EN) ======== -->
-  <section class="tinto-card soft" id="tinto-video">
-    <h2 class="section-title">🎬 More TINTOlib Overview Videos (Spanish / English)</h2>
-    <p>Additional video introductions are available in both languages.</p>
-
-    <!-- Selector de idioma -->
+<div class="pg-actions"><a class="pg-btn" href="https://canal.uned.es/series/6aec47392477260040014253" target="_blank" rel="noopener">Complete UNED series</a><a class="pg-btn pg-btn--line" href="/research-resources/">All learning resources</a></div>
+<div id="tinto-video">
+<h3 class="pg-h3">Overview videos</h3>
+<!-- Selector de idioma -->
     <div class="video-toggle" role="tablist" aria-label="Select video language">
       <button class="vt-btn active" data-target="#video-es" role="tab" aria-selected="true">Español</button>
       <button class="vt-btn" data-target="#video-en" role="tab" aria-selected="false">English</button>
@@ -368,56 +274,29 @@ description: "TINTOlib converts tabular data into synthetic images for CNNs, Vis
         });
       });
     </script>
-  </section>
+</div>
 
-  <!-- Talk Map -->
-  <section>
-    <h2 class="section-title">🌍 Talk Map: TINTOlib Around the World</h2>
-    <p class="tinto-card soft" style="margin-top:.5rem">Key conferences and seminars where TINTOlib has been presented or applied.</p>
-    <div class="map-wrap"><div id="map"></div></div>
-  </section>
+<h2 class="pg-h2" id="publications">Publications</h2>
+<h3 class="pg-h3">Software</h3>
+<div class="pg-list">
+  <div class="pg-item"><span class="pg-year">2025</span><div class="pg-main"><span class="pg-title">TINTOlib: A Python library for transforming tabular data into synthetic images for deep neural networks</span><span class="pg-meta">Jiayun Liu et al. · <em>SoftwareX</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.softx.2025.102444" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2023</span><div class="pg-main"><span class="pg-title">TINTO: Converting Tidy Data into Image for Classification with 2-Dimensional Convolutional Neural Networks</span><span class="pg-meta">Manuel Castillo-Cara et al. · <em>SoftwareX</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.softx.2023.101391" target="_blank" rel="noopener">DOI</a></div></div></div>
+</div>
+<h3 class="pg-h3">Research using TINTOlib and synthetic images</h3>
+<div class="pg-list">
+  <div class="pg-item"><span class="pg-year">2026</span><div class="pg-main"><span class="pg-title">CLUSTERS: Instance-Centric Synthetic Images for Tabular Learning and Functional Analysis of Hybrid Fusion</span><span class="pg-meta">Salvador Martínez-Moreno, Jiayun Liu, Manuel Castillo-Cara, Franci Suni-Lopez, Raúl García-Castro · <em>HAL Open Science (preprint)</em></span><div class="pg-tags"><a href="https://hal.science/hal-05755301/" target="_blank" rel="noopener">HAL</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2026</span><div class="pg-main"><span class="pg-title">Interpretable Hybrid Vision Transformer Architectures for MIMO-Based Indoor Localization using Synthetic Spatial Representations</span><span class="pg-meta">Jiayun Liu, Manuel Castillo-Cara et al. · <em>IEEE Internet of Things Journal</em></span><div class="pg-tags"><a href="https://doi.org/10.1109/JIOT.2026.3696106" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2026</span><div class="pg-main"><span class="pg-title">Interpretable CNN–KAN hybrid architectures for tabular data with synthetic image encoding</span><span class="pg-meta">Giovanny Mondragon, Jiayun Liu, Manuel Castillo-Cara et al. · <em>Information Processing and Management</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.ipm.2026.104954" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2026</span><div class="pg-main"><span class="pg-title">PermGrad: Interpretable Hybrid Neural Networks with synthetic images for tabular data</span><span class="pg-meta">Felipe Escalera-González, Manuel Castillo-Cara, et al. · <em>Knowledge-Based Systems</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.knosys.2026.116507" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2025</span><div class="pg-main"><span class="pg-title">A Comprehensive Benchmark of Spatial Encoding Methods for Tabular Data with Deep Neural Networks</span><span class="pg-meta">Jiayun Liu, Manuel Castillo-Cara et al. · <em>Information Fusion</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.inffus.2025.104088" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2025</span><div class="pg-main"><span class="pg-title">MIMO-Based Indoor Localisation with Hybrid Neural Networks</span><span class="pg-meta">Manuel Castillo-Cara et al. · <em>IEEE Journal of Selected Topics in Signal Processing</em></span><div class="pg-tags"><a href="https://doi.org/10.1109/JSTSP.2025.3555067" target="_blank" rel="noopener">DOI</a></div></div></div>
+  <div class="pg-item"><span class="pg-year">2022</span><div class="pg-main"><span class="pg-title">Blurring Image Techniques for Bluetooth-based Indoor Localisation</span><span class="pg-meta">Reewos Talla-Chumpitaz, Manuel Castillo-Cara et al. · <em>Information Fusion</em></span><div class="pg-tags"><a href="https://doi.org/10.1016/j.inffus.2022.10.011" target="_blank" rel="noopener">DOI</a></div></div></div>
+</div>
 
-  <!-- Publications -->
-  <section class="tinto-card soft">
-    <h2>🧠 Research and Software Publications</h2>
-    <h3 style="margin:.25rem 0">📄 Research Articles</h3>
-    <ul class="pub-list">
-      <li>Salvador Martínez-Moreno, Jiayun Liu, Manuel Castillo-Cara, Franci Suni-Lopez, Raúl García-Castro. <strong>CLUSTERS: Instance-Centric Synthetic Images for Tabular Learning and Functional Analysis of Hybrid Fusion</strong>. <em>HAL Open Science (preprint, 2026)</em>. HAL: <a href="https://hal.science/hal-05755301/" target="_blank" rel="noopener noreferrer">hal-05755301</a></li>
-      <li>Jiayun Liu, Manuel Castillo-Cara et al. <strong>Interpretable Hybrid Vision Transformer Architectures for MIMO-Based Indoor Localization using Synthetic Spatial Representations</strong>. <em>IEEE Internet of Things</em>. DOI: <a href="https://doi.org/10.1109/JIOT.2026.3696106" target="_blank" rel="noopener">10.1109/JIOT.2026.3696106</a></li>
-      <li>Jiayun Liu, Manuel Castillo-Cara et al. <strong>A Comprehensive Benchmark of Spatial Encoding Methods for Tabular Data with Deep Neural Networks</strong>. <em>Information Fusion</em>. DOI: <a href="https://doi.org/10.1016/j.inffus.2025.104088" target="_blank" rel="noopener">10.1016/j.inffus.2025.104088</a></li>
-      <li>Giovanny Mondragon, Jiayun Liu, Manuel Castillo-Cara et al. <strong>Interpretable CNN–KAN hybrid architectures for tabular data with synthetic image encoding</strong>. <em>Information Processing and Management</em>. DOI: <a href="https://doi.org/10.1016/j.ipm.2026.104954" target="_blank" rel="noopener">10.1016/j.ipm.2026.104954 </a></li>
-      <li>Felipe Escalera-González, Manuel Castillo-Cara, et al. <strong>PermGrad: Interpretable Hybrid Neural Networks with synthetic images for tabular data</strong>. <em>Knowledge-Based Systems</em>. DOI: <a href="https://doi.org/10.1016/j.knosys.2026.116507" target="_blank" rel="noopener">10.1016/j.knosys.2026.116507 </a></li>
-      <li>Manuel Castillo-Cara et al. <strong>MIMO-Based Indoor Localisation with Hybrid Neural Networks</strong>. <em>IEEE Journal of Selected Topics in Signal Processing</em>. DOI: <a href="https://doi.org/10.1109/JSTSP.2025.3555067" target="_blank" rel="noopener">10.1109/JSTSP.2025.3555067</a></li>
-      <li>Reewos Talla-Chumpitaz, Manuel Castillo-Cara et al. <strong>Blurring Image Techniques for Bluetooth-based Indoor Localisation</strong>. <em>Information Fusion</em>. DOI: <a href="https://doi.org/10.1016/j.inffus.2022.10.011" target="_blank" rel="noopener">10.1016/j.inffus.2022.10.011</a></li>
-    </ul>
-    <h3 style="margin:.5rem 0 0">💾 Software Articles</h3>
-    <ul class="pub-list">
-      <li>Jiayun Liu et al. <strong>TINTOlib: A Python library for transforming tabular data into synthetic images for deep neural networks</strong>. <em>SoftwareX</em>. DOI: <a href="https://doi.org/10.1016/j.softx.2025.102444" target="_blank" rel="noopener">10.1016/j.softx.2025.102444</a></li>
-    </ul>
-    <ul class="pub-list">
-      <li>Manuel Castillo-Cara et al. <strong>TINTO: Converting Tidy Data into Image for Classification with 2-Dimensional Convolutional Neural Networks</strong>. <em>SoftwareX</em>. DOI: <a href="https://doi.org/10.1016/j.softx.2023.101391" target="_blank" rel="noopener">10.1016/j.softx.2023.101391</a></li>
-    </ul>
-  </section>
-
-  <div class="card">
-    <h2 class="section-title">📊 Benchmark of TINTOlib vs Classical Models</h2>
-    <p>
-      This benchmark compares <strong>TINTOlib</strong> transformation methods and neural architectures 
-      against traditional and ensemble models on multiple datasets.  
-      You can explore the interactive version directly on the official site.
-    </p>
-
-    <div style="text-align:center; margin:20px 0;">
-      <a href="https://oeg-upm.github.io/TINTOlib/" 
-        target="_blank" 
-        rel="noopener" 
-        style="display:inline-block; background-color:#2563eb; color:#fff; font-weight:600; 
-                padding:12px 24px; border-radius:8px; text-decoration:none; box-shadow:0 2px 6px rgba(0,0,0,.2);">
-        🌐 Visit TINTOlib Benchmark Page
-      </a>
-    </div>
-
-    <div style="position:relative; padding-bottom:65%; height:0; overflow:hidden; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.15); border:1px solid #e5e7eb;">
+<h2 class="pg-h2" id="benchmark">Benchmark</h2>
+<p class="pg-intro">Comparison of TINTOlib methods and neural architectures with classical and ensemble models on several datasets.</p>
+<div class="pg-actions" style="margin:0 0 .8rem"><a class="pg-btn" href="https://oeg-upm.github.io/TINTOlib/" target="_blank" rel="noopener">Open the benchmark page</a></div>
+<div style="position:relative; padding-bottom:65%; height:0; overflow:hidden; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.15); border:1px solid #e5e7eb;">
       <iframe 
         src="https://oeg-upm.github.io/TINTOlib/"
         style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
@@ -426,65 +305,28 @@ description: "TINTOlib converts tabular data into synthetic images for CNNs, Vis
         allowfullscreen>
       </iframe>
     </div>
-  </div>
-  <!-- Methods table -->
-  <h2 class="section-title">🧪 Supported Methods in TINTOlib</h2>
-  <p>These methods produce different image representations. Their suitability should be
-     assessed for the intended dataset and predictive architecture, including sensitivity
-     to feature ordering and generalization. Image conversion alone does not guarantee
-     better predictive performance.</p>
-  <table class="methods-table">
-    <thead><tr><th style="width:25%;">Method</th><th style="width:75%;">Description</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://github.com/oeg-upm/TINTO" target="_blank" rel="noopener">TINTO</a></td><td>Converts tidy tabular data into synthetic images using several layout algorithms and optional image preprocessing.</td></tr>
-      <tr><td><a href="https://github.com/zhuyitan/igtd" target="_blank" rel="noopener">IGTD</a></td><td>Places features on a grid based on correlations, producing synthetic images that preserve variable relationships.</td></tr>
-      <tr><td><a href="https://github.com/omidbazgirTTU/REFINED" target="_blank" rel="noopener">REFINED</a></td><td>Optimizes the 2D placement of variables to enhance feature locality for CNN processing.</td></tr>
-      <tr><td><a href="https://github.com/anuraganands/Non-image-data-classification-with-CNN/" target="_blank" rel="noopener">BarGraph</a></td><td>Represents each sample as a bar-chart image of its feature values for direct CNN classification.</td></tr>
-      <tr><td><a href="https://github.com/anuraganands/Non-image-data-classification-with-CNN/" target="_blank" rel="noopener">DistanceMatrix</a></td><td>Builds an image from pairwise feature distances, revealing similarity patterns in a matrix form.</td></tr>
-      <tr><td><a href="https://github.com/anuraganands/Non-image-data-classification-with-CNN/" target="_blank" rel="noopener">Combination</a></td><td>Fuses multiple image encodings into a single input, merging complementary representations.</td></tr>
-      <tr><td><a href="https://github.com/GilesStrong/SuperTML_HiggsML_Test" target="_blank" rel="noopener">SuperTML</a></td><td>Transforms tabular data into text-based images, embedding values directly as text.</td></tr>
-      <tr><td><a href="https://link.springer.com/chapter/10.1007/978-3-319-70139-4_87" target="_blank" rel="noopener">FeatureWrap</a></td><td>Encodes features in circular/spiral patterns to emphasize variable ordering and grouping.</td></tr>
-      <tr><td><a href="https://ieeexplore.ieee.org/document/10278393" target="_blank" rel="noopener">BIE</a></td><td>Generates compact, binary-encoded images from tabular features for classification.</td></tr>
-    </tbody>
-  </table>
+
+<h2 class="pg-h2" id="downloads">Downloads</h2>
+<div id="tintolib-stats" aria-live="polite"></div>
+<script src="/assets/js/tintolib-stats.js" defer></script>
+
+<h2 class="pg-h2" id="talks">Talk map</h2>
+<p class="pg-intro">Key conferences and seminars where TINTOlib has been presented or applied.</p>
+<div class="map-wrap"><div id="map"></div></div>
+
+<h2 class="pg-h2" id="team">Team and license</h2>
+<div class="pg-grid">
+  <div class="pg-card"><h3>Authors</h3><ul><li><a href="https://github.com/manwestc" target="_blank" rel="noopener">Manuel Castillo-Cara</a></li><li><a href="https://github.com/rgcmme" target="_blank" rel="noopener">Raúl García-Castro</a></li><li><a href="https://github.com/DavidGonzalezFernandez" target="_blank" rel="noopener">David González Fernández</a></li><li><a href="https://github.com/DCY1117" target="_blank" rel="noopener">Jiayun Liu</a></li></ul></div>
+  <div class="pg-card"><h3>License</h3><p>TINTOlib is released under the <strong>Apache License 2.0</strong>.</p><a class="pg-btn pg-btn--line" href="https://github.com/oeg-upm/TINTOlib" target="_blank" rel="noopener">Source code</a></div>
+</div>
+<h3 class="pg-h3">Partner institutions</h3>
+<div class="pg-logos">
+  <a href="https://oeg.fi.upm.es/" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/DCY1117/TEMP-Images/refs/heads/main/TINTOlib-images/logo-oeg.png" alt="Ontology Engineering Group" loading="lazy"></a>
+  <a href="https://www.upm.es/" target="_blank" rel="noopener"><img src="/images/institutions/upm.webp" alt="Universidad Politécnica de Madrid" loading="lazy"></a>
+  <a href="https://www.uned.es/" target="_blank" rel="noopener"><img src="/images/institutions/uned.jpg" alt="Universidad Nacional de Educación a Distancia" loading="lazy"></a>
+  <a href="https://www.uclm.es/" target="_blank" rel="noopener"><img src="/images/institutions/uclm.webp" alt="Universidad de Castilla-La Mancha" loading="lazy"></a>
 </div>
 
-  <div class="card">
-    <h2 class="section-title">🎓 License</h2>
-    <p>TINTOlib is released under the <strong>Apache License 2.0</strong>.</p>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">👥 Authors</h2>
-    <ul style="margin:.35rem 0 0; padding-left:1.1rem">
-      <li><a href="https://github.com/manwestc" target="_blank" rel="noopener">Manuel Castillo-Cara</a></li>
-      <li><a href="https://github.com/rgcmme" target="_blank" rel="noopener">Raúl García-Castro</a></li>
-      <li><a href="https://github.com/DavidGonzalezFernandez" target="_blank" rel="noopener">David González Fernández</a></li>
-      <li><a href="https://github.com/DCY1117" target="_blank" rel="noopener">Jiayun Liu</a></li>
-    </ul>
-  </div>
-
-<!-- ✅ Partner Institutions -->
-<h2 class="section-title">🏛️ Partner Institutions</h2>
-<div style="
-    background: #f9f9f9;
-    padding: 1rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    text-align: center;
-">
-  <a href="https://oeg.fi.upm.es/" target="_blank">
-    <img src="https://raw.githubusercontent.com/DCY1117/TEMP-Images/refs/heads/main/TINTOlib-images/logo-oeg.png" width="130" alt="Ontology Engineering Group" style="margin:0.5rem">
-  </a>
-  <a href="https://www.upm.es/" target="_blank">
-    <img src="https://raw.githubusercontent.com/DCY1117/TEMP-Images/refs/heads/main/TINTOlib-images/logo-upm.png" width="130" alt="Universidad Politécnica de Madrid" style="margin:0.5rem">
-  </a>
-  <a href="https://www.uned.es/" target="_blank">
-    <img src="https://raw.githubusercontent.com/DCY1117/TEMP-Images/refs/heads/main/TINTOlib-images/logo-uned-.jpg" width="130" alt="Universidad Nacional de Educación a Distancia" style="margin:0.5rem">
-  </a>
-  <a href="https://www.uclm.es/" target="_blank">
-    <img src="https://raw.githubusercontent.com/DCY1117/TEMP-Images/refs/heads/main/TINTOlib-images/logo-uclm.png" width="130" alt="Universidad de Castilla-La Mancha" style="margin:0.5rem">
-  </a>
 </div>
 
 <!-- Init map after scripts load -->

@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "🎓 Mis cursos en Udemy"
+title: "Mis cursos en Udemy"
 description: "Cursos de Inteligencia Artificial, GeoGebra y Ciencia de Datos impartidos por Manuel Castillo-Cara en Udemy. Aprende desde cero hasta nivel avanzado."
 permalink: /udemy/
 author_profile: true
@@ -8,7 +8,7 @@ author_profile: true
 
 {% include base_path %}
 {% assign all_courses = site.talks %}
-
+{% include site-styles.html %}
 <!-- ✅ SEO Structured Data -->
 <script type="application/ld+json">
 {
@@ -30,229 +30,36 @@ author_profile: true
 </script>
 
 <style>
-  :root{
-    --ink:#1f2937;
-    --muted:#6b7280;
-    --bd:#cfd8dc;
-    --card-bg:#f4f7fb;
-    --frame:#ffffff;
-    --brand:#1976d2;
-    --brand-2:#0f60b6;
-    --grad-a:#1565c0;
-    --grad-b:#ff0f5e;
-
-    /* nuevas variables para rutas */
-    --route-bg:#f8fafc;
-    --route-bd:#dbe5f0;
-    --route-pill:#e0ecff;
-    --route-pill-ink:#0f3d8a;
-  }
-
-  /* ===== Grilla ===== */
-  .course-grid{
-    display:grid;
-    grid-template-columns:repeat(4, minmax(0,1fr));
-    gap:1rem;
-    align-items:stretch;
-  }
-  @media (max-width:1024px){
-    .course-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
-  }
-  @media (max-width:768px){
-    .course-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-  }
-
-  /* ===== Tarjeta ===== */
-  .course-card{
-    background:var(--card-bg);
-    border:1px solid var(--bd);
-    border-radius:12px;
-    padding:.75rem .75rem 1rem;
-    text-align:center;
-    box-shadow:0 2px 8px rgba(0,0,0,.05);
-    display:flex;
-    flex-direction:column;
-    height:100%;
-  }
-
-  .course-thumb{
-    width:100%;
-    aspect-ratio:16/9;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--frame);
-    border:1px solid var(--bd);
-    border-radius:8px;
-    overflow:hidden;
-    margin:0 auto .55rem;
-    padding:6px;
-  }
-  @supports not (aspect-ratio:16/9){
-    .course-thumb{ height:150px; }
-  }
-  .course-thumb img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-
-  .course-title{
-    font-size:1.02rem;
-    line-height:1.28;
-    font-weight:800;
-    color:#165dbb;
-    margin:.25rem 0 .4rem;
-    min-height:3.1em;
-  }
-  .course-title a{
-    color:inherit;
-    text-decoration:none;
-  }
-  .course-title a:hover{ text-decoration:underline; }
-
-  .course-spacer{ flex:1; }
-
-  .course-actions{
-    display:flex;
-    justify-content:center;
-    margin-top:auto;
-  }
-  .btn{
-    display:inline-block;
-    background:var(--brand);
-    color:#fff;
-    padding:.5rem 1rem;
-    border-radius:10px;
-    font-weight:800;
-    text-decoration:none !important;
-    min-width:120px;
-    transition:background-color .15s ease, transform .06s ease, box-shadow .15s ease;
-  }
-  .btn:hover{
-    background:var(--brand-2);
-    transform: translateY(-1px);
-    box-shadow:0 6px 16px rgba(0,0,0,.12);
-  }
-
-  /* ===== Heading de categoría ===== */
-  .ud-heading {
-    display:flex;
-    align-items:center;
-    gap:.6rem;
-    font-size:1.4rem;
-    font-weight:900;
-    margin:1.6rem 0 .8rem;
-    color:var(--ink);
-    background:linear-gradient(90deg,rgba(21,101,192,0.08),#ffffff);
-    border-left:6px solid var(--grad-a);
-    border-radius:12px;
-    padding:.5rem .8rem;
-  }
-  .ud-heading .ud-count{
-    background:#e0ecff;
-    color:#0f3d8a;
-    font-weight:800;
-    font-size:.78rem;
-    padding:.2rem .5rem;
-    border-radius:999px;
-    margin-left:auto;
-  }
-  .ud-heading .ud-line{
-    flex: 1;
-    height: 3px;
-    background: linear-gradient(90deg,var(--grad-a),var(--grad-b));
-    border-radius: 2px;
-    opacity: .3;
-  }
-
-  /* ===== Pestañas de filtrado ===== */
-  .ud-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-    margin: 1rem 0 1.4rem;
-    padding: 0;
-    list-style: none;
-  }
-  .ud-tab-btn {
-    background: #f0f4f8;
-    border: 1px solid var(--bd);
-    border-radius: 999px;
-    padding: .45rem 1.1rem;
-    font-size: .95rem;
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .ud-tab-btn:hover {
-    background: #e0ecff;
-    border-color: var(--brand);
-    color: var(--brand);
-  }
-  .ud-tab-btn[aria-selected="true"] {
-    background: var(--brand);
-    color: #fff;
-    border-color: var(--brand);
-  }
-  .ud-category-section[hidden] {
-    display: none !important;
-  }
-
-  /* ===========================================================
-     ✅ NUEVO: Caja de ruta recomendada
-     =========================================================== */
-  .ud-route{
-    background:var(--route-bg);
-    border:1px solid var(--route-bd);
-    border-radius:12px;
-    padding:1rem 1.1rem;
-    margin:.2rem 0 1.1rem;
-    box-shadow:0 1px 6px rgba(0,0,0,.04);
-  }
-  .ud-route-title{
-    display:flex; align-items:center; gap:.5rem;
-    font-weight:900; color:var(--ink);
-    margin:0 0 .6rem; font-size:1.05rem;
-  }
-  .ud-route-pill{
-    background:var(--route-pill);
-    color:var(--route-pill-ink);
-    font-weight:800;
-    font-size:.8rem;
-    padding:.18rem .55rem;
-    border-radius:999px;
-  }
-  .ud-route ol{
-    margin:.4rem 0 0; padding-left:1.25rem;
-  }
-  .ud-route li{
-    margin:.35rem 0;
-    line-height:1.55;
-  }
-  .ud-route-note{
-    margin-top:.7rem;
-    color:var(--muted);
-    font-size:.95rem;
-  }
+  .pg .ud-tab-btn { padding:.35rem .9rem; border:2px solid #1565c0; border-radius:999px; background:#fff; color:#1259a8; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .pg .ud-tab-btn[aria-selected="true"] { background:#1565c0; color:#fff; }
+  .ud-category-section[hidden] { display:none !important; }
+  .ud-route { margin:0 0 1rem; padding:.85rem 1rem; border:1px solid #dbe3ee; border-radius:12px; background:#f5f8ff; }
+  .pg .ud-route ol { margin:.4rem 0; padding-left:1.2rem; font-size:.8rem; line-height:1.6; }
+  .pg .ud-route p { margin:.3rem 0 0; font-size:.78rem; color:#5b6778; }
+  .ud-route strong.ud-route-title { font-size:.9rem; color:#16294d; }
+  .ud-thumb { display:block; width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid #dbe3ee; border-radius:8px; }
+  .ud-thumb img { width:100%; height:100%; margin:0; object-fit:cover; }
+  .pg .pg-card h3 a { color:inherit; text-decoration:none; }
 </style>
 
-{% assign categorias = site.talks | group_by: "category" %}
-{% assign orden_categorias = "Inteligencia Artificial con Python,Inteligencia Artificial con R,Otros cursos de formación avanzada" | split: "," %}
+<div class="pg" lang="es">
 
-<div role="tablist" aria-label="Filtrar cursos por categoría" class="ud-tabs">
-  <button type="button" role="tab" class="ud-tab-btn" aria-selected="true"  data-filter="todos">Todos</button>
+<header class="pg-hero">
+  <h1>Mis cursos en Udemy</h1>
+  <p>Cursos de inteligencia artificial, ciencia de datos y herramientas de investigación, impartidos en español.</p>
+</header>
+<div role="tablist" aria-label="Filtrar cursos por categoría" class="pg-nav">
+  <button type="button" role="tab" class="ud-tab-btn" aria-selected="true" data-filter="todos">Todos</button>
   <button type="button" role="tab" class="ud-tab-btn" aria-selected="false" data-filter="python">IA con Python</button>
   <button type="button" role="tab" class="ud-tab-btn" aria-selected="false" data-filter="r">IA con R</button>
   <button type="button" role="tab" class="ud-tab-btn" aria-selected="false" data-filter="otros">Otros cursos</button>
 </div>
+{% assign categorias = site.talks | group_by: "category" %}
+{% assign orden_categorias = "Inteligencia Artificial con Python,Inteligencia Artificial con R,Otros cursos de formación avanzada" | split: "," %}
 
 {% for orden in orden_categorias %}
   {% for categoria in categorias %}
     {% if categoria.name == orden %}
-
       {% if categoria.name == "Inteligencia Artificial con Python" %}
         {% assign cat_key = "python" %}
       {% elsif categoria.name == "Inteligencia Artificial con R" %}
@@ -260,25 +67,12 @@ author_profile: true
       {% else %}
         {% assign cat_key = "otros" %}
       {% endif %}
-
       <div class="ud-category-section" data-category="{{ cat_key }}">
-
-        <!-- Heading -->
-        <div class="ud-heading">
-          <span>🧠 {{ categoria.name }}</span>
-          <span class="ud-count">{{ categoria.items | size }} cursos</span>
-          <span class="ud-line" aria-hidden="true"></span>
-        </div>
-
-        <!-- =====================================================
-             ✅ NUEVO: Ruta recomendada por categoría
-             ===================================================== -->
-        {% if categoria.name == "Inteligencia Artificial con Python" %}
-          <div class="ud-route">
-            <div class="ud-route-title">
-              🤖 Ruta recomendada de formación <span class="ud-route-pill">Python</span>
-            </div>
-            <ol>
+        <h2 class="pg-h2">{{ categoria.name }} <span class="pg-tag">{{ categoria.items | size }} cursos</span></h2>
+        {% if cat_key == "python" %}
+        <div class="ud-route">
+          <strong class="ud-route-title">Ruta recomendada de formación Python</strong>
+          <ol>
               <li>Machine Learning con Python. Aprendizaje Automático Avanzado</li>
               <li>Máster Especialista en Machine Learning Ensemble con Python</li>
               <li>Deep Learning con Python y Keras. Redes Neuronales Avanzado</li>
@@ -287,66 +81,38 @@ author_profile: true
               <li>Máster Especialista en Series Temporales (Forecasting) con Python</li>
               <li>Máster Especialista de Deep Learning en Python con PyTorch</li>
             </ol>
-            <div class="ud-route-note">
-              Tras completar los cursos <strong>1, 2 y 3</strong>, el resto puede seguirse en el orden que prefieras, ya que son transversales.
-            </div>
-            <div class="ud-route-note">
-              Nota: “Máster en Ciencia de Datos con Python” es una versión introductoria y compacta, con una selección de clases de esta ruta completa.
-            </div>
-          </div>
+          <p>Tras completar los cursos <strong>1, 2 y 3</strong>, el resto puede seguirse en el orden que prefieras, ya que son transversales.</p>
+          <p><strong>Nota:</strong> “Máster en Ciencia de Datos con Python” es una versión introductoria y compacta, con una selección de clases de esta ruta completa.</p>
+        </div>
         {% endif %}
-
-        {% if categoria.name == "Inteligencia Artificial con R" %}
-          <div class="ud-route">
-            <div class="ud-route-title">
-              📊 Ruta recomendada de formación <span class="ud-route-pill">R</span>
-            </div>
-            <ol>
+        {% if cat_key == "r" %}
+        <div class="ud-route">
+          <strong class="ud-route-title">Ruta recomendada de formación R</strong>
+          <ol>
               <li>Programación con el Lenguaje Estadístico R (De 0 a Experto)</li>
               <li>Machine Learning con el Lenguaje Estadístico R (Data Analytics)</li>
               <li>Deep Learning para Datos Tabulares con R y Keras</li>
               <li>Deep Learning para Lenguaje Natural y Series Temporales con R y Keras</li>
               <li>Deep Learning para Visión por Computador con R y Keras</li>
             </ol>
-            <div class="ud-route-note">
-              Nota: “Deep Learning con R y Keras” y el “Máster en Ciencia de Datos con R” son versiones introductorias y compactas, con una selección de clases de esta ruta completa.
-            </div>
-          </div>
+          <p><strong>Nota:</strong> “Deep Learning con R y Keras” y el “Máster en Ciencia de Datos con R” son versiones introductorias y compactas, con una selección de clases de esta ruta completa.</p>
+        </div>
         {% endif %}
-
-        <!-- Grid de cursos -->
-        <div class="course-grid">
+        <div class="pg-grid pg-grid--3">
           {% for post in categoria.items %}
-            <article class="course-card ud-item"
-                     data-title="{{ post.title | downcase }}"
-                     data-cat="{{ categoria.name | downcase }}">
-
-              <a href="{{ post.url | relative_url }}" class="course-thumb" aria-label="{{ post.title | escape }}">
-                <img loading="lazy" src="{{ post.image }}" alt="{{ post.title | escape }}">
-              </a>
-
-              <h3 class="course-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              </h3>
-
-              <div class="course-spacer"></div>
-
-              <div class="course-actions">
-                {% if post.coupon_url %}
-                  <a class="btn" href="{{ post.coupon_url }}" target="_blank" rel="noopener">Acceso</a>
-                {% else %}
-                  <a class="btn" href="{{ post.url | relative_url }}">Acceso</a>
-                {% endif %}
-              </div>
-            </article>
+          <div class="pg-card">
+            <a href="{{ post.url | relative_url }}" class="ud-thumb" aria-label="{{ post.title | escape }}"><img loading="lazy" src="{{ post.image }}" alt="{{ post.title | escape }}"></a>
+            <h3 lang="es"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {% if post.coupon_url %}<a class="pg-btn pg-btn--line" href="{{ post.coupon_url }}" target="_blank" rel="noopener">Acceder al curso</a>{% else %}<a class="pg-btn pg-btn--line" href="{{ post.url | relative_url }}">Acceder al curso</a>{% endif %}
+          </div>
           {% endfor %}
         </div>
-
-      </div><!-- /.ud-category-section -->
-
+      </div>
     {% endif %}
   {% endfor %}
 {% endfor %}
+
+</div>
 
 <script>
 (function () {

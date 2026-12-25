@@ -6,7 +6,8 @@ author_profile: true
 description: "Books, software and patents by Manuel Castillo-Cara, including GeoGebra resources, the TINTOlib library for synthetic images from tabular data, and registered patents."
 ---
 
-{% include base_path %}
+{% include site-styles.html %}
+
 
 <!-- ✅ SEO básico -->
 <link rel="canonical" href="https://www.manuelcastillo.eu/libros-software/">
@@ -19,8 +20,6 @@ description: "Books, software and patents by Manuel Castillo-Cara, including Geo
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.manuelcastillo.eu/libros-software/">
 <meta property="og:image" content="https://www.manuelcastillo.eu/images/profile.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Books, Software & Patents — Manuel Castillo-Cara">
@@ -54,64 +53,63 @@ description: "Books, software and patents by Manuel Castillo-Cara, including Geo
 }
 </script>
 
-<!-- ✅ Estilos coherentes -->
-<style>
-  :root{
-    --ink:#1f2937; --bd:#e5e7eb; --soft:#f8fafc; --brand:#1565c0;
-  }
-  .libsoft-wrap{max-width:1050px;margin:0 auto;padding:0 1rem;}
-  .section-title{
-    display:flex;align-items:center;gap:.5rem;
-    font-size:1.3rem;font-weight:800;color:var(--ink);
-    background:linear-gradient(90deg, rgba(21,101,192,.08), #fff);
-    border-left:6px solid var(--brand);
-    border-radius:12px;
-    padding:.5rem .8rem;
-    margin:2rem 0 1rem;
-  }
-  .section-title::after{
-    content:"";flex:1;height:3px;
-    background:linear-gradient(to right,#4a90e2,#e91e63);
-    border-radius:2px;margin-left:.8rem;
-  }
-  .libsoft-item{
-    border:1px solid var(--bd);border-radius:12px;
-    background:#fff;padding:1rem;margin-bottom:1rem;
-    box-shadow:0 2px 6px rgba(0,0,0,.04);
-  }
-</style>
 
-<div class="libsoft-wrap">
+<div class="pg">
 
-{% assign books = site.libros-software | where: "category", "Books" %}
-{% assign software = site.libros-software | where: "category", "Software" %}
-{% assign patents = site.libros-software | where: "category", "Patents" %}
+<header class="pg-hero">
+  <h1>Books, Software &amp; Patents</h1>
+  <p>An academic book, registered software and a utility model patent.</p>
+</header>
+<nav class="pg-nav" aria-label="On this page">
+  <a href="#books">Books</a>
+  <a href="#software">Software</a>
+  <a href="#patents">Patents</a>
+</nav>
 
-{% if books.size > 0 %}
-  <h2 class="section-title">📘 Books</h2>
-  {% for post in books %}
-    <div class="libsoft-item">
-      {% include archive-single.html %}
+<h2 class="pg-h2" id="books">Books</h2>
+{% assign entries = site.libros-software | where: "category", "Books" %}
+<div class="pg-list">
+{% for post in entries %}
+  <div class="pg-item pg-product">
+    <a class="pg-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>
+    <div class="pg-main">
+      <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
+      <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
     </div>
-  {% endfor %}
-{% endif %}
+  </div>
+{% endfor %}
+</div>
 
-{% if software.size > 0 %}
-  <h2 class="section-title">💻 Software</h2>
-  {% for post in software %}
-    <div class="libsoft-item">
-      {% include archive-single.html %}
+<h2 class="pg-h2" id="software">Software</h2>
+{% assign entries = site.libros-software | where: "category", "Software" %}
+<div class="pg-list">
+{% for post in entries %}
+  <div class="pg-item pg-product">
+    <a class="pg-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>
+    <div class="pg-main">
+      <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
+      <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
     </div>
-  {% endfor %}
-{% endif %}
+  </div>
+{% endfor %}
+</div>
 
-{% if patents.size > 0 %}
-  <h2 class="section-title">🧾 Patents</h2>
-  {% for post in patents %}
-    <div class="libsoft-item">
-      {% include archive-single.html %}
+<h2 class="pg-h2" id="patents">Patents</h2>
+{% assign entries = site.libros-software | where: "category", "Patents" %}
+<div class="pg-list">
+{% for post in entries %}
+  <div class="pg-item pg-product">
+    <a class="pg-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></a>
+    <div class="pg-main">
+      <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
+      <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
     </div>
-  {% endfor %}
-{% endif %}
+  </div>
+{% endfor %}
+</div>
+<p class="pg-intro" style="margin-top:1rem">The book chapter and the rest of the scientific output are listed in <a href="/publications/">Publications</a>.</p>
 
 </div>

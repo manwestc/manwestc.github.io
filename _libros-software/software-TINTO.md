@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "TINTO — Transform Tabular Data into Synthetic Images for Deep Neural Networks"
-excerpt: "Open-source framework to convert tidy tabular data into synthetic images (PCA, t-SNE, blurring) for CNN-based classification."
+title: "TINTO — method for transforming tabular data into synthetic images"
+excerpt: "Method that converts tabular data into synthetic images through 2-D projection (PCA, t-SNE) and blurring. It is one of the methods included in the TINTOlib library."
 collection: libros-software
 category: "Software"
 permalink: /libros-software/software-TINTO/
@@ -11,7 +11,8 @@ show_date: false
 read_time: false
 share: false
 related: false
-description: "TINTO is an open-source Python framework that converts tidy tabular data into synthetic images using PCA, t-SNE and blurring to enable CNN-based classification."
+description: "Method that converts tabular data into synthetic images through 2-D projection (PCA, t-SNE) and blurring. It is one of the methods included in the TINTOlib library."
+registry: "TINTORETTO · Registro PI 16/2023/5491"
 ---
 
 {% include base_path %}
@@ -19,7 +20,7 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
 <!-- ✅ Canonical + basic SEO -->
 <link rel="canonical" href="{{ site.url }}{{ page.permalink }}">
 <meta name="robots" content="index,follow">
-<meta name="description" content="TINTO is an open-source framework to transform tidy tabular data into synthetic images (PCA, t-SNE, blurring) for deep learning with CNNs.">
+<meta name="description" content="Method that converts tabular data into synthetic images through 2-D projection (PCA, t-SNE) and blurring. It is one of the methods included in the TINTOlib library.">
 <meta name="keywords" content="TINTO, TINTOlib, tabular to image, tidy data, synthetic images, PCA, t-SNE, blurring, deep learning, CNN">
 
 <!-- ✅ Open Graph / Twitter -->
@@ -117,14 +118,14 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
   <div>
     <h3>Important Notice</h3>
     <p>
-      This repository contains the original <strong>TINTO</strong> engine for converting tabular data into synthetic images.
+      <strong>TINTO</strong> is a method, not a library: it is one of the methods included in <strong>TINTOlib</strong>. This page describes the method and its original standalone implementation.
     </p>
     <p>
       📦 <strong>We now recommend using 
       <a href="https://www.manuelcastillo.eu/TINTOlib.html" target="_blank" rel="noopener">TINTOlib</a></strong>, which includes:
     </p>
     <ul>
-      <li>Original <strong>TINTO</strong> + extra methods (IGTD, REFINED, BarGraph, DistanceMatrix, FeatureWrap, SuperTML, BIE)</li>
+      <li>The <strong>TINTO</strong> method and other methods (IGTD, REFINED, DeepInsight, Fotomics, BIE, Clusters, BarGraph, DistanceMatrix, Combination, SuperTML, FeatureWrap)</li>
       <li>More flexible interface and better documentation</li>
       <li>Free course with examples and video tutorials</li>
     </ul>
@@ -139,11 +140,11 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
     <img src="/images/tinto-logo.svg" alt="TINTO logo" loading="lazy">
     <div style="flex:1">
       <h1>TINTO — Tabular Data → Synthetic Images</h1>
-      <p>Open-source Python framework that turns tidy tabular data into images using PCA, t-SNE and blurring — ready for CNN pipelines.</p>
+      <p>Method that turns tidy tabular data into images using PCA, t-SNE and blurring, ready for CNN pipelines.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/oeg-upm/TINTO" target="_blank" rel="noopener">⭐ GitHub</a>
-        <a class="btn btn-ghost" href="#features">Ver características</a>
-        <a class="btn btn-primary" href="https://www.udemy.com/course/tintolib-deep-learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0" target="_blank" rel="noopener">🎓 Curso gratuito (Udemy)</a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+        <a class="btn btn-primary" href="https://www.udemy.com/course/tintolib-deep-learning-tabutar-data-con-imagenes-sinteticas/?referralCode=16B7C59C2E3B0BD249D0" target="_blank" rel="noopener">🎓 Free course (Udemy)</a>
       </div>
     </div>
   </section>
@@ -158,7 +159,7 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
   <!-- Abstract -->
   <section class="card">
     <h2 class="section-title">🔎 Abstract</h2>
-    <p><strong>TINTO</strong> is an open-source, user-extendable framework to convert <em>tidy data</em> into images via 2-D projection (PCA, t-SNE) and a <em>blurring</em> technique that adds ordered information, often improving CNN classification.</p>
+    <p><strong>TINTO</strong> is a method that converts <em>tidy data</em> into images via 2-D projection (PCA, t-SNE) and a <em>blurring</em> technique that adds ordered information, often improving CNN classification.</p>
     <p style="text-align:center">
       <img src="/images/tinto-framework.png" alt="TINTO framework diagram" style="max-width:680px;width:100%;border:1px solid var(--bd);border-radius:10px">
     </p>
@@ -169,7 +170,7 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
     <h2 class="section-title">📺 VideoTutorial Course (English/Spanish)</h2>
     <p>Prefer GitHub over Udemy? Follow the full bilingual course with notebooks:</p>
     <p style="text-align:center">
-      <a href="./5_TINTOlib%20Videotutorial%20course/README.md" target="_blank" rel="noopener">
+      <a href="https://github.com/oeg-upm/TINTOlib-Crash_Course" target="_blank" rel="noopener">
         <img src="https://img.shields.io/badge/GitHub-VideoTutorial%20Course-black?style=for-the-badge&logo=GitHub&logoColor=white" alt="Access the Course on GitHub">
       </a>
     </p>
@@ -279,7 +280,7 @@ description: "TINTO is an open-source Python framework that converts tidy tabula
   "name": "TINTO",
   "operatingSystem": "Linux, macOS, Windows",
   "applicationCategory": "Machine Learning Library",
-  "description": "TINTO is an open-source Python framework that transforms tidy tabular data into black-and-white images using PCA, t-SNE and blurring techniques for CNN-based classification.",
+  "description": "TINTO is a method that transforms tabular data into synthetic images using PCA, t-SNE and blurring; it is included in the TINTOlib library.",
   "url": "{{ site.url }}{{ page.permalink }}",
   "image": "{{ site.url }}{{ page.image }}",
   "softwareVersion": "1.0",

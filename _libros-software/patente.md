@@ -11,6 +11,7 @@ show_date: false
 read_time: false
 share: false
 related: false
+registry: "Title No. 1151 · Peru, 2019"
 ---
 
 {% include base_path %}
