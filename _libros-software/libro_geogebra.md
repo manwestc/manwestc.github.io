@@ -40,7 +40,7 @@ registry: "ISBN 9798379088873"
   "@context":"https://schema.org",
   "@type":"Book",
   "name":"GeoGebra en el Aula. Aplicaciones Matemáticas aplicadas al aula con GeoGebra",
-  "author":{"@type":"Person","name":"Manuel Castillo-Cara","url":"https://www.manuelcastillo.eu/"},
+  "author":[{"@type":"Person","name":"Manuel Castillo-Cara","url":"https://www.manuelcastillo.eu/"},{"@type":"Person","name":"María Trinidad Castillo Cara"}],
   "description":"Libro educativo para el uso práctico de GeoGebra en el aula. Incluye módulos sobre geometría, álgebra, estadística, análisis y geometría 3D, además de recursos descargables y acceso a curso online.",
   "image":"{{ site.url }}{{ page.image }}",
   "url":"{{ site.url }}{{ page.permalink }}",
@@ -56,178 +56,134 @@ registry: "ISBN 9798379088873"
 }
 </script>
 
-<!-- 🎨 Estilos unificados -->
+<!-- 🎨 Estilos de la página del libro -->
 <style>
-  :root{
-    --ink:#1f2937; --muted:#6b7280; --bd:#e5e7eb; --soft:#f8fafc;
-    --card:#ffffff; --brand:#1565c0; --brand2:#0b67b8;
-    --cta:#2563eb; --cta-hover:#1d4ed8; --cta-soft:#eaf1ff;
-  }
-  .book-wrap{max-width:1050px;margin:0 auto;padding:0 1rem}
-
-  /* HERO */
-  .book-hero{
-    display:flex; gap:1rem; align-items:center; flex-wrap:wrap;
-    background:linear-gradient(135deg,#1d4ed8 0%, #9333ea 100%);
-    color:#fff; border-radius:14px; padding:1rem 1.25rem; margin:1.25rem 0 1rem;
-    box-shadow:0 8px 24px rgba(0,0,0,.08);
-  }
-  .book-hero img{
-    width:120px; height:120px; object-fit:cover; border-radius:12px;
-    background:#fff; border:2px solid rgba(255,255,255,.7);
-  }
-  .book-hero h1{font-size:1.6rem; margin:.1rem 0 .3rem; line-height:1.2}
-  .book-hero p{margin:0; opacity:.95}
-  .hero-actions{display:flex; justify-content:center; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:.8rem; text-align:center}
-
-  /* Botones */
-  .btn{display:inline-block; padding:.65em 1.05em; border-radius:10px; font-weight:800; text-decoration:none; border:0; cursor:pointer; transition: transform .06s ease, box-shadow .15s ease, background-color .15s ease;}
-  .btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.18) }
-  .btn-primary{ background:var(--cta); color:#fff !important; }
-  .btn-primary:hover{ background:var(--cta-hover) !important; }
-  .btn-ghost{ background:#1e40af; color:#fff !important; border:none; }
-  .btn-ghost:hover{ background:#1e3a8a; }
-
-  /* Secciones */
-  .section-title{
-    display:flex; align-items:center; gap:.5rem;
-    font-size:1.25rem; font-weight:800; color:var(--ink);
-    background:linear-gradient(90deg, rgba(21,101,192,.08), #fff);
-    border-left:6px solid var(--brand);
-    border-radius:12px; padding:.5rem .8rem; margin:1.3rem 0 .8rem;
-  }
-  .section-title::after{
-    content:""; flex:1; height:3px; margin-left:.6rem;
-    background:linear-gradient(to right,#4a90e2,#e91e63); border-radius:2px;
-  }
-
-  .card{ background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:1rem; box-shadow:0 2px 10px rgba(0,0,0,.04); }
-  .list{ margin:.35rem 0 0; padding-left:1.1rem }
-  .list li{ margin:.28rem 0; line-height:1.55 }
-
-  /* Bloque compra */
-  .buy-card{
-    display:flex; flex-direction:column; gap:.6rem; align-items:center; text-align:center;
-    background:linear-gradient(180deg,#ffffff,#f7f9ff);
-    border:1px solid var(--bd); border-radius:12px; padding:1rem;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
-  }
-  .price{font-size:1.35rem; font-weight:900; color:#0b3e99}
-
-  /* CTA inferior grande */
-  .cta-center{ display:flex; justify-content:center; margin:2rem 0; }
-  .cta-center .btn-primary{ padding:1em 2.5em; font-size:1.1rem; min-width:clamp(240px,40vw,420px); text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.15); }
-
-  /* Ocultar meta del theme */
   .page__meta, .page__meta-title, .page__taxonomy, .page__date{ display:none !important; }
-
-    /* Video */
-  .video-card { margin-top: 1.25rem; }
-  .video-wrap{
-    width:100%;
-    aspect-ratio:16/9;
-    background:#000;
-    border-radius:12px;
-    overflow:hidden;
-    border:1px solid var(--bd);
-  }
-  .video-player{
-    width:100%;
-    height:100%;
-    display:block;
-  }
+  .page__content .book-wrap{max-width:1000px;margin:0 auto;color:#1f2937}
+  .page__content .gg-hero{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0f3d8a,#1d4ed8 55%,#6d28d9);color:#fff;border-radius:16px;padding:1.4rem;margin:.6rem 0 1rem;box-shadow:0 10px 28px rgba(15,61,138,.22)}
+  .page__content .gg-hero img{width:190px;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.35);background:#fff;margin:0}
+  .page__content .gg-hero > div{flex:1 1 260px;text-align:center}
+  .page__content .gg-hero h1{color:#fff;font-size:1.75rem;margin:.1rem 0 .2rem}
+  .page__content .gg-hero p{margin:.3rem 0;font-size:.93rem}
+  .page__content .gg-kicker{font-size:.76rem !important;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fde68a}
+  .page__content .gg-authors{font-size:.82rem !important;opacity:.85}
+  .page__content .gg-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem}
+  .page__content a.gg-btn{display:inline-block;padding:.65em 1.25em;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;background:#2563eb;color:#fff;border:2px solid #2563eb}
+  .page__content a.gg-btn:hover{background:#1d4ed8;color:#fff}
+  .page__content a.gg-btn--gold{background:#fbbf24;border-color:#fbbf24;color:#1f2937}
+  .page__content a.gg-btn--gold:hover{background:#f59e0b;color:#1f2937}
+  .page__content a.gg-btn--white{background:transparent;border-color:rgba(255,255,255,.7)}
+  .page__content .gg-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:0 0 1rem}
+  .page__content .gg-chips span{padding:.2rem .85rem;border-radius:999px;background:#e0ecff;color:#0f3d8a;font-size:.82rem;font-weight:800}
+  .page__content .gg-sec{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .page__content .gg-sec h2{margin:0 0 .7rem;font-size:1.2rem;color:#16294d;border-left:5px solid #1565c0;padding-left:.6rem;border-bottom:0}
+  .page__content .gg-sec p, .page__content .gg-sec li{font-size:.92rem}
+  .page__content .gg-free{background:linear-gradient(180deg,#fff8e1,#fff);border-color:#fcd34d;text-align:center}
+  .page__content .gg-free h2{display:inline-block}
+  .page__content .gg-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.6rem 0 1rem}
+  .page__content .gg-thumbs img{width:100%;border:1px solid #dbe3ee;border-radius:8px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .page__content .gg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .page__content .gg-grid div{background:#f5f8ff;border:1px solid #dbe3ee;border-radius:10px;padding:.7rem .85rem;font-size:.87rem}
+  .page__content .gg-grid strong{display:block;color:#0f3d8a;margin-bottom:.15rem}
+  .page__content .video-wrap{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+  .page__content .video-player{width:100%;height:100%;display:block}
+  .page__content .gg-buy{text-align:center;border:2px solid #2563eb;background:linear-gradient(180deg,#f5f8ff,#fff)}
+  .page__content .gg-buy h2{display:inline-block}
+  .page__content .gg-price{font-size:2.1rem;font-weight:900;color:#0b3e99;margin:.1rem 0 .4rem}
+  .page__content .gg-buy ul{display:inline-block;text-align:left;margin:.2rem 0 1rem}
+  .page__content #paypal-container-UX7UBGJ8TCPTW{max-width:360px;margin:.6rem auto}
+  @media (max-width:720px){ .page__content .gg-grid{grid-template-columns:1fr} .page__content .gg-thumbs{gap:.35rem} }
 </style>
 
 <div class="book-wrap">
 
-  <!-- HERO -->
-  <section class="book-hero">
-    <img src="{{ page.image }}" alt="Portada del libro GeoGebra en el Aula">
-    <div style="flex:1">
-      <h1>GeoGebra en el Aula — Libro práctico para docentes</h1>
-      <p>Módulos de geometría, álgebra, estadística, análisis y 3D. Incluye materiales descargables y acceso gratuito a un curso en Udemy.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#resumen">Ver resumen</a>
-        <a class="btn btn-ghost" href="#contenidos">Ver contenidos</a>
+  <section class="gg-hero">
+    <img src="/images/geogebra-portada.jpg" alt="Portada del libro GeoGebra en el Aula">
+    <div>
+      <p class="gg-kicker">Libro en PDF para profesorado de Matemáticas</p>
+      <h1>GeoGebra en el Aula</h1>
+      <p>Actividades paso a paso para crear construcciones dinámicas y llevarlas a clase, desde el tercer ciclo de Primaria hasta Bachillerato.</p>
+      <p class="gg-authors">Manuel Castillo-Cara · María Trinidad Castillo Cara</p>
+      <div class="gg-actions">
+        <a class="gg-btn gg-btn--gold" href="/files/GeoGebra-en-el-Aula-muestra.pdf" download>⬇ Descargar capítulo gratis</a>
+        <a class="gg-btn gg-btn--white" href="#comprar">Comprar por 20 €</a>
       </div>
     </div>
   </section>
 
-    <!-- VIDEO PROMOCIONAL -->
-  <div class="card video-card">
-    <h2 class="section-title">🎬 Vídeo promocional</h2>
+  <div class="gg-chips"><span>6 módulos</span><span>330 páginas</span><span>Vídeos y archivos GeoGebra</span><span>Curso en Udemy incluido</span></div>
 
+  <section class="gg-sec gg-free" id="muestra">
+    <h2>Pruébalo antes de comprar</h2>
+    <p>Descarga el <strong>capítulo 3 completo, «Movimientos en el plano»</strong>: traslaciones, giros, simetrías, frisos y mosaicos de la Alhambra. Incluye la portada y los índices del libro. Sin registro.</p>
+    <div class="gg-thumbs">
+      <a href="/files/GeoGebra-en-el-Aula-muestra.pdf" target="_blank" rel="noopener"><img src="/images/geogebra-muestra-1.jpg" alt="Página de muestra: simetrías y mosaicos" loading="lazy"></a>
+      <a href="/files/GeoGebra-en-el-Aula-muestra.pdf" target="_blank" rel="noopener"><img src="/images/geogebra-muestra-2.jpg" alt="Página de muestra: mosaico de lagartos" loading="lazy"></a>
+      <a href="/files/GeoGebra-en-el-Aula-muestra.pdf" target="_blank" rel="noopener"><img src="/images/geogebra-muestra-3.jpg" alt="Página de muestra: mosaicos de la Alhambra" loading="lazy"></a>
+    </div>
+    <a class="gg-btn" href="/files/GeoGebra-en-el-Aula-muestra.pdf" download>⬇ Descargar muestra gratuita (PDF, 1 MB)</a>
+  </section>
+
+  <section class="gg-sec" id="resumen">
+    <h2>Qué vas a poder hacer en clase</h2>
+    <div class="gg-grid">
+      <div><strong>Hacer visibles las matemáticas</strong>Construcciones que el alumnado manipula en tiempo real para descubrir relaciones y propiedades.</div>
+      <div><strong>Preparar actividades de todo el temario</strong>Geometría, estadística y probabilidad, álgebra, análisis y geometría 3D.</div>
+      <div><strong>Crear tus propios materiales</strong>Deslizadores, herramientas propias y exportación de las construcciones a la web.</div>
+      <div><strong>Planificar por curso</strong>Apéndice con recursos organizados de 1.º ESO a 2.º Bachillerato y sesiones de GeoGebra.</div>
+    </div>
+  </section>
+
+  <section class="gg-sec" id="contenidos">
+    <h2>Contenidos del libro</h2>
+    <ol class="mods">
+      <li><strong>Iniciación a GeoGebra</strong><span>Instalación, interfaz, herramientas, propiedades de los objetos, guardar y exportar.</span></li>
+      <li><strong>Geometría plana</strong><span>Movimientos en el plano, frisos y mosaicos, perímetros y áreas, trigonometría.</span></li>
+      <li><strong>Estadística y Probabilidad</strong><span>Hoja de cálculo, análisis de una y dos variables, probabilidad y ley de los grandes números.</span></li>
+      <li><strong>Álgebra</strong><span>Cálculo simbólico (CAS), polinomios, ecuaciones y sistemas, inecuaciones, límites, derivadas e integrales.</span></li>
+      <li><strong>Análisis</strong><span>Funciones con deslizadores, funciones elementales, derivadas y áreas.</span></li>
+      <li><strong>Geometría espacial (3D)</strong><span>Vista 3D, poliedros, cuerpos de revolución, rectas y planos en el espacio.</span></li>
+    </ol>
+  </section>
+
+  <section class="gg-sec">
+    <h2>Vídeo de presentación</h2>
     <div class="video-wrap">
-      <video
-        class="video-player"
-        controls
-        preload="metadata"
-        playsinline
-        poster="{{ page.image }}"
-      >
+      <video class="video-player" controls preload="metadata" playsinline poster="{{ page.image }}">
         <source src="{{ base_path }}/video/videoPromocional-Geogebra.mp4" type="video/mp4">
         Tu navegador no soporta la reproducción de vídeo MP4.
       </video>
     </div>
-  </div>
+  </section>
 
-  <!-- RESUMEN -->
-  <div id="resumen" class="card">
-    <h2 class="section-title">📘 Resumen</h2>
-    <p>Este recurso didáctico fomenta el uso de <strong>GeoGebra</strong> en el aula para facilitar y enriquecer la labor docente. El libro <strong>“GeoGebra en el Aula. Aplicaciones Matemáticas aplicadas al aula con GeoGebra”</strong> ofrece un aprendizaje práctico y progresivo para el alumnado.</p>
-    <p>GeoGebra permite crear <em>construcciones dinámicas</em> exportables a la web, manipulando expresiones geométricas, numéricas, algebraicas o tabulares para comprender relaciones y propiedades matemáticas.</p>
-    <p>Los materiales están pensados como herramientas útiles para la <strong>adquisición de conceptos</strong> y la <strong>participación activa</strong> del alumnado.</p>
-  </div>
-
-  <!-- CONTENIDOS -->
-  <div id="contenidos" class="card">
-    <h2 class="section-title">📚 Contenidos del Libro</h2>
-    <ul class="list">
-      <li>Introducción e <strong>Iniciación a GeoGebra</strong></li>
-      <li><strong>Movimientos en el plano</strong></li>
-      <li><strong>Estadística y Probabilidad</strong></li>
-      <li><strong>Álgebra</strong> con GeoGebra</li>
-      <li><strong>Aplicaciones al Análisis</strong></li>
-      <li><strong>Geometría Espacial</strong> (GeoGebra 3D)</li>
-    </ul>
-  </div>
-
-  <!-- QUÉ INCLUYE -->
-  <div class="card">
-    <h2 class="section-title">🎁 ¿Qué incluye la compra?</h2>
-    <ul class="list">
-      <li>📕 <strong>Libro en PDF</strong></li>
-      <li>🎥 <strong>Vídeos tutoriales</strong></li>
-      <li>📂 <strong>Archivos fuente de GeoGebra</strong></li>
-      <li>🎓 Acceso <strong>gratuito</strong> al <a href="https://www.udemy.com/course/matematicas-geogebra/?couponCode=DIC_2026" target="_blank" rel="noopener">curso en Udemy</a></li>
-    </ul>
-  </div>
-
-  <!-- PRECIO & COMPRA -->
-  <div class="buy-card">
-    <div class="price">💰 Precio: <strong>20€</strong></div>
-    <p style="margin:.1rem 0 .6rem; color:var(--muted)">Puedes comprarlo con PayPal o escribirme si prefieres otra forma de pago.</p>
-    <div style="margin-top:.4rem">
-      <a class="btn btn-primary" href="mailto:manwest.c@gmail.com">📩 Solicitar info</a>
+  <section class="gg-sec">
+    <h2>¿Es para ti?</h2>
+    <div class="gg-grid">
+      <div><strong>Para quién</strong>Profesorado de Matemáticas del tercer ciclo de Primaria, Secundaria y Bachillerato, y cualquier persona interesada en aprender con GeoGebra.</div>
+      <div><strong>Qué necesitas</strong>Informática a nivel usuario, conceptos fundamentales de Matemáticas y GeoGebra, que es gratuito.</div>
     </div>
-  </div>
+  </section>
 
-  <script 
+  <section class="gg-sec gg-buy" id="comprar">
+    <h2>Consigue el libro completo</h2>
+    <div class="gg-price">20 €</div>
+    <ul>
+      <li>📕 Libro en PDF</li>
+      <li>🎥 Vídeos tutoriales</li>
+      <li>📂 Archivos fuente de GeoGebra</li>
+      <li>🎓 Acceso gratuito al <a href="https://www.udemy.com/course/matematicas-geogebra/?couponCode=DIC_2026" target="_blank" rel="noopener">curso en Udemy</a></li>
+    </ul>
+    <p>Puedes comprarlo con PayPal o escribirme si prefieres otra forma de pago.</p>
+    <div id="paypal-container-UX7UBGJ8TCPTW"></div>
+    <a class="gg-btn" href="mailto:manwest.c@gmail.com">📩 Solicitar información</a>
+  </section>
+
+  <script
   src="https://www.paypal.com/sdk/js?client-id=BAAFLtzEbhR-v2Nk6YVEdhvWJzPrGcmQm4dOmmv6DDKyXomXKpToxESEA_da2HErs94WB2HVZrH396-SUg&components=hosted-buttons&disable-funding=venmo&currency=EUR">
-</script>
-
-<div id="paypal-container-UX7UBGJ8TCPTW"></div>
-<script>
-  paypal.HostedButtons({
-    hostedButtonId: "UX7UBGJ8TCPTW",
-  }).render("#paypal-container-UX7UBGJ8TCPTW")
-</script>
-
-  <!-- CTA inferior -->
-  <div class="cta-center">
-    <a class="btn btn-primary" href="https://www.udemy.com/course/matematicas-geogebra/?couponCode=DIC_2026" target="_blank" rel="noopener">🎓 Acceder al curso gratis en Udemy</a>
-  </div>
+  </script>
+  <script>
+    paypal.HostedButtons({
+      hostedButtonId: "UX7UBGJ8TCPTW",
+    }).render("#paypal-container-UX7UBGJ8TCPTW")
+  </script>
 </div>
-
-
-
