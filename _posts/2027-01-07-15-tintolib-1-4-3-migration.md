@@ -1,6 +1,6 @@
 ---
 layout: single
-published: false
+published: true
 mathjax: true
 title: "Migrating to TINTOlib 1.4.3: New Defaults, Deprecated Parameters and Reproducible Images"
 date: 2027-01-07
