@@ -1,6 +1,6 @@
 - id: start
   name: "Start here"
-  about: "What tabular-to-image is and why it helps."
+  about: "What transforming tabular data into synthetic images means and why it helps."
   color: "#1565c0"
 - id: methods
   name: "Encoding methods"

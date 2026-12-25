@@ -40,7 +40,7 @@
   {% assign seo_author_twitter = seo_author_twitter | replace: "@", "" %}
 {% endif %}
 
-<meta property="og:locale" content="{{ site.locale | default: "en" }}">
+<meta property="og:locale" content="{% if page.lang == 'es' %}es_ES{% else %}en_US{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 
@@ -180,10 +180,10 @@
 {% endif %}
 
 <!-- Keywords -->
-<meta name="keywords" content="Udemy, Universidad Nacional de Educación a Distancia, UNED, TINTOlib, TINTO, Cursos virtuales, imágenes sintéticas, GeoGebra, libro GeoGebra, Manuel Castillo-Cara, profesor, investigador, tabular-to-image, tabualar data into synthetic images">
+<meta name="keywords" content="Udemy, Universidad Nacional de Educación a Distancia, UNED, TINTOlib, TINTO, Cursos virtuales, imágenes sintéticas, GeoGebra, libro GeoGebra, Manuel Castillo-Cara, profesor, investigador, tabular data into synthetic images, tabualar data into synthetic images">
 
 <!-- Open Graph -->
-<meta property="og:locale" content="{{ site.locale | default: 'es_ES' }}">
+<meta property="og:locale" content="{% if page.lang == 'es' %}es_ES{% else %}en_US{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if seo_url %}

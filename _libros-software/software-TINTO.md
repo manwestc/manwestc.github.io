@@ -21,7 +21,7 @@ registry: "TINTORETTO · Registro PI 16/2023/5491"
 <link rel="canonical" href="{{ site.url }}{{ page.permalink }}">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Method that converts tabular data into synthetic images through 2-D projection (PCA, t-SNE) and blurring. It is one of the methods included in the TINTOlib library.">
-<meta name="keywords" content="TINTO, TINTOlib, tabular to image, tidy data, synthetic images, PCA, t-SNE, blurring, deep learning, CNN">
+<meta name="keywords" content="TINTO, TINTOlib, tabular data into synthetic images, tidy data, synthetic images, PCA, t-SNE, blurring, deep learning, CNN">
 
 <!-- ✅ Open Graph / Twitter -->
 <meta property="og:title" content="TINTO — Tabular Data → Synthetic Images for Deep Learning">

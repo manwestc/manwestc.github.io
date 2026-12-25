@@ -3,8 +3,8 @@ layout: archive
 title: "Blog & Tutorials"
 permalink: /blog/
 author_profile: true
-description: "Technical tutorials and research notes on TINTOlib, tabular-to-image transformation, synthetic image generation from tabular data, deep learning, PyTorch, explainable AI and applied machine learning."
-excerpt: "Tutorials on TINTOlib, tabular-to-image transformation, synthetic images, deep learning, PyTorch and applied machine learning."
+description: "Technical tutorials and research notes on TINTOlib, transforming tabular data into synthetic images, deep learning, PyTorch, explainable AI and applied machine learning."
+excerpt: "Tutorials on TINTOlib, transforming tabular data into synthetic images, deep learning, PyTorch and applied machine learning."
 ---
 
 {% include base_path %}
@@ -48,7 +48,7 @@ excerpt: "Tutorials on TINTOlib, tabular-to-image transformation, synthetic imag
   "about": [
     "TINTOlib",
     "TINTO",
-    "tabular-to-image transformation",
+    "tabular data into synthetic images",
     "synthetic image generation",
     "tabular data",
     "spatial feature encoding",
@@ -60,7 +60,7 @@ excerpt: "Tutorials on TINTOlib, tabular-to-image transformation, synthetic imag
     "Scikit-Learn",
     "explainable artificial intelligence"
   ],
-  "keywords": "TINTOlib, TINTO, tabular-to-image, synthetic images, tabular data, spatial encoding, CNN, PyTorch, deep learning, hybrid neural networks, explainable AI",
+  "keywords": "TINTOlib, TINTO, tabular data into synthetic images, synthetic images, tabular data, spatial encoding, CNN, PyTorch, deep learning, hybrid neural networks, explainable AI",
   "mainEntity": [
     {% assign published_posts = site.posts | where_exp: "p", "p.published != false" %}
     {% for post in published_posts %}
@@ -89,8 +89,7 @@ excerpt: "Tutorials on TINTOlib, tabular-to-image transformation, synthetic imag
 
     <p>
       Technical tutorials, research notes and reproducible examples on
-      TINTOlib, tabular-to-image transformation, synthetic image generation
-      from tabular data, hybrid neural networks, explainable AI and applied
+      TINTOlib, transforming tabular data into synthetic images, hybrid neural networks, explainable AI and applied
       deep learning.
     </p>
 

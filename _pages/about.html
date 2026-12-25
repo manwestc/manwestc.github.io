@@ -8,6 +8,8 @@ description: "Manuel Castillo-Cara: AI professor and researcher (UNED). Creator 
 redirect_from:
   - /about/
   - /about.html
+  - /cv/
+  - /resume
 ---
 
 {% include site-styles.html %}
@@ -17,6 +19,8 @@ redirect_from:
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Manuel Castillo-Cara",
+  "alternateName": "Manuel Castillo Cara",
+  "description": "Associate Professor of Artificial Intelligence at UNED, Spain. Researches how to transform tabular data into synthetic images for deep learning. Creator of the TINTO method and lead developer of TINTOlib.",
   "image": "https://www.manuelcastillo.eu/images/profile.jpg",
   "url": "https://www.manuelcastillo.eu",
   "jobTitle": "Professor and Researcher in Artificial Intelligence",
@@ -46,12 +50,14 @@ redirect_from:
     "https://portalcientifico.uned.es/investigadores/818430/detalle",
     "https://www.udemy.com/user/manuel-castillo-cara/",
     "https://www.linkedin.com/in/manuelcastillocara/",
-    "https://orcid.org/0000-0002-2990-7090"
+    "https://orcid.org/0000-0002-2990-7090",
+    "https://github.com/manwestc",
+    "https://www.researchgate.net/profile/Manuel-Castillo-Cara"
   ],
   "knowsAbout": [
     "Artificial Intelligence", "Machine Learning", "Deep Learning",
     "Vision Transformers", "Convolutional Neural Networks",
-    "Tabular-to-Image", "Synthetic Images", "Hybrid Neural Networks",
+    "Tabular data into synthetic images", "Synthetic images", "Explainable AI", "Multimodal data processing", "Hybrid Neural Networks",
     "TINTOlib", "TINTO"
   ],
   "worksFor": {
@@ -69,6 +75,7 @@ redirect_from:
   <div class="pg-actions"><a class="pg-btn" href="/TINTOlib.html">Explore TINTOlib</a><a class="pg-btn" href="/publications/">Publications</a><a class="pg-btn" href="/blog/">Blog &amp; Tutorials</a><a class="pg-btn" href="/udemy/">Udemy courses</a></div>
 </header>
 <nav class="pg-nav" aria-label="On this page">
+  <a href="#about-me">About me</a>
   <a href="#research">Research</a>
   <a href="#biography">Biography</a>
   <a href="#output">Output</a>
@@ -76,8 +83,14 @@ redirect_from:
   <a href="#impact">Impact</a>
 </nav>
 
+<h2 class="pg-h2" id="about-me">About me</h2>
+<p class="pg-intro">I am Manuel Castillo-Cara, Associate Professor (Profesor Titular) of Artificial Intelligence at UNED, Spain&rsquo;s National University of Distance Education. I hold a PhD in Computer Science from the Universidad de Castilla-La Mancha. Before joining UNED in 2023, I was a Mar&iacute;a Zambrano postdoctoral fellow at the Universidad Polit&eacute;cnica de Madrid, after several years of teaching and research in Peru.</p>
+<p class="pg-intro">Much of the data in science and industry is tabular data, while many of the most powerful deep learning architectures come from computer vision. My research connects the two by <strong>transforming tabular data into synthetic images</strong>: each sample becomes a synthetic image, so that convolutional networks, Vision Transformers and hybrid neural networks can learn from it. I also study how to explain which variables contribute to the predictions of these models, and I work on multimodal data processing.</p>
+<p class="pg-intro">I created <strong>TINTO</strong>, a method that transforms tabular data into synthetic images, and I lead the development of <strong><a href="/TINTOlib.html">TINTOlib</a></strong>, an open-source Python library that offers TINTO and other methods of this kind through a common interface.</p>
+<p class="pg-intro">My <a href="/blog/">blog</a> contains step-by-step tutorials with code: choosing the size of the synthetic images, fitting on training data only to avoid leakage, training neural networks on the synthetic images and projecting attributions back onto the original variables. I also teach practical courses on artificial intelligence and data science on <a href="/udemy/">Udemy</a>, in Spanish.</p>
+
 <h2 class="pg-h2" id="research">Research and teaching</h2>
-<p class="pg-intro">My research focuses on <strong>synthetic images</strong> and <strong>hybrid neural networks</strong> for applying vision-based deep learning to tabular data, within <strong>multimodal data processing</strong> and <strong>explainable AI</strong>.</p>
+<p class="pg-intro">My research focuses on <strong>transforming tabular data into synthetic images</strong> and on <strong>hybrid neural networks</strong>, within <strong>multimodal data processing</strong> and <strong>explainable AI</strong>.</p>
 <div class="pg-grid pg-grid--3">
   <div class="pg-card"><h3>TINTOlib</h3><p>Open-source Python library that transforms tabular data into synthetic images for CNNs, Vision Transformers and hybrid networks.</p><a class="pg-btn pg-btn--line" href="/TINTOlib.html">Open the library</a></div>
   <div class="pg-card"><h3>Teaching</h3><p>University courses and thesis supervision at undergraduate, master’s and doctoral levels, and courses on Udemy.</p><a class="pg-btn pg-btn--line" href="/teaching/">See teaching</a></div>
@@ -85,7 +98,7 @@ redirect_from:
 </div>
 
 <h2 class="pg-h2" id="biography">Biography</h2>
-<p class="pg-intro">I hold a PhD in Computer Science from the Universidad de Castilla-La Mancha (UCLM), awarded <em>Cum Laude</em>. I am also an <a href="/udemy/">instructor on Udemy</a>, with practical courses in artificial intelligence and data science.</p>
+<p class="pg-intro">My PhD from the Universidad de Castilla-La Mancha (UCLM) was awarded <em>Cum Laude</em>. I am also an <a href="/udemy/">instructor on Udemy</a>, with practical courses in artificial intelligence and data science.</p>
 <p class="pg-intro">Over the last decade, I have participated in <strong>15+ research projects, including nine competitively funded ones</strong>, serving as <strong>Principal Investigator</strong> on two, and authored <strong>31 journal articles in impact-indexed journals</strong> (JCR/SJR), along with international conference publications, a utility model patent, software registrations and an academic book.</p>
 <div class="pg-list">
   <div class="pg-item"><span class="pg-year">Since 2023</span><div class="pg-main"><span class="pg-title">Associate Professor (Profesor Titular), Department of Artificial Intelligence</span><span class="pg-meta"><a href="https://www.uned.es/universidad/docentes/informatica/jose-manuel-castillo-cara.html" target="_blank" rel="noopener">Universidad Nacional de Educación a Distancia (UNED)</a> · Research group: <a href="https://portalcientifico.uned.es/grupos/17475/detalle" target="_blank" rel="noopener">CISIAD</a></span></div></div>

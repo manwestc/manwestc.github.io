@@ -1,0 +1,32 @@
+# Manuel Castillo-Cara
+
+> Associate Professor (Profesor Titular) of Artificial Intelligence at UNED, Spain. His research transforms tabular data into synthetic images for deep learning. He created the TINTO method and is the lead developer of TINTOlib.
+
+TINTO is a method; TINTOlib is the open-source Python library that includes TINTO and other methods that transform tabular data into synthetic images. They are not the same thing.
+
+Research areas: tabular data into synthetic images, hybrid neural networks, computer vision, multimodal data processing and explainable AI.
+
+## Profile
+
+- [About](https://www.manuelcastillo.eu/): biography, research and academic record
+- [Publications](https://www.manuelcastillo.eu/publications/): selected articles, conferences and books
+- [Projects](https://www.manuelcastillo.eu/projects/): funded research projects
+- [Teaching](https://www.manuelcastillo.eu/teaching/): university teaching and thesis supervision
+
+## TINTOlib
+
+- [TINTOlib page](https://www.manuelcastillo.eu/TINTOlib.html): overview of the library
+- [Documentation](https://tintolib.readthedocs.io/en/latest/): official manual (also available in Spanish)
+- [Source code](https://github.com/oeg-upm/TINTOlib): GitHub repository
+- [PyPI](https://pypi.org/project/TINTOlib/): installation with pip
+
+## Tutorials and courses
+
+- [Blog and tutorials](https://www.manuelcastillo.eu/blog/): step-by-step tutorials with code
+- [Udemy courses](https://www.manuelcastillo.eu/udemy/): courses on artificial intelligence and data science, taught in Spanish
+
+## Identifiers
+
+- [ORCID](https://orcid.org/0000-0002-2990-7090)
+- [Google Scholar](https://scholar.google.es/citations?user=r0JytwIAAAAJ)
+- [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57200871251)

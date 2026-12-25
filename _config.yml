@@ -10,9 +10,7 @@ locale                   : "es-ES"
 title                    : "Ph.D. Manuel Castillo-Cara"
 title_separator          : "-"
 name                     : &name "Ph.D. Manuel Castillo-Cara"
-description              : &description "Manuel Castillo Cara is an Udemy instructor and postdoctoral researcher fellow at Universidad Politécnica de Madrid. Research lines: Wireless Sensor Networks, 
-Distributed Computing, Pattern Recognition and Artificial Intelligence. Manuel Castillo Cara es instructor Udemy e investigador postdoctoral en la Universidad Politécnica de Madrid. 
-Líneas de investigación: Redes de Sensores, Computación Distribuida, Reconocimiento de Patrones e Inteligencia Artificial."
+description              : &description "Manuel Castillo-Cara, Associate Professor of Artificial Intelligence at UNED (Spain). Creator of the TINTO method and lead developer of TINTOlib, which transform tabular data into synthetic images for deep learning."
 url                      : "https://www.manuelcastillo.eu" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "manwestc/manwestc.github.io"
@@ -151,6 +149,16 @@ exclude:
   - package.json
   - tmp
   - vendor
+  # Not part of the public website (templates and working files)
+  - "*.zip"
+  - "_pages/talks copy.html"
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - markdown_generator
+  - talkmap/map.html
+  - talkmap.ipynb
+  - talkmap.py
 keep_files:
   - .git
   - .svn
@@ -249,6 +257,7 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+      lang: es
 
 # Sass/SCSS
 sass:
