@@ -3,7 +3,7 @@
 (function () {
   var box = document.getElementById('tintolib-stats');
   if (!box) return;
-  var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var es = ((document.getElementById('tintolib-stats') || document.documentElement).getAttribute('data-lang') || document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
   var T = es ? {title: 'Descargas en PyPI', inst: 'instalaciones con pip, uv o Poetry', all: 'descargas totales, incluidas réplicas automáticas',
                 countries: 'países con instalaciones', top: 'Países con más instalaciones', until: 'Datos hasta el', saved: 'copia guardada',
                 note: 'Una descarga no equivale a un usuario. Fuente: datos públicos de PyPI en ClickHouse.'}
