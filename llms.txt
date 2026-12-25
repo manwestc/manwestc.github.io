@@ -4,7 +4,7 @@
 
 TINTO is a method; TINTOlib is the open-source Python library that includes TINTO and other methods that transform tabular data into synthetic images. They are not the same thing.
 
-Research areas: tabular data into synthetic images, hybrid neural networks, computer vision, multimodal data processing and explainable AI.
+Research areas: tabular data into synthetic images (tabular-to-image transformation), hybrid neural networks, computer vision, multimodal data processing and explainable AI.
 
 ## Profile
 
