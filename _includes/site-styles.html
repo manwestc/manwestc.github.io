@@ -66,5 +66,21 @@
   .pg-impact-q b.q2 { background:#a78bfa; }
   .pg .pg-card ul { margin:.2rem 0 0; padding-left:1.05rem; }
   .pg .pg-card li { font-size:.78rem; line-height:1.5; margin:.25rem 0; }
-  @media (max-width:720px) { .pg-grid, .pg-grid--3 { grid-template-columns:1fr; } .pg-item { flex-direction:column; gap:.35rem; } .pg-year { flex-basis:auto; padding:.2rem .6rem; } }
+  /* Lists: larger text, links as buttons on the same line, year centred in the row */
+  .pg .pg-intro { font-size:.93rem; }
+  .pg .pg-card h3 { font-size:1rem; }
+  .pg .pg-card p, .pg .pg-card li, .pg .pg-card ul { font-size:.87rem; }
+  .pg .pg-title { font-size:1rem; }
+  .pg .pg-meta { display:inline; font-size:.88rem; }
+  .pg .pg-tag { font-size:.76rem; }
+  .pg .pg-year { align-self:center; font-size:.82rem; }
+  .pg .pg-tags { display:inline-flex; vertical-align:middle; margin:.1rem 0 .1rem .55rem; }
+  .pg .pg-tags a, .pg .pg-tags a:visited { display:inline-block; padding:.08rem .65rem; border:1.5px solid #b9cde1; border-radius:6px; background:#f5f8ff; color:#1259a8; font-size:.76rem; font-weight:800; line-height:1.5; text-decoration:none; }
+  .pg .pg-tags a:hover { background:var(--pg-brand); border-color:var(--pg-brand); color:#fff; }
+  .pg .pg-product .pg-meta { display:block; }
+  .pg .pg-product .pg-tags { display:flex; margin:.4rem 0 0; }
+  .pg .pg-product a.pg-go { align-self:center; flex:0 0 auto; white-space:nowrap; font-size:.85rem; }
+  .pg .pg-card--blue { align-items:center; text-align:center; border-color:#c7d8f5; border-top:5px solid var(--pg-brand); background:linear-gradient(180deg,#e6efff,#f8faff); }
+  .pg .pg-card--blue h3 { color:#0f3d8a; }
+  @media (max-width:720px) { .pg-grid, .pg-grid--3 { grid-template-columns:1fr; } .pg-item { flex-direction:column; gap:.35rem; } .pg-year { flex-basis:auto; padding:.2rem .6rem; } .pg .pg-year, .pg .pg-product a.pg-go { align-self:flex-start; } }
 </style>

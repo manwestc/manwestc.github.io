@@ -75,8 +75,9 @@ description: "Books, software and patents by Manuel Castillo-Cara, including Geo
     <div class="pg-main">
       <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
       <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
-      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}</div>
     </div>
+    <a class="pg-btn pg-go" href="{{ post.url | relative_url }}">View details &rarr;</a>
   </div>
 {% endfor %}
 </div>
@@ -90,10 +91,20 @@ description: "Books, software and patents by Manuel Castillo-Cara, including Geo
     <div class="pg-main">
       <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
       <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
-      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}</div>
     </div>
+    <a class="pg-btn pg-go" href="{{ post.url | relative_url }}">View details &rarr;</a>
   </div>
 {% endfor %}
+  <div class="pg-item pg-product">
+    <a class="pg-thumb" href="/TINTOlib.html" tabindex="-1" aria-hidden="true"><img src="/images/tinto-logo.svg" alt="" loading="lazy"></a>
+    <div class="pg-main">
+      <span class="pg-title"><a href="/TINTOlib.html">TINTOlib - Python library for transforming tabular data into synthetic images</a></span>
+      <span class="pg-meta">Open-source Python library that transforms tabular data into synthetic images with several families of encoding methods.</span>
+      <div class="pg-tags"><span class="pg-tag">TINTORERA · Registro PI 16/2023/4624</span></div>
+    </div>
+    <a class="pg-btn pg-go" href="/TINTOlib.html">View details &rarr;</a>
+  </div>
 </div>
 
 <h2 class="pg-h2" id="patents">Patents</h2>
@@ -105,8 +116,9 @@ description: "Books, software and patents by Manuel Castillo-Cara, including Geo
     <div class="pg-main">
       <span class="pg-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span>
       <span class="pg-meta">{{ post.excerpt | strip_html | strip_newlines }}</span>
-      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}<a href="{{ post.url | relative_url }}">Details</a></div>
+      <div class="pg-tags">{% if post.registry %}<span class="pg-tag">{{ post.registry }}</span>{% endif %}</div>
     </div>
+    <a class="pg-btn pg-go" href="{{ post.url | relative_url }}">View details &rarr;</a>
   </div>
 {% endfor %}
 </div>
