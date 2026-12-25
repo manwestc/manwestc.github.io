@@ -15,25 +15,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Clusters
-  - Synthetic Images
-  - Tabular Data
-  - Unsupervised Learning
-  - Probabilistic Representations
-  - Gaussian Mixture Models
-  - gaussianMix
-  - Kernel Density Estimation
-  - KDE
-  - Factor Analysis
-  - Latent Factors
-  - Computer Vision
-  - Deep Learning
+  - "Gaussian mixture"
+  - "KDE"
+  - "Factor Analysis"
+  - "Latent factors"
+  - "Probabilities"
+  - "Clusters"
 description: "Technical tutorial on the probabilistic, density-based and latent representations available in TINTOlib's Clusters class: Gaussian-mixture responsibilities, per-feature kernel densities and Factor Analysis scores."
 excerpt: "Learn how gaussianMix, KDE and Factor Analysis transform tabular samples into grayscale synthetic images through membership probabilities, density estimates and latent-factor scores."
 image: "/images/Blog/2026-08-06-08-three-representation-families.png"
 header:
   teaser: "/images/Blog/2026-08-06-08-three-representation-families.png"
+post_number: 8
+short_title: "Probabilities, densities and latent factors"
+series: methods
+topics:
+  - "Clustering"
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 42%, #6d28d9 67%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

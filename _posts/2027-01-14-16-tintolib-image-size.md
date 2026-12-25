@@ -18,18 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Vision Transformers"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Image Size"
+  - "image_size"
+  - "Squared canvas"
+  - "zoom"
+  - "Empty pixels"
   - "CNN"
-  - "Vision Transformers"
-  - "Deep Learning"
+  - "Vision Transformer patches"
 description: "Learn how image_size, squared, auto and zoom define the canvas of a synthetic image in TINTOlib, and how to prepare it for CNNs and Vision Transformers."
 excerpt: "Learn to choose the canvas of a synthetic image, count its empty pixels and align its cells with the patches of a Vision Transformer."
 image: /images/Blog/2027-01-14-16-tintolib-image-size.jpeg
 header:
   teaser: /images/Blog/2027-01-14-16-tintolib-image-size.jpeg
+post_number: 16
+short_title: "Choosing the image size"
+series: canvas
+topics:
+  - "Image size and layout"
+  - "Deep and hybrid models"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

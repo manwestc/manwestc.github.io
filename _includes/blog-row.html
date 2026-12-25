@@ -1,0 +1,10 @@
+<a class="bl-row" href="{{ include.post.url | relative_url }}"{% if include.filterable %} data-search="{{ include.search | strip_newlines | escape }}" data-topics="{% for t in include.post.topics %}{{ t | slugify }} {% endfor %}"{% endif %}>
+  <span class="bl-num">{% if include.post.post_number %}#{{ include.post.post_number }}{% else %}New{% endif %}</span>
+  {% if include.thumb and include.post.image %}<img class="bl-thumb" src="{{ include.post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  <span class="bl-text">
+    <span class="bl-title">{{ include.post.title }}</span>
+    {% if include.thumb %}<span class="bl-desc">{{ include.post.description | strip_html | truncate: 140 }}</span>{% endif %}
+    <span class="bl-tags">{{ include.post.tags | join: " · " }}</span>
+  </span>
+  <time class="bl-date" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %Y" }}</time>
+</a>

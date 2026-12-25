@@ -15,21 +15,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Tabular Data
-  - Synthetic Images
-  - Hybrid Neural Networks
-  - CNN
-  - Vision Transformers
-  - PyTorch
-  - IGTD
-  - Machine Learning
-  - Deep Learning
+  - "Hybrid neural networks"
+  - "CNN"
+  - "Vision Transformer"
+  - "IGTD"
+  - "PyTorch"
+  - "Train/test split"
 description: "Practical TINTOlib tutorial: transform Breast Cancer Wisconsin tabular data into synthetic images, train CNN and Vision Transformer branches, and build hybrid tabular-image networks without data leakage."
 excerpt: "A complete hands-on workflow from tabular rows to synthetic images and CNN, ViT, HyCNN and HyViT architectures."
 image: "/images/Blog/2026-10-28-10-tintolib-hands-on-hybrid-networks-part-1.png"
 header:
   teaser: "/images/Blog/2026-10-28-10-tintolib-hands-on-hybrid-networks-part-1.png"
+post_number: 10
+short_title: "Hybrid networks: from tables to CNNs and ViTs"
+series: models
+topics:
+  - "Deep and hybrid models"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 46%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

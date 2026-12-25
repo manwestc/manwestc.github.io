@@ -15,26 +15,24 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Tabular Data
-  - Synthetic Images
-  - Hybrid Neural Networks
-  - CNN
-  - Vision Transformers
-  - PyTorch
-  - IGTD
-  - Machine Learning
-  - Deep Learning
-  - Explainable AI
-  - Cross Validation
-  - Integrated Gradients
-  - Grad-CAM
-  - Model Evaluation
+  - "Cross-validation"
+  - "Statistical tests"
+  - "Integrated Gradients"
+  - "Grad-CAM"
+  - "Faithfulness"
+  - "Hybrid neural networks"
 description: "Practical TINTOlib tutorial: evaluate CNN, ViT and hybrid neural networks with repeated stratified cross-validation, corrected statistical comparisons, Integrated Gradients, Grad-CAM and attribution faithfulness."
 excerpt: "Beyond a single train/test split: rigorous model evaluation, statistical uncertainty, pixel-to-feature explainability and faithfulness tests."
 image: "/images/Blog/2026-10-28-11-tintolib-hands-on-hybrid-networks-part-2.png"
 header:
   teaser: "/images/Blog/2026-10-28-11-tintolib-hands-on-hybrid-networks-part-2.png"
+post_number: 11
+short_title: "Reliable evaluation and explainability"
+series: models
+topics:
+  - "Deep and hybrid models"
+  - "Explainability"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 46%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

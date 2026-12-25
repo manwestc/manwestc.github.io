@@ -18,14 +18,12 @@ categories:
 - Tabular-to-Image
 - APIs
 tags:
-- TINTOlib
-- Tabular-to-Image
-- Synthetic Images
-- Encoded Images
-- Pixel Values
-- Precision
-- NumPy
-- Deep Learning
+  - "Pixel values"
+  - "dtype"
+  - "Precision"
+  - "uint8 and float64"
+  - "RGBA channels"
+  - "Memory"
 description: Understand native scalar rasters, RGB and RGBA channels, IEEE-754 bit
   width, uint8 and float64 storage, and numerical fidelity in TINTOlib.
 excerpt: Learn to distinguish array dtype, encoding precision, channel semantics and
@@ -33,6 +31,11 @@ excerpt: Learn to distinguish array dtype, encoding precision, channel semantics
 image: /images/Blog/2026-12-11-14-tintolib-pixel-values-precision.png
 header:
   teaser: /images/Blog/2026-12-11-14-tintolib-pixel-values-precision.png
+post_number: 14
+short_title: "Pixel values, precision and data types"
+series: files
+topics:
+  - "PNG, NPY and scales"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

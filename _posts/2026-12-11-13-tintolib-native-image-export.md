@@ -18,20 +18,23 @@ categories:
   - Tabular-to-Image
   - APIs
 tags:
-  - TINTOlib
-  - Tabular-to-Image
-  - Synthetic Images
-  - Encoded Images
-  - PNG
-  - NPY
-  - NumPy
-  - Numerical Image Export
-  - Deep Learning
+  - "PNG"
+  - "NPY"
+  - "BOTH export"
+  - "Manifest"
+  - "Numerical export"
+  - "TINTOlib 1.4.1"
 description: "Explore native PNG, NPY and dual synthetic image export in TINTOlib 1.4.1, with reproducible manifests, encoder-specific numerical contracts and leakage-free examples."
 excerpt: "Learn to export synthetic images as PNG and native NumPy arrays, pair the files by sample identity, and understand when their numerical semantics differ."
 image: "/images/Blog/2026-12-11-13-tintolib-native-image-export.png"
 header:
   teaser: "/images/Blog/2026-12-11-13-tintolib-native-image-export.png"
+post_number: 13
+short_title: "Native numerical image export"
+series: files
+topics:
+  - "PNG, NPY and scales"
+  - "API and migration"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

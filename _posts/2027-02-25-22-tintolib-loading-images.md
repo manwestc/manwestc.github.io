@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Deep Learning"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "PyTorch"
-  - "Data Loading"
-  - "NumPy"
-  - "Deep Learning"
-  - "Reproducibility"
+  - "PyTorch Dataset"
+  - "Data loading"
+  - "Memory"
+  - "Label alignment"
+  - "Channels-first layout"
+  - "Pretrained networks"
 description: "Load TINTOlib images for training: explicit layouts, channels, memory limits, label alignment through the CSV file and a lazy PyTorch Dataset."
 excerpt: "Learn to load synthetic images with the right layout, keep them aligned with their labels and control the memory."
 image: /images/Blog/2027-02-25-22-tintolib-loading-images.jpeg
 header:
   teaser: /images/Blog/2027-02-25-22-tintolib-loading-images.jpeg
+post_number: 22
+short_title: "Loading synthetic images for training"
+series: workflow
+topics:
+  - "Deep and hybrid models"
+  - "PNG, NPY and scales"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

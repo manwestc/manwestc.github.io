@@ -18,19 +18,24 @@ categories:
   - "Tabular-to-Image"
   - "Explainable AI"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Coordinates"
-  - "TINTO"
+  - "Feature coordinates"
+  - "Pixel collisions"
+  - "Fitted state"
+  - "Persistence"
   - "IGTD"
   - "DeepInsight"
-  - "Reproducibility"
 description: "Audit a fitted TINTOlib encoder: feature coordinates, pixel queries, collisions, intensity bounds, fitted state and persistence."
 excerpt: "Learn to ask a fitted encoder where each feature is, which features share a pixel and what it keeps when it is saved."
 image: /images/Blog/2027-03-04-23-tintolib-coordinates-fitted-state.jpeg
 header:
   teaser: /images/Blog/2027-03-04-23-tintolib-coordinates-fitted-state.jpeg
+post_number: 23
+short_title: "Where did each feature go?"
+series: models
+topics:
+  - "Explainability"
+  - "Image size and layout"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

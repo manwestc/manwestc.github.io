@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Spatial Encoding"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Feature Relocation"
+  - "Pixel collisions"
+  - "Feature relocation"
+  - "Assignment problem"
   - "TINTO"
   - "DeepInsight"
   - "Fotomics"
-  - "Optimization"
 description: "Understand pixel collisions in TINTO, DeepInsight and Fotomics, and use relocate and relocate_metric in TINTOlib to give each feature its own pixel."
 excerpt: "Learn to detect features that share a pixel, measure the information they hide and relocate them with an assignment solver."
 image: /images/Blog/2027-01-21-17-tintolib-feature-relocation.jpeg
 header:
   teaser: /images/Blog/2027-01-21-17-tintolib-feature-relocation.jpeg
+post_number: 17
+short_title: "When two features share a pixel"
+series: canvas
+topics:
+  - "Image size and layout"
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

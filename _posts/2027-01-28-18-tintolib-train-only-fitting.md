@@ -18,19 +18,22 @@ categories:
   - "Tabular-to-Image"
   - "Reproducibility"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Data Leakage"
-  - "Cross-Validation"
+  - "Data leakage"
+  - "fit and transform"
+  - "Cross-validation"
+  - "Group split"
   - "IGTD"
-  - "FeatureWrap"
-  - "Reproducibility"
+  - "Persistence"
 description: "Build synthetic images without data leakage in TINTOlib: fit on TRAIN, check that images do not depend on the batch and use a new encoder in every fold."
 excerpt: "Learn what a TINTOlib encoder learns in fit, how to verify that transform does not depend on the batch and how to encode each cross-validation fold."
 image: /images/Blog/2027-01-28-18-tintolib-train-only-fitting.jpeg
 header:
   teaser: /images/Blog/2027-01-28-18-tintolib-train-only-fitting.jpeg
+post_number: 18
+short_title: "Fit on TRAIN, transform everything"
+series: canvas
+topics:
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

@@ -1,0 +1,24 @@
+- id: start
+  name: "Start here"
+  about: "What tabular-to-image is and why it helps."
+  color: "#1565c0"
+- id: methods
+  name: "Encoding methods"
+  about: "TINTO, REFINED, IGTD, Clusters and BIE."
+  color: "#2557bd"
+- id: canvas
+  name: "Canvas, defaults and fitting"
+  about: "Configure an encoder without data leakage."
+  color: "#3a4abb"
+- id: files
+  name: "Files and pixel values"
+  about: "PNG, NumPy, precision and scales."
+  color: "#4d3ebd"
+- id: models
+  name: "Models and explainability"
+  about: "Hybrid networks, evaluation and attributions."
+  color: "#5d33c8"
+- id: workflow
+  name: "Full workflow and extension"
+  about: "Data loading, a full experiment and your own encoder."
+  color: "#6d28d9"

@@ -15,23 +15,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Clusters
-  - Synthetic Images
-  - Tabular Data
-  - Unsupervised Learning
-  - Distance-Based Encodings
-  - K-Means
-  - K-Medoids
-  - aggloKNN
-  - RBF
-  - Computer Vision
-  - Deep Learning
+  - "k-Means"
+  - "k-Medoids"
+  - "aggloKNN"
+  - "Distance metrics"
+  - "Reference ordering"
+  - "RBF smoothing"
 description: "Technical comparison of the distance-based representations available in TINTOlib's Clusters class: k-means centroid distances, k-medoids prototype distances, and aggloKNN local-connectivity probabilities."
 excerpt: "Learn how k-means, k-medoids and aggloKNN convert relationships between tabular samples into grayscale synthetic images, including distance metrics, reference ordering and RBF smoothing."
 image: "/images/Blog/2026-07-24-07-centroids-medoids-aggloknn.png"
 header:
   teaser: "/images/Blog/2026-07-24-07-centroids-medoids-aggloknn.png"
+post_number: 7
+short_title: "k-Means, k-Medoids and aggloKNN"
+series: methods
+topics:
+  - "Clustering"
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 42%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

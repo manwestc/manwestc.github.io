@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Deep Learning"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Deep Learning"
+  - "Experimental design"
+  - "Baselines"
+  - "Random seeds"
+  - "Bootstrap intervals"
   - "PyTorch"
-  - "Data Leakage"
-  - "Experimental Design"
-  - "Reproducibility"
+  - "Model selection"
 description: "An end-to-end TINTOlib experiment with TRAIN-only fitting, tabular baselines, several seeds, selection on VALIDATION and a single TEST evaluation."
 excerpt: "Put the previous tutorials together in one experiment that can be repeated and audited."
 image: /images/Blog/2027-03-18-25-tintolib-complete-workflow.jpeg
 header:
   teaser: /images/Blog/2027-03-18-25-tintolib-complete-workflow.jpeg
+post_number: 25
+short_title: "A complete, reproducible workflow"
+series: workflow
+topics:
+  - "Data leakage and reproducibility"
+  - "Deep and hybrid models"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

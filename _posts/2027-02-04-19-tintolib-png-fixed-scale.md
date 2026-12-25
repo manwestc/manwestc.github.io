@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Reproducibility"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "PNG"
+  - "png_clip"
+  - "clip_bars"
+  - "Fixed scale"
   - "Clipping"
-  - "TINTO"
-  - "IGTD"
-  - "Reproducibility"
+  - "PNG comparability"
+  - "Bar encoders"
 description: "Learn when two synthetic PNG images are comparable in TINTOlib, how png_clip and clip_bars fix the scale and what information clipping removes."
 excerpt: "The same gray can mean two different values. Learn to fix the scale of PNG images and to count what clipping removes."
 image: /images/Blog/2027-02-04-19-tintolib-png-fixed-scale.jpeg
 header:
   teaser: /images/Blog/2027-02-04-19-tintolib-png-fixed-scale.jpeg
+post_number: 19
+short_title: "Comparable PNG images with fixed scales"
+series: files
+topics:
+  - "PNG, NPY and scales"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

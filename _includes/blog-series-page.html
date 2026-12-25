@@ -1,0 +1,40 @@
+{% include blog-styles.html %}
+{% assign published_posts = site.posts | where_exp: "p", "p.published != false" %}
+{% assign items = published_posts | where: "series", page.series_id | sort: "post_number" %}
+
+<a class="bl-back" href="{{ '/blog/' | relative_url }}">&larr; All series</a>
+
+{% for s in site.data.blog_series %}
+  {% if s.id == page.series_id %}
+    <div class="bl-head bl-series-head" style="background: {{ s.color }};">
+      {% include blog-icon.html id=s.id %}
+      <div class="bl-head-text">
+        <span class="bl-count">{{ items.size }} articles, in reading order</span>
+        <h1>{{ s.name }}</h1>
+        <span>{{ s.about }}</span>
+      </div>
+    </div>
+    {% assign current = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+<div>
+  {% for post in items %}
+    {% include blog-row.html post=post thumb=true %}
+  {% endfor %}
+</div>
+
+<nav class="bl-pager" aria-label="Other series">
+  <span>
+    {% if current > 0 %}
+      {% assign i = current | minus: 1 %}{% assign prev = site.data.blog_series[i] %}
+      <a href="{{ '/blog/series/' | append: prev.id | append: '/' | relative_url }}">&larr; {{ prev.name }}</a>
+    {% endif %}
+  </span>
+  <span>
+    {% assign i = current | plus: 1 %}{% assign next = site.data.blog_series[i] %}
+    {% if next %}
+      <a href="{{ '/blog/series/' | append: next.id | append: '/' | relative_url }}">{{ next.name }} &rarr;</a>
+    {% endif %}
+  </span>
+</nav>

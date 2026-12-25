@@ -14,18 +14,22 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Tabular-to-Image
-  - Synthetic Images
-  - Deep Learning
-  - CNN
-  - PyTorch
-  - Machine Learning
+  - "Tabular-to-image"
+  - "Spatial encoding"
+  - "CNN"
+  - "PyTorch"
+  - "Getting started"
 description: "Technical introduction to TINTOlib, a Python framework for transforming tabular data into synthetic images and applying CNN-based deep learning architectures."
 excerpt: "Technical introduction to TINTOlib, a Python framework for transforming tabular data into synthetic images and applying CNN-based deep learning architectures."
 image: "/images/Blog/2026-05-27-01-introduction-to-tintolib-tabular-to-image.png"
 header:
   teaser: "/images/Blog/2026-05-27-01-introduction-to-tintolib-tabular-to-image.png"
+post_number: 1
+short_title: "Introduction to TINTOlib"
+series: start
+topics:
+  - "Spatial encoding"
+  - "Deep and hybrid models"
 ---
 
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

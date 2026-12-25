@@ -18,18 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "APIs"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
   - "Migration"
-  - "Reproducibility"
-  - "API Design"
-  - "Deep Learning"
+  - "TINTOlib 1.4.3"
+  - "Default values"
+  - "Deprecated parameters"
+  - "Backward compatibility"
+  - "Saved encoders"
 description: "Upgrade to TINTOlib 1.4.3: new defaults, deprecated parameters, exact replacements and the settings that reproduce the images of TINTOlib 1.4.2."
 excerpt: "A practical guide to the new defaults and deprecated parameters of TINTOlib 1.4.3, with the exact settings that recover earlier images."
 image: /images/Blog/2027-01-07-15-tintolib-1-4-3-migration.jpeg
 header:
   teaser: /images/Blog/2027-01-07-15-tintolib-1-4-3-migration.jpeg
+post_number: 15
+short_title: "Migrating to TINTOlib 1.4.3"
+series: canvas
+topics:
+  - "API and migration"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

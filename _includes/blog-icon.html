@@ -1,0 +1,11 @@
+<svg class="bl-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% case include.id %}
+{% when "start" %}<circle cx="24" cy="24" r="19"/><path d="M31 17l-4 10-10 4 4-10z"/>
+{% when "methods" %}<rect x="6" y="6" width="15" height="15" rx="2"/><rect x="27" y="6" width="15" height="15" rx="2" fill="currentColor"/><rect x="6" y="27" width="15" height="15" rx="2" fill="currentColor"/><rect x="27" y="27" width="15" height="15" rx="2"/>
+{% when "canvas" %}<path d="M14 4v30h30"/><path d="M4 14h30v30"/>
+{% when "files" %}<path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9"/><path d="M19 25h4M27 25h4M19 34h4M27 34h4"/>
+{% when "models" %}<circle cx="10" cy="14" r="5"/><circle cx="10" cy="34" r="5"/><circle cx="38" cy="24" r="5"/><circle cx="22" cy="24" r="5"/><path d="M14 17l4 4M14 31l4-4M27 24h6"/>
+{% when "workflow" %}<rect x="4" y="6" width="16" height="12" rx="3"/><rect x="28" y="30" width="16" height="12" rx="3"/><path d="M20 12h16v13M31 20l5 5 5-5"/>
+{% else %}<rect x="8" y="8" width="32" height="32" rx="4"/>
+{% endcase %}
+</svg>

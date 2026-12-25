@@ -15,23 +15,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Clusters
-  - Synthetic Images
-  - Tabular Data
-  - Unsupervised Learning
-  - Clustering
-  - K-Means
-  - K-Medoids
-  - Gaussian Mixture Models
-  - Kernel Density Estimation
-  - Factor Analysis
-  - Deep Learning
+  - "Clusters"
+  - "Unsupervised learning"
+  - "k-Means"
+  - "RBF smoothing"
+  - "SSIM"
+  - "Number of clusters"
 description: "Technical introduction to the new Clusters method in TINTOlib, which transforms tabular data into grayscale or RGB synthetic images using distance-based, probabilistic, density-based and latent unsupervised representations."
 excerpt: "Learn how the new TINTOlib Clusters method converts distances, membership probabilities, density estimates and latent factors into synthetic images for vision-based deep learning."
 image: "/images/Blog/2026-07-20-06-clusters-family-map.png"
 header:
   teaser: "/images/Blog/2026-07-20-06-clusters-family-map.png"
+post_number: 6
+short_title: "From clusters to pixels"
+series: methods
+topics:
+  - "Clustering"
+  - "Spatial encoding"
 ---
 
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

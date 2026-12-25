@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "APIs"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "API Design"
-  - "Custom Encoder"
+  - "Custom encoder"
+  - "MappingMethod"
+  - "AbstractImageMethod"
+  - "Batch independence"
   - "Testing"
-  - "Data Leakage"
-  - "Reproducibility"
+  - "Persistence"
 description: "Write a tabular-to-image encoder on TINTOlib base classes: fitting on TRAIN, NPY and BOTH export, persistence and batch independence tests."
 excerpt: "Learn what you must implement and what you inherit when you write your own encoder."
 image: /images/Blog/2027-04-01-26-tintolib-custom-encoder.jpeg
 header:
   teaser: /images/Blog/2027-04-01-26-tintolib-custom-encoder.jpeg
+post_number: 26
+short_title: "Writing your own encoder"
+series: workflow
+topics:
+  - "API and migration"
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

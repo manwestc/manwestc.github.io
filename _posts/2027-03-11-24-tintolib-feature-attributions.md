@@ -18,19 +18,23 @@ categories:
   - "Tabular-to-Image"
   - "Explainable AI"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Explainable AI"
-  - "Saliency Maps"
-  - "Attribution"
+  - "project_attributions"
+  - "Saliency maps"
+  - "Gradient x input"
+  - "Feature attribution"
+  - "Perturbation"
   - "PyTorch"
-  - "Deep Learning"
 description: "Project signed image attributions onto tabular features with TINTOlib: conservation of mass, residuals, shared pixels and the limits of the result."
 excerpt: "Learn to turn a heatmap over a synthetic image into a table of attributions per feature, without losing track of any of it."
 image: /images/Blog/2027-03-11-24-tintolib-feature-attributions.jpeg
 header:
   teaser: /images/Blog/2027-03-11-24-tintolib-feature-attributions.jpeg
+post_number: 24
+short_title: "From heatmaps to feature attributions"
+series: models
+topics:
+  - "Explainability"
+  - "Deep and hybrid models"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

@@ -18,19 +18,22 @@ categories:
   - "Tabular-to-Image"
   - "Reproducibility"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "Scaling"
-  - "Data Leakage"
+  - "RasterScale"
+  - "Normalization"
+  - "Data leakage"
+  - "Cross-validation"
   - "Quantization"
-  - "Reproducibility"
-  - "Deep Learning"
 description: "Scale synthetic rasters with RasterScale in TINTOlib: fit on TRAIN only, compare representations, avoid leakage and save the scale with the model."
 excerpt: "Learn to scale numerical rasters with limits taken from TRAIN only and to keep those limits with your model."
 image: /images/Blog/2027-02-18-21-tintolib-raster-scale.jpeg
 header:
   teaser: /images/Blog/2027-02-18-21-tintolib-raster-scale.jpeg
+post_number: 21
+short_title: "Scaling rasters with RasterScale"
+series: files
+topics:
+  - "PNG, NPY and scales"
+  - "Data leakage and reproducibility"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

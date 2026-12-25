@@ -15,24 +15,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Clusters
-  - Synthetic Images
-  - Tabular Data
-  - Unsupervised Learning
-  - RGB Fusion
-  - mixMethod
-  - Multi-View Learning
-  - Structural Similarity
-  - SSIM
-  - Automatic Model Selection
-  - Computer Vision
-  - Deep Learning
+  - "mixMethod"
+  - "RGB fusion"
+  - "Multi-view learning"
+  - "SSIM"
+  - "Number of clusters"
+  - "Clusters"
 description: "Final tutorial in the TINTOlib Clusters series, covering RGB multi-view fusion with mixMethod, channel interpretation and automatic representation-size selection through SSIM-based structural stability."
 excerpt: "Learn how TINTOlib combines complementary unsupervised representations across RGB channels with mixMethod and how SSIM can be used to select a structurally stable number of clusters."
 image: "/images/Blog/2026-08-08-09-rgb-fusion-structural-stability.png"
 header:
   teaser: "/images/Blog/2026-08-08-09-rgb-fusion-structural-stability.png"
+post_number: 9
+short_title: "RGB fusion and structural stability"
+series: methods
+topics:
+  - "Clustering"
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

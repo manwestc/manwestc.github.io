@@ -14,20 +14,24 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Tabular Data
-  - Synthetic Images
-  - Deep Learning
-  - CNN
-  - PyTorch
-  - Python
-  - Blurring
-  - Tabular-to-Image
+  - "Tabular-to-image"
+  - "TINTO"
+  - "Data leakage"
+  - "CNN"
+  - "PyTorch"
+  - "Getting started"
 description: "An introduction to TINTOlib: why tabular data requires spatial encoding, how to generate synthetic images avoiding data leakage, and a complete end-to-end CNN pipeline in PyTorch."
 excerpt: "An introduction to TINTOlib: why tabular data requires spatial encoding, how to generate synthetic images avoiding data leakage, and a complete end-to-end CNN pipeline in PyTorch."
 image: "/images/Blog/2026-05-28-02-what-is-it-tintolib-synthetic-images.png"
 header:
   teaser: "/images/Blog/2026-05-28-02-what-is-it-tintolib-synthetic-images.png"
+post_number: 2
+short_title: "Why turn tabular data into images?"
+series: start
+topics:
+  - "Spatial encoding"
+  - "Deep and hybrid models"
+  - "Data leakage and reproducibility"
 ---
 
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

@@ -14,20 +14,24 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Synthetic Images
-  - Tabular-to-Image
-  - Hybrid Neural Networks
-  - Deep Learning
-  - CNN
-  - Vision Transformer
-  - Explainable AI
-  - Spatial Encoding
+  - "Hybrid neural networks"
+  - "CNN"
+  - "Vision Transformer"
+  - "Blurring"
+  - "Explainable AI"
+  - "Indoor localisation"
 description: "Part II of a theoretical and technical series on synthetic images for tabular data, focusing on TINTOlib, preferred spatial encoding methods, hybrid neural networks, and explainable AI."
 excerpt: "How TINTOlib transforms tabular data into synthetic images, which spatial encoding methods should be preferred, and how hybrid neural networks and explainable AI complete the modelling pipeline."
 image: "/images/Blog/2026-06-02-04-xai-hynn.png"
 header:
   teaser: "/images/Blog/2026-06-02-04-xai-hynn.png"
+post_number: 4
+short_title: "From synthetic images to hybrid networks"
+series: start
+topics:
+  - "Deep and hybrid models"
+  - "Explainability"
+  - "Spatial encoding"
 ---
 
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

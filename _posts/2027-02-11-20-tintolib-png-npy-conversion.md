@@ -18,19 +18,22 @@ categories:
   - "Tabular-to-Image"
   - "APIs"
 tags:
-  - "TINTOlib"
-  - "Tabular-to-Image"
-  - "Synthetic Images"
-  - "PNG"
-  - "NumPy"
-  - "Quantization"
-  - "API Design"
-  - "Reproducibility"
+  - "PNG to NPY"
+  - "NPY to PNG"
+  - "Quantization error"
+  - "Round trip"
+  - "Image layouts"
+  - "Batch conversion"
 description: "Convert between PNG and NPY with TINTOlib: exact pixel round trips, eight-bit quantization error, layouts, metadata and batch conversion."
 excerpt: "Learn which conversions between PNG and NumPy are exact, which are approximate and which TINTOlib rejects."
 image: /images/Blog/2027-02-11-20-tintolib-png-npy-conversion.jpeg
 header:
   teaser: /images/Blog/2027-02-11-20-tintolib-png-npy-conversion.jpeg
+post_number: 20
+short_title: "From PNG to NumPy and back"
+series: files
+topics:
+  - "PNG, NPY and scales"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">

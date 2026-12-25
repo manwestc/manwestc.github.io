@@ -14,20 +14,23 @@ category: "TINTOlib"
 categories:
   - TINTOlib
 tags:
-  - TINTOlib
-  - Synthetic Images
-  - Tabular Data
-  - Deep Learning
-  - Computer Vision
-  - Spatial Encoding
-  - IGTD
-  - REFINED
-  - TINTO
+  - "TINTO"
+  - "REFINED"
+  - "IGTD"
+  - "Dimensionality reduction"
+  - "Blurring"
+  - "Method comparison"
 description: "Comparative analysis of TINTO, REFINED and IGTD, three representative tabular data into synthetic image transformation methods available in TINTOlib for generating synthetic images from tabular data."
 excerpt: "A practical and methodological comparison of TINTO, REFINED and IGTD for transforming tabular data into synthetic images and applying vision-based deep learning models."
 image: "/images/Blog/2026-06-27-05-same-sample-tinto-refined-igtd.png"
 header:
   teaser: "/images/Blog/2026-06-27-05-same-sample-tinto-refined-igtd.png"
+post_number: 5
+short_title: "TINTO vs REFINED vs IGTD"
+series: methods
+topics:
+  - "Spatial encoding"
+  - "Data leakage and reproducibility"
 ---
 
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">

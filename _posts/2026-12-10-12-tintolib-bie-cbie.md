@@ -17,21 +17,22 @@ categories:
   - Synthetic Images
   - Tabular-to-Image
 tags:
-  - TINTOlib
-  - BIE
-  - cBIE
-  - Tabular-to-Image
-  - Synthetic Images
-  - Encoded Images
-  - IEEE-754
-  - Pearson Correlation
-  - Feature Ordering
-  - Deep Learning
+  - "BIE"
+  - "cBIE"
+  - "IEEE-754"
+  - "Pearson correlation"
+  - "Feature ordering"
+  - "Binary images"
 description: "Explore binary image encoding and correlation-driven feature ordering in TINTOlib 1.4, with reproducible IEEE-754 examples, leakage-free fitting and numerical raster checks."
 excerpt: "Learn how BIE represents floating-point values as synthetic images and how cBIE reorganizes their rows using training-only correlations."
 image: "/images/Blog/2026-12-10-12-tintolib-bie-cbie.png"
 header:
   teaser: "/images/Blog/2026-12-10-12-tintolib-bie-cbie.png"
+post_number: 12
+short_title: "From BIE to correlated BIE"
+series: methods
+topics:
+  - "Spatial encoding"
 ---
 
 <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 38%, #6d28d9 66%, #0f766e 100%); border-radius: 12px; padding: 2.5rem 2rem; margin: 1.5rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; color: #fff;">
