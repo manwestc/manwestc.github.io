@@ -1,0 +1,96 @@
+---
+layout: archive
+title: "Morphology diagnosis in TINTOlib"
+permalink: /tintolib-morphology/
+author_profile: true
+description: "TINTOlib.morphology describes what each feature does in a synthetic image and what each pixel holds. Read example reports for ten tabular-to-image methods."
+excerpt: "What is inside a synthetic image: the morphology report of TINTOlib."
+---
+
+{% include site-styles.html %}
+<style>
+  .vt-btn { padding:.35rem .9rem; border:2px solid #1565c0; border-radius:999px; background:#fff; color:#1259a8; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .vt-btn.active { background:#1565c0; color:#fff; }
+  .mp-toggle { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; }
+  .mp-frame { width:100%; height:760px; border:1px solid #dbe3ee; border-radius:12px; background:#fff; }
+</style>
+
+<div class="pg">
+
+<header class="pg-hero">
+  <h1>Morphology diagnosis</h1>
+  <p><code>TINTOlib.morphology</code> describes what each feature does in a synthetic image and what each pixel holds, before any model is trained.</p>
+  <div class="pg-actions">
+    <a class="pg-btn" href="/blog/series/morphology/">Tutorials</a>
+    <a class="pg-btn" href="https://tintolib.readthedocs.io/en/latest/">Documentation</a>
+    <a class="pg-btn" href="https://pypi.org/project/TINTOlib/">PyPI</a>
+  </div>
+</header>
+
+<h2 class="pg-h2" id="questions">What it answers</h2>
+<div class="pg-grid">
+  <div class="pg-card"><h3>Do all features reach the image?</h3><p>Each feature is reported as represented, lost, constant in TRAIN, without observed influence or not evaluable.</p></div>
+  <div class="pg-card"><h3>How much of the image is used?</h3><p>Pixels are split into the whole image, those a feature can change, those that vary between TRAIN rows and background.</p></div>
+  <div class="pg-card"><h3>Does a pixel mix features?</h3><p>Collisions, blur and methods where a pixel is a pair of features or a group of rows are described.</p></div>
+  <div class="pg-card"><h3>Does the PNG keep the values?</h3><p>The report says whether the exported gray levels share one scale or are scaled image by image.</p></div>
+</div>
+
+<h2 class="pg-h2" id="quickstart">Quick start</h2>
+<pre class="pg-code"><code>from TINTOlib.morphology import analyze_morphology
+from TINTOlib.tinto import TINTO
+
+# train: pandas DataFrame with the features and the column "cultivar"
+encoder = TINTO(problem="classification", target="cultivar")
+encoder.fit(train)
+
+report = analyze_morphology(encoder, train.drop(columns="cultivar"))
+report.save("report.html")                    # or "report.md", "report.pdf"
+report.save("short.html", detail="basic")     # the essentials</code></pre>
+
+<h2 class="pg-h2" id="reports">See the reports as they are</h2>
+<p class="pg-intro">Full reports of ten methods with their default options on the wine data set of scikit-learn (13 features, 133 TRAIN rows). Choose a method and scroll inside the frame. They describe the synthetic images and do not rank the methods.</p>
+<div class="mp-toggle">
+  <button type="button" class="vt-btn active" data-report="TINTO">TINTO</button>
+  <button type="button" class="vt-btn" data-report="IGTD">IGTD</button>
+  <button type="button" class="vt-btn" data-report="DeepInsight">DeepInsight</button>
+  <button type="button" class="vt-btn" data-report="Fotomics">Fotomics</button>
+  <button type="button" class="vt-btn" data-report="Clusters">Clusters</button>
+  <button type="button" class="vt-btn" data-report="BarGraph">BarGraph</button>
+  <button type="button" class="vt-btn" data-report="DistanceMatrix">DistanceMatrix</button>
+  <button type="button" class="vt-btn" data-report="Combination">Combination</button>
+  <button type="button" class="vt-btn" data-report="BIE">BIE</button>
+  <button type="button" class="vt-btn" data-report="FeatureWrap">FeatureWrap</button>
+</div>
+<iframe id="mp-report" class="mp-frame" src="/assets/reports/morphology/TINTO.html" title="Morphology report of TINTO"></iframe>
+<p><a id="mp-open" href="/assets/reports/morphology/TINTO.html" target="_blank" rel="noopener">Open this report in a new tab</a> · TINTO as PDF: <a href="/assets/reports/morphology/TINTO-full.pdf">full</a>, <a href="/assets/reports/morphology/TINTO-basic.pdf">basic</a></p>
+
+<h2 class="pg-h2" id="learn">Learn step by step</h2>
+<ul>
+  <li><a href="/blog/2027/01/27-tintolib-1-5-0-whats-new/">What's new in TINTOlib 1.5.0</a></li>
+  <li><a href="/blog/2027/01/29-tintolib-first-morphology-report/">Your first morphology report</a></li>
+  <li><a href="/blog/2027/01/30-tintolib-reading-morphology-report/">How to read the report</a></li>
+  <li><a href="/blog/2027/01/31-tintolib-morphology-advice-audits/">From diagnosis to decision: advice and audits</a></li>
+</ul>
+
+<h2 class="pg-h2" id="limits">What it does not tell you</h2>
+<ul>
+  <li>It does not predict or rank the performance of a model. Compare configurations with validation data.</li>
+  <li>The probe changes one feature at a time and can miss effects that need two features together.</li>
+  <li>It must receive the features of TRAIN. It cannot verify that the rows you pass are those of <code>fit</code>.</li>
+  <li>A report keeps averages and extreme native values: check it before sharing a report of sensitive data.</li>
+</ul>
+
+</div>
+
+<script>
+  document.querySelectorAll(".mp-toggle .vt-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var name = button.dataset.report, url = "/assets/reports/morphology/" + name + ".html";
+      document.querySelectorAll(".mp-toggle .vt-btn").forEach(function (b) { b.classList.toggle("active", b === button); });
+      var frame = document.getElementById("mp-report");
+      frame.src = url;
+      frame.title = "Morphology report of " + name;
+      document.getElementById("mp-open").href = url;
+    });
+  });
+</script>

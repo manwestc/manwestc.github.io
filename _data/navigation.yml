@@ -8,6 +8,8 @@ main:
     children:
       - title: "Overview"
         url: /TINTOlib.html
+      - title: "Morphology"
+        url: /tintolib-morphology/
       - title: "Documentation"
         url: https://tintolib.readthedocs.io/
       - title: "GitHub"

@@ -175,6 +175,12 @@ report.save("wine.html", images=encoder.transform_to_arrays(X_train.head(4)))
 *(Figure 2. Conceptual illustration. Both versions come from the same analysis.)*
 {% endif %}
 
+This is the full HTML report of the example, exactly as `report.save` writes it, with four synthetic images added. Scroll inside the frame to read it.
+
+<iframe src="/assets/reports/morphology/TINTO.html" title="Full morphology report of TINTO on the wine data" loading="lazy" style="width: 100%; height: 640px; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff;"></iframe>
+
+[Open the report in a new tab](/assets/reports/morphology/TINTO.html) · [Full report (PDF)](/assets/reports/morphology/TINTO-full.pdf) · [Basic report (PDF)](/assets/reports/morphology/TINTO-basic.pdf)
+
 The report is written in English. It keeps no rows and no synthetic images, but it does keep averages and the smallest and largest native values. Without a transformer, these can be values of your data: **check this before sharing a report of sensitive data.**
 
 ## 4. What each pixel holds

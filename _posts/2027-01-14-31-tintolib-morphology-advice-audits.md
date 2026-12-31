@@ -196,7 +196,7 @@ If the `repeat` row already differs, the method is not deterministic with that c
 {% if t31_fig3 %}
 ![The same features in two column orders and two seeds, compared pixel by pixel](/images/Blog/2027-01-14-31-audits.jpeg)
 
-*(Figure 3. Conceptual illustration. An audit changes one factor and counts how many features move.)*
+*(Figure 3. Conceptual illustration. Schematic of two possible outcomes: with either factor, an audit can find the same layout or a different one.)*
 {% endif %}
 
 ## 5. Random seed
@@ -280,6 +280,8 @@ for method in [TINTO, IGTD, DeepInsight, Fotomics, Clusters, BarGraph,
 | `FeatureWrap` | (8, 8) | 13 | 2 |
 
 All ten represent the 13 features of these data with their default options. The items not checked are not failures: they are measures that do not apply, such as whether similar features sit together in a method that does not place them by similarity, or the semivariogram where each feature takes several pixels. The table does not rank the methods.
+
+You can read the reports of the ten methods as they are: [TINTO](/assets/reports/morphology/TINTO.html) · [IGTD](/assets/reports/morphology/IGTD.html) · [DeepInsight](/assets/reports/morphology/DeepInsight.html) · [Fotomics](/assets/reports/morphology/Fotomics.html) · [Clusters](/assets/reports/morphology/Clusters.html) · [BarGraph](/assets/reports/morphology/BarGraph.html) · [DistanceMatrix](/assets/reports/morphology/DistanceMatrix.html) · [Combination](/assets/reports/morphology/Combination.html) · [BIE](/assets/reports/morphology/BIE.html) · [FeatureWrap](/assets/reports/morphology/FeatureWrap.html). The [Morphology page](/tintolib-morphology/) shows them side by side in one viewer.
 
 A pixel does not mean the same in all of them: a feature in `IGTD`, a group of similar rows in `Clusters` and a pair of features in `DistanceMatrix`.
 
