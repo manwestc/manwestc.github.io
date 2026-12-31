@@ -31,7 +31,7 @@ header:
   teaser: /images/Blog/2027-01-07-15-tintolib-1-4-3-migration.jpeg
 post_number: 15
 short_title: "Migrating to TINTOlib 1.4.3"
-series: canvas
+series: releases
 topics:
   - "API and migration"
   - "Data leakage and reproducibility"

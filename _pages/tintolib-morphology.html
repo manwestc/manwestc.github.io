@@ -3,39 +3,112 @@ layout: archive
 title: "Morphology diagnosis in TINTOlib"
 permalink: /tintolib-morphology/
 author_profile: true
-description: "TINTOlib.morphology describes what each feature does in a synthetic image and what each pixel holds. Read example reports for ten tabular-to-image methods."
-excerpt: "What is inside a synthetic image: the morphology report of TINTOlib."
+description: "A vision model never sees your tabular data, only its synthetic images. TINTOlib.morphology shows which features reach them, what each pixel holds and how stable the layout is."
+excerpt: "Look inside your synthetic images before you train."
 ---
 
 {% include site-styles.html %}
 <style>
+  .pg a { color:#1259a8; }
+  .pg .pg-hero code { background:rgba(0,0,0,.3); color:#fff; padding:.05rem .4rem; border-radius:5px; }
   .vt-btn { padding:.35rem .9rem; border:2px solid #1565c0; border-radius:999px; background:#fff; color:#1259a8; font-size:.78rem; font-weight:700; cursor:pointer; }
   .vt-btn.active { background:#1565c0; color:#fff; }
   .mp-toggle { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; }
   .mp-frame { width:100%; height:760px; border:1px solid #dbe3ee; border-radius:12px; background:#fff; }
+  .mp-lead { font-size:1rem; line-height:1.65; }
+  .mp-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin:1rem 0; }
+  .mp-stat { border:1px solid #dbe3ee; border-top:4px solid #d55e00; border-radius:10px; padding:.7rem .8rem; }
+  .mp-stat b { display:block; font-size:1.45rem; line-height:1.2; color:#16294d; }
+  .mp-stat span { font-size:.76rem; line-height:1.4; color:#475569; }
+  .mp-fig { margin:.8rem 0 1.2rem; }
+  .mp-fig img { display:block; width:100%; height:auto; margin:0; border:1px solid #dbe3ee; border-radius:10px; }
+  .mp-fig figcaption { margin-top:.35rem; font-size:.76rem; line-height:1.45; color:#64748b; }
+  .mp-row { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:1.1rem; align-items:center; margin:0 0 1.4rem; }
+  .mp-row .mp-fig { margin:0; }
+  .mp-row h3 { margin:0 0 .4rem; font-size:1rem; color:#16294d; }
+  .mp-row p { margin:0; font-size:.85rem; line-height:1.6; }
+  .mp-step { display:inline-block; width:1.7rem; height:1.7rem; border-radius:50%; background:#1565c0; color:#fff; font-weight:800; font-size:.85rem; line-height:1.7rem; text-align:center; }
+  .mp-posts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+  .pg a.mp-post { display:flex; flex-direction:column; gap:.3rem; padding:0 0 .8rem; border:1px solid #dbe3ee; border-radius:12px; overflow:hidden; text-decoration:none; color:#334155; }
+  .pg a.mp-post:hover { box-shadow:0 8px 22px rgba(0,0,0,.12); }
+  .mp-post img { width:100%; margin:0 0 .3rem; }
+  .mp-post strong { padding:0 .8rem; font-size:.9rem; color:#16294d; }
+  .mp-post span { padding:0 .8rem; font-size:.78rem; line-height:1.45; }
+  .pg .mp-table { display:table; width:100%; font-size:.82rem; }
+  .pg .mp-table th, .pg .mp-table td { text-align:left; padding:.45rem .6rem; }
+  @media (max-width:720px) { .mp-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .mp-row, .mp-posts { grid-template-columns:1fr; } }
 </style>
 
 <div class="pg">
 
 <header class="pg-hero">
-  <h1>Morphology diagnosis</h1>
-  <p><code>TINTOlib.morphology</code> describes what each feature does in a synthetic image and what each pixel holds, before any model is trained.</p>
+  <h1>Look inside your synthetic images before you train</h1>
+  <p>A vision model never sees your tabular data. It sees the synthetic images. <code>TINTOlib.morphology</code> tells you what reached them, what each pixel holds and how stable that layout is.</p>
   <div class="pg-actions">
-    <a class="pg-btn" href="/blog/series/morphology/">Tutorials</a>
+    <a class="pg-btn" href="#reports">See a real report</a>
+    <a class="pg-btn" href="#learn">Tutorials</a>
     <a class="pg-btn" href="https://tintolib.readthedocs.io/en/latest/">Documentation</a>
-    <a class="pg-btn" href="https://pypi.org/project/TINTOlib/">PyPI</a>
   </div>
 </header>
+<nav class="pg-nav" aria-label="On this page">
+  <a href="#why">Why it matters</a>
+  <a href="#findings">What you can find</a>
+  <a href="#workflow">How to use it</a>
+  <a href="#reports">Reports</a>
+  <a href="#learn">Learn</a>
+  <a href="#limits">Limits</a>
+</nav>
 
-<h2 class="pg-h2" id="questions">What it answers</h2>
-<div class="pg-grid">
-  <div class="pg-card"><h3>Do all features reach the image?</h3><p>Each feature is reported as represented, lost, constant in TRAIN, without observed influence or not evaluable.</p></div>
-  <div class="pg-card"><h3>How much of the image is used?</h3><p>Pixels are split into the whole image, those a feature can change, those that vary between TRAIN rows and background.</p></div>
-  <div class="pg-card"><h3>Does a pixel mix features?</h3><p>Collisions, blur and methods where a pixel is a pair of features or a group of rows are described.</p></div>
-  <div class="pg-card"><h3>Does the PNG keep the values?</h3><p>The report says whether the exported gray levels share one scale or are scaled image by image.</p></div>
+<h2 class="pg-h2" id="why">The problem that the training loss does not show</h2>
+<p class="pg-intro mp-lead">Turning tabular data into images adds a step that can lose information without any error. Two features can fall on the same pixel and one overwrites the other. The images look normal, the training runs and the loss goes down. Whatever did not reach the image cannot be recovered by any later layer.</p>
+<div class="mp-stats">
+  <div class="mp-stat"><b>6 of 13</b><span>features never reach the image with TINTO on 4 &times; 4 pixels without relocation</span></div>
+  <div class="mp-stat"><b>387 of 400</b><span>pixels hold no feature with the default TINTO canvas</span></div>
+  <div class="mp-stat"><b>1 to 12</b><span>features behind one pixel when blur is turned on</span></div>
+  <div class="mp-stat"><b>13 of 13</b><span>features move when IGTD is fitted with seed 2 instead of seed 1</span></div>
+</div>
+<p class="pg-intro">These figures come from one example, the wine data set of scikit-learn (13 features, 133 TRAIN rows). Your data will give other numbers, which is the reason to look.</p>
+<figure class="mp-fig"><a href="/images/Blog/2027-01-14-31-before-after.png" target="_blank" rel="noopener"><img src="/images/Blog/2027-01-14-31-before-after.png" alt="Pixel map before and after relocation" loading="lazy"></a><figcaption>The same data and the same 4 x 4 image. Left, several features share a pixel and only one survives. Right, after relocation each feature has its own pixel.</figcaption></figure>
+
+<h2 class="pg-h2" id="findings">What you can find</h2>
+
+<div class="mp-row">
+  <figure class="mp-fig"><a href="/images/Blog/2027-01-14-30-lost-features.png" target="_blank" rel="noopener"><img src="/images/Blog/2027-01-14-30-lost-features.png" alt="Pixels that receive several features" loading="lazy"></a><figcaption>Pixels in orange receive more than one feature.</figcaption></figure>
+  <div><h3>Which features are lost, and which one replaced them</h3><p>Every feature gets a state: represented, confirmed lost, constant in TRAIN, without observed influence or not evaluable. In the example, the feature that survives a collision is the last one in column order, so what you lose depends on how your columns happen to be sorted.</p></div>
 </div>
 
-<h2 class="pg-h2" id="quickstart">Quick start</h2>
+<div class="mp-row">
+  <figure class="mp-fig"><a href="/images/Blog/2027-01-14-29-pixel-map.png" target="_blank" rel="noopener"><img src="/images/Blog/2027-01-14-29-pixel-map.png" alt="Map of the pixel of each feature" loading="lazy"></a><figcaption>Each occupied pixel and the feature that it holds.</figcaption></figure>
+  <div><h3>How much of the canvas carries information</h3><p>The report separates the pixels that a feature can change, those that vary between TRAIN rows and the background. This matters when you choose the image size, the patch size of a Vision Transformer or a spatial statistic.</p></div>
+</div>
+
+<div class="mp-row">
+  <figure class="mp-fig"><a href="/images/Blog/2027-01-14-30-blur.png" target="_blank" rel="noopener"><img src="/images/Blog/2027-01-14-30-blur.png" alt="Domains and features per pixel with blur" loading="lazy"></a><figcaption>With blur, the pixels near the center are changed by many features at once.</figcaption></figure>
+  <div><h3>What a relevant pixel really means</h3><p>Before you read a Grad-CAM or any attribution map, you need to know whether a pixel is one feature, several, a pair of features or a group of similar rows. The report says it for your own encoder.</p></div>
+</div>
+
+<div class="pg-grid">
+  <div class="pg-card"><h3>Does the PNG keep your values?</h3><p>With the default export of TINTO, each image is scaled to its own minimum and maximum, so the same gray can mean different values. With <code>png_clip="auto"</code> all the files share one scale.</p></div>
+  <div class="pg-card"><h3>Is the layout stable?</h3><p><code>order_audit</code> and <code>seed_audit</code> fit new encoders and compare them pixel by pixel. In the example, TINTO did not change with three column orders, while IGTD changed with one seed and not with another.</p></div>
+</div>
+
+<h3 class="pg-h3">The same data, a different meaning of a pixel</h3>
+<table class="mp-table">
+  <thead><tr><th>Method</th><th>One pixel holds</th><th>Question to ask</th></tr></thead>
+  <tbody>
+    <tr><td>TINTO, IGTD</td><td>A feature (or several, if they collide)</td><td>Did every feature reach the image?</td></tr>
+    <tr><td>Clusters (k-means)</td><td>A group of similar rows</td><td>How many TRAIN rows are behind each group?</td></tr>
+    <tr><td>DistanceMatrix</td><td>A pair of features</td><td>Do you need to read pairs rather than features?</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pg-h2" id="workflow">How to use it</h2>
+<div class="pg-grid">
+  <div class="pg-card"><span class="mp-step">1</span><h3>Fit on TRAIN</h3><p><code>fit</code> prints a short summary of what the synthetic images hold.</p></div>
+  <div class="pg-card"><span class="mp-step">2</span><h3>Analyze</h3><p><code>analyze_morphology</code> receives the encoder and the TRAIN features, without labels. It trains nothing and writes nothing.</p></div>
+  <div class="pg-card"><span class="mp-step">3</span><h3>Read and decide</h3><p>Each note says what happens, why it matters, what to do and the code to do it.</p></div>
+  <div class="pg-card"><span class="mp-step">4</span><h3>Verify</h3><p>Change one thing, generate the report again and compare the models with validation data. Keep TEST for the end.</p></div>
+</div>
 <pre class="pg-code"><code>from TINTOlib.morphology import analyze_morphology
 from TINTOlib.tinto import TINTO
 
@@ -45,10 +118,11 @@ encoder.fit(train)
 
 report = analyze_morphology(encoder, train.drop(columns="cultivar"))
 report.save("report.html")                    # or "report.md", "report.pdf"
-report.save("short.html", detail="basic")     # the essentials</code></pre>
+report.save("short.html", detail="basic")     # the essentials
+report.good_practices()                       # what to look at, and how to change it</code></pre>
 
-<h2 class="pg-h2" id="reports">See the reports as they are</h2>
-<p class="pg-intro">Full reports of ten methods with their default options on the wine data set of scikit-learn (13 features, 133 TRAIN rows). Choose a method and scroll inside the frame. They describe the synthetic images and do not rank the methods.</p>
+<h2 class="pg-h2" id="reports">See real reports</h2>
+<p class="pg-intro">Full reports of ten methods with their default options on the wine data. Choose a method and scroll inside the frame. Each one describes synthetic images and does not rank the methods.</p>
 <div class="mp-toggle">
   <button type="button" class="vt-btn active" data-report="TINTO">TINTO</button>
   <button type="button" class="vt-btn" data-report="IGTD">IGTD</button>
@@ -62,21 +136,25 @@ report.save("short.html", detail="basic")     # the essentials</code></pre>
   <button type="button" class="vt-btn" data-report="FeatureWrap">FeatureWrap</button>
 </div>
 <iframe id="mp-report" class="mp-frame" src="/assets/reports/morphology/TINTO.html" title="Morphology report of TINTO"></iframe>
-<p><a id="mp-open" href="/assets/reports/morphology/TINTO.html" target="_blank" rel="noopener">Open this report in a new tab</a> · TINTO as PDF: <a href="/assets/reports/morphology/TINTO-full.pdf">full</a>, <a href="/assets/reports/morphology/TINTO-basic.pdf">basic</a></p>
+<div class="pg-actions">
+  <a id="mp-open" class="pg-btn" href="/assets/reports/morphology/TINTO.html" target="_blank" rel="noopener">Open in a new tab</a>
+  <a class="pg-btn pg-btn--line" href="/assets/reports/morphology/TINTO-full.pdf">TINTO, full PDF</a>
+  <a class="pg-btn pg-btn--line" href="/assets/reports/morphology/TINTO-basic.pdf">TINTO, basic PDF</a>
+</div>
 
 <h2 class="pg-h2" id="learn">Learn step by step</h2>
-<ul>
-  <li><a href="/blog/2027/01/27-tintolib-1-5-0-whats-new/">What's new in TINTOlib 1.5.0</a></li>
-  <li><a href="/blog/2027/01/29-tintolib-first-morphology-report/">Your first morphology report</a></li>
-  <li><a href="/blog/2027/01/30-tintolib-reading-morphology-report/">How to read the report</a></li>
-  <li><a href="/blog/2027/01/31-tintolib-morphology-advice-audits/">From diagnosis to decision: advice and audits</a></li>
-</ul>
+<div class="mp-posts">
+  <a class="mp-post" href="/blog/2027/01/27-tintolib-1-5-0-whats-new/"><img src="/images/Blog/2027-01-14-27-tintolib-1-5-0-whats-new.jpeg" alt="" loading="lazy"><strong>What's new in 1.5.0</strong><span>The release and how to upgrade.</span></a>
+  <a class="mp-post" href="/blog/2027/01/29-tintolib-first-morphology-report/"><img src="/images/Blog/2027-01-14-29-tintolib-first-morphology-report.jpeg" alt="" loading="lazy"><strong>Your first report</strong><span>Generate it, save it and read the first figures.</span></a>
+  <a class="mp-post" href="/blog/2027/01/30-tintolib-reading-morphology-report/"><img src="/images/Blog/2027-01-14-30-tintolib-reading-morphology-report.jpeg" alt="" loading="lazy"><strong>Reading the report</strong><span>Feature states, pixel domains, Moran's I, Geary's C and blur.</span></a>
+  <a class="mp-post" href="/blog/2027/01/31-tintolib-morphology-advice-audits/"><img src="/images/Blog/2027-01-14-31-tintolib-morphology-advice-audits.jpeg" alt="" loading="lazy"><strong>From diagnosis to decision</strong><span>Apply the advice and audit order and seed.</span></a>
+</div>
 
 <h2 class="pg-h2" id="limits">What it does not tell you</h2>
 <ul>
-  <li>It does not predict or rank the performance of a model. Compare configurations with validation data.</li>
+  <li>It does not predict or rank the performance of a model. Only validation data can do that.</li>
   <li>The probe changes one feature at a time and can miss effects that need two features together.</li>
-  <li>It must receive the features of TRAIN. It cannot verify that the rows you pass are those of <code>fit</code>.</li>
+  <li>It must receive the features of TRAIN, and it cannot verify that the rows you pass are those of <code>fit</code>.</li>
   <li>A report keeps averages and extreme native values: check it before sharing a report of sensitive data.</li>
 </ul>
 

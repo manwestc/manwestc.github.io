@@ -72,7 +72,7 @@ topics:
 
 ---
 
-> **Series note.** This article closes the series on TINTOlib 1.5.0. [Tutorial 29](/blog/2027/01/29-tintolib-first-morphology-report/) generated the report and [Tutorial 30](/blog/2027/01/30-tintolib-reading-morphology-report/) explained it.
+> **Series note.** This article closes the series on morphology diagnosis. [Tutorial 29](/blog/2027/01/29-tintolib-first-morphology-report/) generated the report and [Tutorial 30](/blog/2027/01/30-tintolib-reading-morphology-report/) explained it.
 
 ## Video overview
 

@@ -71,7 +71,7 @@ topics:
 
 ---
 
-> **Series note.** This article continues the series on TINTOlib 1.5.0, after [Tutorial 27](/blog/2027/01/27-tintolib-1-5-0-whats-new/) and [Tutorial 28](/blog/2027/01/28-tintolib-arrays-single-channel-png/). The two following articles explain how to read the report and how to act on it.
+> **Series note.** This article opens the series on morphology diagnosis, a module that arrived with [version 1.5.0](/blog/2027/01/27-tintolib-1-5-0-whats-new/). It uses `transform_to_arrays`, explained in [Tutorial 28](/blog/2027/01/28-tintolib-arrays-single-channel-png/). The two following articles explain how to read the report and how to act on it.
 
 ## Video overview
 

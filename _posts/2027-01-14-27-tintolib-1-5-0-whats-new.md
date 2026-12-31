@@ -31,7 +31,7 @@ header:
   teaser: /images/Blog/2027-01-14-27-tintolib-1-5-0-whats-new.jpeg
 post_number: 27
 short_title: "What's new in 1.5.0"
-series: morphology
+series: releases
 topics:
   - "API and migration"
   - "Morphology diagnosis"
@@ -71,7 +71,7 @@ topics:
 
 ---
 
-> **Series note.** This article opens the series on TINTOlib 1.5.0. It gives the overview and the upgrade. The next four articles cover images in memory and the morphology report.
+> **Series note.** This article gives the overview of version 1.5.0 and the upgrade from 1.4.3. [Images in memory](/blog/2027/01/28-tintolib-arrays-single-channel-png/) and the [morphology report](/blog/2027/01/29-tintolib-first-morphology-report/) have their own articles.
 
 ## Video overview
 
@@ -294,6 +294,6 @@ TINTOlib 1.5.0 keeps the images of 1.4.3 and adds ways to look inside them. The 
 
 ## Where to go next
 
-The next article, **Synthetic Images in Memory and Single-Channel PNG**, shows how to feed a model without writing files.
+Continue with [Synthetic Images in Memory and Single-Channel PNG](/blog/2027/01/28-tintolib-arrays-single-channel-png/), or visit the [Morphology page](/tintolib-morphology/) to see what the new report finds.
 
 {% include blog-footer.html %}

@@ -23,6 +23,10 @@
   about: "Data loading, a full experiment and your own encoder."
   color: "#6d28d9"
 - id: morphology
-  name: "TINTOlib 1.5.0 and morphology"
-  about: "New encoder options and a diagnosis of what each synthetic image holds."
+  name: "Morphology diagnosis"
+  about: "What each synthetic image holds, how to read it and how to act on it."
   color: "#0f766e"
+- id: releases
+  name: "Releases and migration"
+  about: "What each version changes and how to upgrade."
+  color: "#334155"

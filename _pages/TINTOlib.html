@@ -128,6 +128,7 @@ description: "TINTOlib converts tabular data into synthetic images (tabular-to-i
 <script defer src="/talkmap/org-locations.js"></script>
 
 <style>
+  .pg p a, .pg li a { color:#1259a8; }
   .vt-btn { padding:.35rem .9rem; border:2px solid #1565c0; border-radius:999px; background:#fff; color:#1259a8; font-size:.78rem; font-weight:700; cursor:pointer; }
   .vt-btn.active { background:#1565c0; color:#fff; }
   .video-toggle { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; }
@@ -166,6 +167,7 @@ description: "TINTOlib converts tabular data into synthetic images (tabular-to-i
 <nav class="pg-nav" aria-label="On this page">
   <a href="#quickstart">Quick start</a>
   <a href="#methods">Methods</a>
+  <a href="#modules">Modules</a>
   <a href="#learn">Learn</a>
   <a href="#videos">Videos</a>
   <a href="#publications">Publications</a>
@@ -174,9 +176,8 @@ description: "TINTOlib converts tabular data into synthetic images (tabular-to-i
   <a href="#talks">Talks</a>
   <a href="#team">Team</a>
 </nav>
-<div class="pg-grid pg-grid--3">
+<div class="pg-grid">
   <div class="pg-card"><h3>PNG and NPY export</h3><p>Export images for inspection, numerical rasters for models, or both, paired by sample.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/image_export.html" target="_blank" rel="noopener">Read more</a></div>
-  <div class="pg-card"><h3>Inspection and attribution</h3><p>Recover the area of each feature and aggregate spatial attribution maps back to features.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/model_inspection.html" target="_blank" rel="noopener">Read more</a></div>
   <div class="pg-card"><h3>Your own encoder</h3><p>Subclass the base classes and reuse data loading, export and model saving.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/custom_encoders.html" target="_blank" rel="noopener">Read more</a></div>
 </div>
 <p class="pg-intro" style="margin-top:.8rem">Updating from 1.4.2? Version 1.4.3 changes some defaults and deprecates some parameters: <a href="https://tintolib.readthedocs.io/en/latest/migration_1_4_3.html" target="_blank" rel="noopener">read the migration guide</a>.</p>
@@ -203,6 +204,14 @@ encoder.transform(validation, str(root / "validation"))</code></pre>
   <div class="pg-card"><h3>Instance-centric encoding</h3><p>Each observation is described by distances, probabilities, densities or latent factors.</p><ul><li><a href="https://tintolib.readthedocs.io/en/latest/clusters.html" target="_blank" rel="noopener">Clusters</a> — one class with seven strategies, including K-means, K-medoids, Gaussian mixtures and MixMethod</li></ul></div>
   <div class="pg-card"><h3>Direct encoding</h3><p>Values are drawn with a predefined visual construction.</p><ul><li><a href="https://tintolib.readthedocs.io/en/latest/bargraph.html" target="_blank" rel="noopener">BarGraph</a> — one bar per feature</li><li><a href="https://tintolib.readthedocs.io/en/latest/distancematrix.html" target="_blank" rel="noopener">DistanceMatrix</a> — signed differences between feature values</li><li><a href="https://tintolib.readthedocs.io/en/latest/combination.html" target="_blank" rel="noopener">Combination</a> — three channels: differences, bars and repeated values</li><li><a href="https://tintolib.readthedocs.io/en/latest/supertml.html" target="_blank" rel="noopener">SuperTML</a> — values written as text on the image</li><li><a href="https://tintolib.readthedocs.io/en/latest/featureWrap.html" target="_blank" rel="noopener">FeatureWrap</a> — binary codes of the features grouped into pixel values</li></ul></div>
 </div>
+
+<h2 class="pg-h2" id="modules">Modules</h2>
+<p class="pg-intro">Encoding is only the first step. Modules help you understand what you have built before and after training.</p>
+<div class="pg-grid">
+  <div class="pg-card pg-card--on"><h3>Morphology diagnosis (new in 1.5.0)</h3><p>A vision model never sees your tabular data, only its synthetic images. Check which features reach them, what each pixel holds, whether the PNG keeps your values and how much the layout depends on column order and seed.</p><a class="pg-btn" href="/tintolib-morphology/">Discover morphology</a></div>
+  <div class="pg-card"><h3>Inspection and attribution</h3><p>Recover the area of each feature and aggregate spatial attribution maps back to features.</p><a class="pg-btn pg-btn--line" href="https://tintolib.readthedocs.io/en/latest/model_inspection.html" target="_blank" rel="noopener">Read more</a></div>
+</div>
+<p class="pg-intro" style="margin-top:.8rem">Updating from 1.4.3? <a href="/blog/2027/01/27-tintolib-1-5-0-whats-new/">See what is new in TINTOlib 1.5.0</a>: images in memory, the <code>target</code> parameter, single-channel PNG and the morphology report.</p>
 
 <h2 class="pg-h2" id="learn">Learn TINTOlib</h2>
 <div class="pg-grid pg-grid--3">

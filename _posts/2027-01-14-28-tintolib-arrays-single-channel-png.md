@@ -31,7 +31,7 @@ header:
   teaser: /images/Blog/2027-01-14-28-tintolib-arrays-single-channel-png.jpeg
 post_number: 28
 short_title: "Images in memory and gray PNG"
-series: morphology
+series: files
 topics:
   - "PNG, NPY and scales"
   - "Morphology diagnosis"
@@ -71,7 +71,7 @@ topics:
 
 ---
 
-> **Series note.** This article continues the series on TINTOlib 1.5.0. [Tutorial 27](/blog/2027/01/27-tintolib-1-5-0-whats-new/) gave the overview and the upgrade.
+> **Series note.** This article continues the articles on files and pixel values. [Tutorial 27](/blog/2027/01/27-tintolib-1-5-0-whats-new/) gives the overview of version 1.5.0, which adds the two tools explained here.
 
 ## Video overview
 
@@ -302,6 +302,6 @@ A colored or transparent image raises `ValueError`. It never converts colors to 
 
 ## Where to go next
 
-The next article, **Your First Morphology Report**, looks inside the synthetic images that you have just generated.
+To look inside the synthetic images that you have just generated, continue with [Your First Morphology Report](/blog/2027/01/29-tintolib-first-morphology-report/).
 
 {% include blog-footer.html %}
