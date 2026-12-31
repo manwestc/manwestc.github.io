@@ -22,3 +22,7 @@
   name: "Full workflow and extension"
   about: "Data loading, a full experiment and your own encoder."
   color: "#6d28d9"
+- id: morphology
+  name: "TINTOlib 1.5.0 and morphology"
+  about: "New encoder options and a diagnosis of what each synthetic image holds."
+  color: "#0f766e"
