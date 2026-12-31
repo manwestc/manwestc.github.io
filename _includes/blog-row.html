@@ -2,7 +2,7 @@
   <span class="bl-num">{% if include.post.post_number %}#{{ include.post.post_number }}{% else %}New{% endif %}</span>
   {% if include.thumb and include.post.image %}<img class="bl-thumb" src="{{ include.post.image | relative_url }}" alt="" loading="lazy">{% endif %}
   <span class="bl-text">
-    <span class="bl-title">{{ include.post.title }}</span>
+    <span class="bl-title">{% if site.data.blog_new.posts contains include.post.post_number %}<span class="bl-new">New</span>{% endif %}{{ include.post.title }}</span>
     {% if include.thumb %}<span class="bl-desc">{{ include.post.description | strip_html | truncate: 140 }}</span>{% endif %}
     <span class="bl-tags">{{ include.post.tags | join: " · " }}</span>
   </span>

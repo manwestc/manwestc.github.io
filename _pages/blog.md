@@ -100,6 +100,27 @@ excerpt: "Tutorials on TINTOlib, transforming tabular data into synthetic images
   </div>
 </div>
 
+<!-- Newest articles, set in _data/blog_new.yml -->
+{% assign news = site.data.blog_new.posts %}
+{% capture news_rows %}{% assign by_number = published_posts | sort: "post_number" %}{% for post in by_number %}{% if news contains post.post_number %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <span class="bl-new">New</span>
+      <span class="bl-news-text">
+        <span class="bl-news-title">{{ post.title }}</span>
+        <span class="bl-news-desc">{{ post.excerpt | default: post.description | strip_html | strip_newlines }}</span>
+      </span>
+    </a>
+  </li>{% endif %}{% endfor %}{% endcapture %}
+{% assign news_check = news_rows | strip %}
+{% if news_check != "" %}
+<section class="bl-news" id="bl-news" aria-labelledby="bl-news-title">
+  <h2 id="bl-news-title">{{ site.data.blog_new.title }}</h2>
+  <ul>{{ news_rows }}
+  </ul>
+</section>
+{% endif %}
+
 <!-- Complementary audiovisual resources, separate from the article index. -->
 <aside class="blog-uned-resource" aria-label="Research and learning resources">
   <div>
@@ -139,22 +160,25 @@ excerpt: "Tutorials on TINTOlib, transforming tabular data into synthetic images
         </div>
         <div class="bl-body">
           <span class="bl-about">{{ s.about }}</span>
-          {% for post in items limit: 4 %}
-            <a class="bl-preview" href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">
-              <span class="bl-badge">{{ post.post_number }}</span>
-              <span class="bl-preview-title">{{ post.short_title | default: post.title }}</span>
-            </a>
+          {% comment %}Four previews; the new articles of the series are always among them.{% endcomment %}
+          {% assign fresh = 0 %}{% for post in items %}{% if news contains post.post_number %}{% assign fresh = fresh | plus: 1 %}{% endif %}{% endfor %}
+          {% assign room = 4 | minus: fresh %}{% assign used = 0 %}
+          {% for post in items %}
+            {% assign is_new = false %}{% if news contains post.post_number %}{% assign is_new = true %}{% endif %}
+            {% if is_new or used < room %}
+              {% unless is_new %}{% assign used = used | plus: 1 %}{% endunless %}
+              <a class="bl-preview" href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">
+                <span class="bl-badge">{{ post.post_number }}</span>
+                <span class="bl-preview-title">{{ post.short_title | default: post.title }}</span>
+                {% if is_new %}<span class="bl-new">New</span>{% endif %}
+              </a>
+            {% endif %}
           {% endfor %}
           <a class="bl-open" href="{{ series_url }}">{% if items.size > 4 %}See all {{ items.size }} articles{% else %}Open series{% endif %} &rarr;</a>
         </div>
       </article>
     {% endfor %}
   </div>
-
-  {% assign latest = published_posts | first %}
-  {% if latest %}
-    <p class="bl-latest">Latest article: <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></p>
-  {% endif %}
 
   {% for post in published_posts %}
     {% unless post.series %}
@@ -181,6 +205,7 @@ excerpt: "Tutorials on TINTOlib, transforming tabular data into synthetic images
   var hub = document.getElementById("bl-hub");
   var results = document.getElementById("bl-results");
   var count = document.getElementById("bl-count");
+  var news = document.getElementById("bl-news");
   var clear = document.getElementById("bl-clear");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".bl-chip"));
   var rows = Array.prototype.slice.call(results.querySelectorAll(".bl-row"));
@@ -207,6 +232,7 @@ excerpt: "Tutorials on TINTOlib, transforming tabular data into synthetic images
     });
     hub.hidden = active;
     results.hidden = !active;
+    if (news) { news.hidden = active; }
     count.textContent = found === 0 ? "No articles found." : found + " of " + rows.length + " articles";
   }
 

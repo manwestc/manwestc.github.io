@@ -1,0 +1,4 @@
+# Articles marked as "New" on the blog. Update both lines with each release.
+# An empty list (posts: []) removes the block and the labels.
+title: "New in TINTOlib 1.5.0"
+posts: [27, 28, 29, 30, 31]
