@@ -101,6 +101,7 @@ By the end of this tutorial you should be able to list what is new in TINTOlib 1
 | `png_channels`, `gray_from_rgba` | Writes and reads single-channel PNG files | Tutorial 28 |
 | `TINTOlib.morphology` | Describes what each feature does in the image and what each pixel holds | Tutorials 29 to 31 |
 | New warning | Tells you when the features do not fit in the image size | Section 6 |
+| `mds_init` | Sets where the scaling of `REFINED` starts. **Its default changes the layouts** | Section 2 |
 
 {% assign t27_fig1 = site.static_files | where: "path", "/images/Blog/2027-01-14-27-release-map.jpeg" | first %}
 {% if t27_fig1 %}
@@ -118,7 +119,30 @@ python -m pip show TINTOlib
 
 Restart the kernel if the notebook had already imported TINTOlib.
 
-With the same arguments, the files on disk are identical to those of version 1.4.3. The only change in behavior by default is the printed summary. No default of an encoder changes, so the images of an experiment run with 1.4.3 do not need to be generated again because of this upgrade. Record the version anyway: the exact values also depend on NumPy, SciPy and scikit-learn.
+With the same arguments, the files on disk are identical to those of version 1.4.3 in eleven of the twelve encoders. The exception is `REFINED`, whose default changes, as explained below. The other change in behavior by default is the printed summary. Images of the other eleven encoders do not need to be generated again because of this upgrade. Record the version anyway: the exact values also depend on NumPy, SciPy and scikit-learn.
+
+### `REFINED` now starts from classical scaling
+
+`REFINED` places the features with multidimensional scaling (MDS) followed by hill climbing. The new keyword argument `mds_init` sets where that scaling starts:
+
+| `mds_init` | Start of the scaling | Effect of `random_seed` on the layout |
+| :--- | :--- | :--- |
+| `"classical"` (new default) | Classical (Torgerson) scaling of the distances between features, which uses no random numbers | None |
+| `"random"` | The start of 1.4.3 | Different seeds can give different layouts |
+
+**A new fit of `REFINED` gives different images from 1.4.3** unless you pass `mds_init="random"`, which reproduces them with the same scikit-learn version and the same environment:
+
+```python
+from TINTOlib.refined import REFINED
+
+encoder = REFINED(problem="classification", mds_init="random")  # start of 1.4.3
+```
+
+**Migration.** Until 1.4.3 the scaling started at random; since 1.5.0 the default is `"classical"`. Keep `mds_init="random"` in an experiment that must reproduce its earlier images, or generate them again and record the new setting. Models saved by earlier versions keep their layout and load with `"random"`.
+
+The default was chosen for the stability of the layout. With the same TRAIN rows, the classical start uses no random numbers: in checks on four scikit-learn data sets (breast cancer, wine, diabetes and digits), the layout did not change with the order of the columns (ten permutations per data set), the random seed or the number of MPI processes. This does not refer to stability under changes of the data, and the default was not chosen for predictive performance.
+
+The classical layout still changes with the training data and may differ between scikit-learn versions. It can depend on the order of the columns when features are identical or several solutions are equally good, and `fit` warns when the classical solution is not unique. The companion notebook does not run `REFINED`, which needs MPI.
 
 Two ambiguous inputs now raise a clear `ValueError`: a target column whose name is repeated in the data, and data that hold only the target column (see section 5).
 
@@ -258,10 +282,11 @@ Use a larger `image_size`, or `relocate=None` if you want that layout on purpose
 4. Check that the name of the target column is not repeated in your data.
 5. Read the new warnings: a small image size may be hiding features.
 6. Run the morphology report on the configuration that you use most.
+7. If you use `REFINED`, pass `mds_init="random"` to keep the layouts of 1.4.3, or generate the images again and record the new setting.
 
 ## 9. Conclusions
 
-TINTOlib 1.5.0 keeps the images of 1.4.3 and adds ways to look inside them. The practical changes in a working project are small: a summary that you can switch off, a more flexible choice of the target and two new errors for ambiguous data. The main novelty is the morphology module, which the next articles explain.
+TINTOlib 1.5.0 keeps the images of 1.4.3 in eleven encoders, changes the default layouts of `REFINED` and adds ways to look inside the images. The practical changes in a working project are few: the new start of `REFINED`, a summary that you can switch off, a more flexible choice of the target and two new errors for ambiguous data. The main novelty is the morphology module, which the next articles explain.
 
 ## 10. Exercises
 
