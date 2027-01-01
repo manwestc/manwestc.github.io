@@ -172,7 +172,7 @@ registry: "ISBN 9798379088873"
       <li>📕 Libro en PDF</li>
       <li>🎥 Vídeos tutoriales</li>
       <li>📂 Archivos fuente de GeoGebra</li>
-      <li>🎓 Acceso gratuito al <a href="https://www.udemy.com/course/matematicas-geogebra/?couponCode=DIC_2026" target="_blank" rel="noopener">curso en Udemy</a></li>
+      <li>🎓 Acceso gratuito al <a href="https://www.udemy.com/course/matematicas-geogebra/?couponCode=ENE_2027" target="_blank" rel="noopener">curso en Udemy</a></li>
     </ul>
     <p>Puedes comprarlo con PayPal o escribirme si prefieres otra forma de pago.</p>
     <div id="paypal-container-UX7UBGJ8TCPTW"></div>
